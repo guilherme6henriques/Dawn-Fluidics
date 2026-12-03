@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gas Line Fitter</title>
+<title>Gas Line Fitter V1.0</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ h2{font-size:20px;margin:0 0 10px}
 .grip:focus-visible{outline:2px solid var(--acc)}
 .comp{transition:transform .15s ease}
 .comp.dragging{transition:none;position:relative;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:grabbing}
-.ch .tag{font-size:13px;color:var(--mut)}
+.ch{flex-wrap:wrap}.ch .tag{font-size:13px;color:var(--mut);order:5;flex-basis:100%;padding-left:30px;margin-top:-6px}
 .ends{font-size:14px;color:var(--mut);margin-top:4px}
 button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:6px 10px}
 button{cursor:pointer;font-weight:600}
@@ -91,6 +92,68 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600}
 pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.endsel{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.chip.new rect{animation:flash 1.6s ease-out}}
+/* tabs */
+.tabs{display:flex;gap:4px;padding:14px max(4vw,16px) 0;border-bottom:1px solid var(--rule)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);padding:8px 14px;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#ffd84a}
+.side .logo img{max-width:200px;max-height:none;width:150px;height:auto}
+.side .ver{display:inline-block;font-size:12px;font-weight:700;color:#101418;background:#ffd84a;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.side .xbtns{margin-top:8px}
+/* pressure */
+.pin{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px;margin:8px 0 12px}
+.pin label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.pin .two{display:flex;gap:6px}.pin .two>*{flex:1}
+.pin input,.pin select{width:100%}
+#pchart{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--soft);margin-bottom:12px}
+#pchart svg{display:block}
+.k.warnk{border-color:var(--warn)}.k.warnk b{color:var(--warn)}
+tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
+/* introduction */
+#intro{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 10px}
+.hero p{color:var(--mut);max-width:60ch}
+.demo{border:1px solid var(--rule);border-radius:10px;background:var(--soft);padding:10px}
+.demo svg{display:block;width:100%;height:auto}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:26px;padding:0;list-style:none}
+.areas li{border:1px solid var(--rule);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.areas .num{font-weight:800;font-size:13px;color:#101418;background:#ffd84a;border-radius:20px;width:26px;height:26px;display:grid;place-items:center}
+.areas b{font-size:16px}.areas p{margin:0;font-size:14px;color:var(--mut);flex:1}
+.areas button{align-self:flex-start;font-size:14px;min-height:36px}
+@media(prefers-reduced-motion:no-preference){
+ #intro.played .areas li{animation:up .55s both cubic-bezier(.2,.7,.2,1)}
+ #intro.played .areas li:nth-child(2){animation-delay:.06s}#intro.played .areas li:nth-child(3){animation-delay:.12s}#intro.played .areas li:nth-child(4){animation-delay:.18s}#intro.played .areas li:nth-child(5){animation-delay:.24s}#intro.played .areas li:nth-child(6){animation-delay:.3s}#intro.played .areas li:nth-child(7){animation-delay:.36s}#intro.played .areas li:nth-child(8){animation-delay:.42s}#intro.played .areas li:nth-child(9){animation-delay:.48s}
+ #intro.played .hero>div:first-child{animation:up .6s both}
+ #intro.played .demo .pipe{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.6s .2s forwards ease-out}
+ #intro.played .demo .cmp{opacity:0;animation:pop .45s forwards cubic-bezier(.2,.9,.3,1.3)}
+ #intro.played .demo .chp{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .4s forwards cubic-bezier(.2,.9,.3,1.4)}
+ #intro.played .demo .pr{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.4s 2.6s forwards ease-in-out}
+ #intro.played .demo .prl{opacity:0;animation:fade .5s 3.7s forwards}
+}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+/* tour */
+#tour{position:fixed;inset:0;z-index:30}
+#tour .hole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(10,14,18,.62);outline:2px solid #ffd84a;pointer-events:none}
+#tour .bub{position:fixed;z-index:2;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:16px 18px}
+#tour .bub h3{margin:2px 0 6px;font-size:18px}#tour .bub p{margin:0 0 10px;font-size:15px}
+#tour .tstep{font-size:12px;font-weight:700;color:var(--mut)}
+#tour .dots{display:flex;gap:6px;margin:4px 0 8px}#tour .dots button{width:9px;height:9px;min-height:0;padding:0;border-radius:9px;border:0;background:var(--rule)}#tour .dots button.on{background:#ffd84a;width:22px}
+#tour .link{border:0;background:none;color:var(--mut);font-weight:600}
+#tour .cursor{position:fixed;left:0;top:0;opacity:0;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+#tour.press .cursor svg{transform:scale(.82)}
+@media(prefers-reduced-motion:no-preference){
+ #tour .hole{transition:top .55s cubic-bezier(.2,.7,.2,1),left .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1),height .55s cubic-bezier(.2,.7,.2,1)}
+ #tour .hole{animation:ring 1.8s infinite}
+ #tour .bub{transition:top .5s cubic-bezier(.2,.7,.2,1),left .5s cubic-bezier(.2,.7,.2,1)}
+ #tour .bubIn.in{animation:up .35s both}
+ #tour .cursor{transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .3s}
+ #tour .cursor svg{transition:transform .15s}
+}
+@keyframes ring{0%,100%{outline-offset:0}50%{outline-offset:5px}}
 @keyframes flash{0%{stroke:#0b5cad;stroke-width:4}100%{stroke-width:1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -99,28 +162,67 @@ pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-s
 <div class="app">
 <aside class="side" aria-label="Lines">
   <div class="brand">
-    <div id="logo" class="logo"></div>
-    <div class="appname">Gas line fitter</div>
+    <div id="logo" class="logo"><img src="dawn-logo-dark.png" alt="Dawn Aerospace" width="150" height="181"></div>
+    <div class="appname">Gas Line Fitter<span class="ver">V1.0</span></div>
     <div class="appsub">Swagelok fluid lines, fewest fittings</div>
   </div>
-  <div class="sec">
+  <div class="sec" id="sideLine">
     <label for="lineName" class="sh">This line</label>
     <input id="lineName" autocomplete="off">
     <div class="state" id="saveState"></div>
     <div class="btns"><button id="newBtn">New</button><button class="y" id="saveBtn">Save</button><button id="saveAsBtn">Save as copy</button></div>
   </div>
-  <div class="sec">
+  <div class="sec" id="sideSaved">
     <div class="sh">Saved lines</div>
     <div id="saved"><p class="state">Loading…</p></div>
+    <div class="btns xbtns"><button id="exportBtn" title="Download the saved lines as a file">Export</button><button id="importBtn" title="Add lines from an exported file">Import</button></div>
+    <p class="state" id="xState"></p>
   </div>
   <div class="sec" id="appSec" hidden><button id="installBtn">Install as desktop app</button></div>
-  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
 </aside>
 <main>
+<div class="tabs" role="tablist" aria-label="Views"><button role="tab" id="tabBuild" data-tab="builder" aria-selected="true" aria-controls="builder">Builder</button><button role="tab" id="tabIntro" data-tab="intro" aria-selected="false" aria-controls="intro" tabindex="-1">Introduction</button></div>
+<div id="intro" role="tabpanel" aria-labelledby="tabIntro" hidden>
+  <div class="hero">
+    <div>
+      <h2>From cylinder to thruster with the fewest fittings</h2>
+      <p>Put your components in flow order with their real ports. Gas Line Fitter searches the Swagelok catalogue for the shortest chain of fittings and tube runs between each pair, picks Swagelok components whose ends save the most parts, prices the result, and shows the pressure after every part at your flow.</p>
+      <div class="row" style="margin-top:14px"><button class="p" data-tour="0">Start the guided tour</button><button data-go="1">Go to the builder</button></div>
+      <p class="note">About two minutes. The tour uses a sample N₂O line and puts your own line back when it ends.</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <svg viewBox="0 0 560 250">
+        <path class="pipe" d="M48 110H520" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--ink)"/>
+        <g class="cmp" style="animation-delay:.3s;color:var(--ink)"><rect x="34" y="72" width="28" height="58" rx="12" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><rect x="43" y="62" width="10" height="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><text x="48" y="152" text-anchor="middle" font-size="12" fill="currentColor">cylinder</text></g>
+        <g class="cmp" style="animation-delay:.7s;color:var(--ink)"><circle cx="170" cy="110" r="16" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><path d="M162 118L178 102m0 0h-6m6 0v6" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="170" y="152" text-anchor="middle" font-size="12" fill="currentColor">regulator</text></g>
+        <g class="cmp" style="animation-delay:1.1s;color:var(--ink)"><path d="M300 110l16-16 16 16-16 16z" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><text x="316" y="152" text-anchor="middle" font-size="12" fill="currentColor">filter</text></g>
+        <g class="cmp" style="animation-delay:1.5s;color:var(--ink)"><rect x="436" y="92" width="48" height="36" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><text x="460" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">MFC</text><text x="460" y="152" text-anchor="middle" font-size="12" fill="currentColor">flow controller</text></g>
+        <g class="chp" style="animation-delay:1.9s"><rect x="84" y="98" width="56" height="24" rx="4" fill="#ffd84a" stroke="#101418"/><text x="112" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#101418">adapter</text></g>
+        <g class="chp" style="animation-delay:2.05s"><rect x="210" y="98" width="62" height="24" rx="4" fill="var(--soft)" stroke="var(--ink)"/><text x="241" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">tube 6 mm</text></g>
+        <g class="chp" style="animation-delay:2.2s"><rect x="356" y="98" width="62" height="24" rx="4" fill="#ffd84a" stroke="#101418"/><text x="387" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#101418">reducer</text></g>
+        <path class="pr" d="M48 182H150C165 182 165 214 180 214H520" stroke="var(--acc)" stroke-width="2.5" fill="none"/>
+        <text class="prl" x="56" y="176" font-size="11" fill="var(--acc)">50 bar</text><text class="prl" x="500" y="234" text-anchor="end" font-size="11" fill="var(--acc)">pressure after each part</text>
+      </svg>
+    </div>
+  </div>
+  <ol class="areas">
+    <li><span class="num">1</span><b>Name and save</b><p>Name the line, then Save or Save as copy. New starts a clean line.</p><button data-tour="0">Show me</button></li>
+    <li><span class="num">2</span><b>Saved lines</b><p>Load or delete saved lines. Export and Import move them between computers and app versions.</p><button data-tour="1">Show me</button></li>
+    <li><span class="num">3</span><b>Schematic</b><p>Your components in order, with the fittings and tube runs the solver found between them.</p><button data-tour="2">Show me</button></li>
+    <li><span class="num">4</span><b>Components</b><p>Drag cards to reorder; open one to set its ports, placement and flow data.</p><button data-tour="4">Show me</button></li>
+    <li><span class="num">5</span><b>Swagelok picks</b><p>Swagelok parts and tees are chosen for you. Switch part… or Switch tee… to choose your own.</p><button data-tour="6">Show me</button></li>
+    <li><span class="num">6</span><b>Add a component</b><p>Tanks, regulators, relief valves, filters, valves, hoses, MFCs, feedthroughs.</p><button data-tour="7">Show me</button></li>
+    <li><span class="num">7</span><b>Parts list</b><p>Every fitting per gap, linked to Swagelok, with a copyable order list.</p><button data-tour="8">Show me</button></li>
+    <li><span class="num">8</span><b>Pressure along the line</b><p>Inlet pressure and flow in, pressure after every part out, with the margin left for the flow controller.</p><button data-tour="9">Show me</button></li>
+    <li><span class="num">9</span><b>Solver settings</b><p>Tube sizes, tube allowance, elbows, bulkheads and thread joints.</p><button data-tour="10">Show me</button></li>
+  </ol>
+</div>
+<div id="builder" role="tabpanel" aria-labelledby="tabBuild">
 <section class="band">
   <div class="head">
     <div>
-      <h1>Gas line fitter</h1>
+      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.0</span></h1>
       <p class="sub">Place the components in flow order with their real port threads. The fewest Swagelok fittings and tube runs that join them are worked out from the catalogue, cheapest first when the count ties.</p>
     </div>
     <div class="kpi" id="kpi"><div class="k y"><b>…</b><span>loading catalogue</span></div></div>
@@ -136,9 +238,8 @@ pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-s
       <div class="add">
         <button class="p" id="addBtn">Add a component</button>
         <button id="browseBtn">Browse the catalogue</button>
-        <button id="resetBtn">Load the N₂O example</button>
       </div>
-      <details>
+      <details id="solverSet">
         <summary>Solver settings</summary>
         <div class="row"><label>Tube sizes</label><div class="chk" id="tubes"></div></div>
         <div class="row"><label for="tubeCost">Tube run</label><input id="tubeCost" type="number" min="0" step="1" value="15" style="width:90px"> <span class="note">€ allowance per run (316 seamless)</span></div>
@@ -156,6 +257,20 @@ pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-s
     </div>
   </div>
 </section>
+<section class="band" style="padding-top:0" id="presSec">
+  <h2>Pressure along the line</h2>
+  <div class="pin" id="pinForm">
+    <label>Gas<select id="cGas"><option value="N2O">Nitrous oxide, N₂O</option><option value="N2">Nitrogen, N₂</option><option value="Ar">Argon</option><option value="Xe">Xenon</option><option value="Kr">Krypton</option><option value="He">Helium</option><option value="air">Air</option></select></label>
+    <label>Gas temperature, °C<input id="cT" type="number" step="1"></label>
+    <label>Inlet pressure<select id="cMode"><option value="sat">N₂O saturation at that temperature</option><option value="set">typed, bar(a)</option></select></label>
+    <label>Inlet, bar(a) <span id="pSat"></span><input id="pIn" type="number" step="0.1" min="0"></label>
+    <label>Mass flow<span class="two"><input id="cFlow" type="number" step="any" min="0"><select id="cUnit"><option>mg/s</option><option>g/s</option><option>sccm</option><option>slm</option></select></span></label>
+    <label>Pressure after the last component, bar(a)<input id="cEnd" type="number" step="any" min="0"></label>
+    <label>Length of each tube run, m<input id="cTubeL" type="number" step="0.05" min="0"></label>
+  </div>
+  <div id="pchart"></div>
+  <div id="pres"><p class="note">Loading…</p></div>
+</section>
 <section class="band" style="padding-top:0">
   <details>
     <summary>How it decides, and its limits</summary>
@@ -169,6 +284,7 @@ pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-s
     </ul>
   </details>
 </section>
+</div>
 </main>
 </div>
 <div id="dlg" hidden></div>
@@ -260,10 +376,10 @@ const DEFFLT={relief:{win:'RL'},filter:{micron:2}};
 function mkFixed(type,pre){ const T=TYPES[type]; const base=pre?JSON.parse(JSON.stringify(PRESETS[pre])):{type,n:T.l,in:type==='tank'?null:{...P14},out:type==='ft'?null:{...P14}};
   return Object.assign({t:'fixed',sym:T.sym,branch:!!T.branch},base,{id:++uid}); }
 function mkSw(type,part){ const T=TYPES[type]; return {id:++uid,type,t:'pick',kind:T.sw,sym:T.sym,n:T.l+' (Swagelok)',branch:!!T.branch,flt:part?{}:{...(DEFFLT[T.sw]||{})},part:part||null}; }
-const EXAMPLE=()=>[mkFixed('tank','cyl'),mkFixed('reg','gce'),mkSw('relief'),mkSw('filter'),mkFixed('mfc','alicat'),Object.assign(mkSw('ball'),{tube:true}),mkFixed('ft','ft')];
+const EXAMPLE=()=>[mkFixed('tank','cyl'),Object.assign(mkFixed('reg','gce'),{setP:3}),mkSw('relief'),mkSw('filter'),mkFixed('mfc','alicat'),Object.assign(mkSw('ball'),{tube:true}),mkFixed('ft','ft')];
 let line=[], selIdx=-1, uid=0;
-function load(){try{const s=JSON.parse(localStorage.getItem('glf-line2')||'null'); if(Array.isArray(s)&&s.length){s.forEach(c=>{fixEnd(c.in);fixEnd(c.out);});line=s;uid=Math.max(...s.map(c=>c.id))+1;return;}}catch(e){} line=EXAMPLE();}
-function save(){try{localStorage.setItem('glf-line2',JSON.stringify(line))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('glf-line2')||'null'); if(Array.isArray(s)&&s.length){s.forEach(c=>{fixEnd(c.in);fixEnd(c.out);});line=s;uid=Math.max(...s.map(c=>c.id))+1;return;}}catch(e){} line=[];}
+function save(){if(TOUR)return;try{localStorage.setItem('glf-line2',JSON.stringify(line))}catch(e){}}
 const byPn=pn=>PARTS.find(p=>p.p===pn);
 const SYMK=new Set(['hose','ball']); // parts that work either way round
 
@@ -370,6 +486,16 @@ function filterEditor(c){
   h+=`<div class="row"><label>Cleaning</label><label style="min-width:0"><input type="checkbox" data-a="sc11" ${f.sc11?'checked':''}> SC-11 oxygen-clean only</label></div>`;
   return h+`<p class="note">${candidates(c,opts()).length} catalogue units match.</p>`;
 }
+function flowEditor(c,i){
+  const num=(k,label,unit,step,ph)=>`<div class="row"><label>${label}</label><input type="number" data-a="num" data-k="${k}" step="${step||'any'}" min="0" value="${c[k]==null?'':esc(c[k])}" placeholder="${esc(ph||'')}" style="width:140px"> <span class="note">${unit}</span></div>`;
+  let h='';
+  if(c.type==='reg')h+=num('setP','Set pressure','bar(g), outlet','0.1','e.g. 3');
+  if(c.type==='mfc')h+=num('dpMin','Needs at least','bar across it to control (data sheet)','0.05','e.g. 0.5');
+  if(c.t==='fixed'&&c.type==='hose')h+=num('hoseL','Hose length','m','0.05','e.g. 1')+num('hoseD','Hose bore','mm','0.1',String(boreOf(c.in)||''));
+  else if(c.t==='fixed'&&!['tank','mfc'].includes(c.type))h+=num('cv','Flow coefficient','Cv (blank: no pressure drop counted)','0.01','');
+  if(i<line.length-1&&!c.branch)h+=num('tubeL','Tube after it','m (blank: '+(+COND.tubeL||0)+' m)','0.05','');
+  return h?`<div class="gap" style="margin-top:10px">Flow data</div>`+h:'';
+}
 function renderList(){
   $('#list').innerHTML=line.map((c,i)=>`<div class="comp ${i===selIdx?'sel':''}" data-i="${i}">
    <div class="ch"><span class="grip" tabindex="0" role="button" aria-label="Drag to move; arrow keys also move it" title="Drag to move">⠿</span><span class="n">${i+1}. ${esc(c.n)}</span><span class="tag">${c.t==='pick'?(c.part?'Swagelok, your choice':'Swagelok, chosen by the tool'):'own part'}${c.branch?' · branch':''}${c.tube?' · tube after':''}</span>
@@ -383,6 +509,7 @@ function renderList(){
      ${c.branch?`<div class="row"><label>Tee style</label><select data-a="teestyle" style="flex:1">${Object.entries(TEESTYLE).map(([k,v])=>`<option value="${k}" ${(c.teeStyle||'')===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`:''}
      ${TYPES[c.type]&&TYPES[c.type].sw?`<div class="row"><label>Swagelok?</label><select data-a="sw"><option value="1" ${c.t==='pick'?'selected':''}>yes, a Swagelok part</option><option value="0" ${c.t!=='pick'?'selected':''}>no, my own part</option></select></div>`:''}
      ${c.t==='fixed'?endPicker(c,'in')+endPicker(c,'out'):`<p class="note">${c.part?'Your choice is fixed. These settings guide the automatic choice and the browser.':'The tool picks the unit, within these settings, that needs the fewest fittings.'}</p>`+filterEditor(c)}
+     ${flowEditor(c,i)}
    </div>`:''}
   </div>`).join('');
 }
@@ -393,7 +520,7 @@ function renderAll(){
   if(!r.err){ LAST={}; LASTTEE={}; r.chain.forEach((n,i)=>{ const c=line[i]; if(c.branch){const t=n.op.items.find(x=>x.tee); if(t)LASTTEE[c.id]=t.p.p;} if(c.t!=='pick')return; const it=(n.op.branch||n.op.items).find(x=>x.comp); if(it)LAST[c.id]=it.p.p; }); }
   updSide();
   renderList();
-  if(r.err){$('#bom').innerHTML=r.err.map(e=>`<p class="warn">${esc(e)}</p>`).join('');$('#kpi').innerHTML=`<div class="k y"><b>—</b><span>no complete line</span></div>`;if(r.empty){$('#svg').innerHTML='';$('#svg').setAttribute('height',120);$('#fig').style.minHeight='120px';$('#svg').innerHTML='<text x="24" y="66" font-size="15" fill="var(--mut)">Empty line: add a component to start.</text>';} else drawLine(null,null,r.bad);return;}
+  if(r.err){$('#bom').innerHTML=r.err.map(e=>`<p class="warn">${esc(e)}</p>`).join('');$('#kpi').innerHTML=`<div class="k y"><b>—</b><span>no complete line</span></div>`;if(r.empty){$('#svg').innerHTML='';$('#svg').setAttribute('height',120);$('#fig').style.minHeight='120px';$('#svg').innerHTML='<text x="24" y="66" font-size="15" fill="var(--mut)">Empty line: add a component to start.</text>';} else drawLine(null,null,r.bad);renderPressure(null);return;}
   const rows=[], agg=new Map(); let parts=0, tubes=0, eurSum=0, joints=0, nop=0;
   const addP=(p,why)=>{const a=agg.get(p.p)||{p,q:0,why:new Set()}; a.q++; a.why.add(why); agg.set(p.p,a);};
   const gaps=[];
@@ -424,7 +551,180 @@ function renderAll(){
   $('#bom').innerHTML=h;
   const cb=$('#copyBtn'); if(cb)cb.onclick=()=>{const t=[...agg.values()].map(a=>a.p.p+'\t'+a.q).join('\n'); navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='Copied part numbers and quantities.',()=>$('#copyMsg').textContent='Copy was blocked; select the table instead.');};
   drawLine(r,gaps);
+  renderPressure(r);
 }
+// ---------- pressure along the line: steady gas flow, isothermal, real-gas density (Peng–Robinson)
+// Each element maps the inlet pressure to an outlet pressure at the set mass flow:
+//  valves, check valves, regulators: Swagelok Cv gas formula (with choking at dp = p1/2)
+//  filters: dp = a·Q·(µ/µw) + b·Q²·(ρ/ρw), fitted to Swagelok water-flow data
+//  tube runs and hoses: Darcy–Weisbach in 40 steps, laminar 64/Re or Haaland, density updated each step
+//  fittings: loss coefficient K at the smallest bore of their ends
+const GASES={
+  N2O:{l:'Nitrous oxide, N₂O',M:44.013,Tc:309.57,Pc:72.45,w:0.141,mu:14.6,k:1.27},
+  N2:{l:'Nitrogen, N₂',M:28.013,Tc:126.2,Pc:33.98,w:0.037,mu:17.6,k:1.40},
+  Ar:{l:'Argon',M:39.948,Tc:150.86,Pc:48.98,w:-0.002,mu:22.3,k:1.67},
+  Xe:{l:'Xenon',M:131.29,Tc:289.73,Pc:58.42,w:0.008,mu:22.8,k:1.67},
+  Kr:{l:'Krypton',M:83.798,Tc:209.48,Pc:55.25,w:-0.001,mu:24.8,k:1.67},
+  He:{l:'Helium',M:4.0026,Tc:5.19,Pc:2.27,w:-0.39,mu:19.6,k:1.66},
+  air:{l:'Air',M:28.96,Tc:132.5,Pc:37.86,w:0.035,mu:18.1,k:1.40}
+};
+const RU=8.314462, BAR=1e5, ATM=1.01325;
+const DEFCOND={v:1,gas:'N2O',T:20,inMode:'sat',pIn:50,flow:1,unit:'mg/s',pEnd:0.001,tubeL:0.5};
+let COND={...DEFCOND};
+function loadCond(){ try{ const c=JSON.parse(localStorage.getItem('glf-cond')||'null'); if(c&&typeof c==='object')COND={...DEFCOND,...c}; }catch(e){} }
+function saveCond(){ try{ localStorage.setItem('glf-cond',JSON.stringify(COND)); }catch(e){} }
+// N2O vapour pressure, ESDU 91022 correlation, bar(a)
+function psatN2O(T){ const Tc=309.57, pc=72.51, Tr=T/Tc; if(Tr>=1)return null; const t=1-Tr; return pc*Math.exp((-6.71893*t+1.35966*t**1.5-1.3779*t**2.5-4.051*t**5)/Tr); }
+function Zpr(g,p,T){
+  const Tr=T/g.Tc, k=0.37464+1.54226*g.w-0.26992*g.w*g.w, al=(1+k*(1-Math.sqrt(Tr)))**2;
+  const a=0.45724*RU*RU*g.Tc*g.Tc/(g.Pc*BAR)*al, b=0.07780*RU*g.Tc/(g.Pc*BAR);
+  const A=a*p*BAR/(RU*RU*T*T), B=b*p*BAR/(RU*T);
+  let Z=1; for(let i=0;i<80;i++){ const f=Z**3-(1-B)*Z*Z+(A-3*B*B-2*B)*Z-(A*B-B*B-B**3), d=3*Z*Z-2*(1-B)*Z+(A-3*B*B-2*B); const n=Z-f/d; if(Math.abs(n-Z)<1e-12){Z=n;break;} Z=n; }
+  return Math.min(1.2,Math.max(Z,0.05));
+}
+const rhoOf=(g,p,T)=>p*BAR*g.M/1000/(Zpr(g,p,T)*RU*T);
+const muOf=(g,T)=>g.mu*1e-6*Math.pow(T/293.15,0.7);
+// mass flow, kg/s
+function mdotOf(g){ const v=+COND.flow||0, rs=ATM*BAR*g.M/1000/(RU*273.15); // standard: 0 °C, 1 atm
+  return COND.unit==='mg/s'?v*1e-6:COND.unit==='g/s'?v*1e-3:COND.unit==='sccm'?v*1e-6/60*rs:COND.unit==='slm'?v*1e-3/60*rs:v*1e-6; }
+// bores, mm
+const TUBEID={'1/16 in':0.86,'1/8 in':1.75,'3/16 in':2.98,'1/4 in':4.57,'5/16 in':6.16,'3/8 in':7.75,'1/2 in':10.21,'2 mm':1.4,'3 mm':2.0,'4 mm':2.5,'6 mm':4.0,'8 mm':6.0,'10 mm':8.0,'12 mm':10.0};
+const THRBORE={'1/16':1.8,'1/8':4.4,'1/4':7.1,'3/8':10,'1/2':12.7,'10-32':2.0,'M5 x 0.8':2.4,'M12 x 1.0':7,'M18 x 1.5':10,'No. 11':4,'other':4};
+const boreOf=e=>!e?null:(e.f==='TF'||e.f==='TA')?(TUBEID[e.s]||4):(THRBORE[e.s]||4);
+const minBore=es=>Math.min(...es.map(boreOf).filter(Boolean));
+// one element: forward(p1) -> {p2} or {fail:'why'}; p in bar(a)
+function elCv(cv,g,T,m){ // Swagelok gas sizing: q scfm = 22.67 Cv p1 (1-2dp/3p1) sqrt(dp/(p1 Gg T1 Z1)), psia, °R
+  return p1=>{ if(!(cv>0))return{p2:p1,flag:'no Cv'};
+    const Gg=g.M/28.96, TR=T*1.8, Z=Zpr(g,p1,T), P1=p1*14.5038;
+    const q=m/(ATM*BAR*g.M/1000/(RU*288.71))/0.0283168*60; // scfm at 60 °F, 14.7 psia
+    const qf=dp=>22.67*cv*P1*(1-2*dp/(3*P1))*Math.sqrt(dp/(P1*Gg*TR*Z));
+    const qmax=qf(P1/2); if(q>qmax)return{fail:'choked: Cv '+cv+' cannot pass this flow below '+(p1).toFixed(2)+' bar(a) inlet', choke:true};
+    let lo=0,hi=P1/2; for(let i=0;i<60;i++){const mid=(lo+hi)/2; if(qf(mid)<q)lo=mid; else hi=mid;}
+    const p2=p1-(lo+hi)/2/14.5038; return{p2,choke:(p1-p2)>0.45*p1}; };
+}
+function elK(K,D,g,T,m){ const A=Math.PI*(D/1000)**2/4;
+  return p1=>{ let p2=p1; for(let i=0;i<4;i++){ const r=rhoOf(g,(p1+p2)/2,T), v=m/(r*A); p2=p1-K*r*v*v/2/BAR; if(p2<=0)return{fail:'flow too high for this bore'}; } return{p2}; }; }
+function elPipe(L,D,g,T,m,rough){ const d=D/1000, A=Math.PI*d*d/4, mu=muOf(g,T), N=40; rough=rough||1;
+  return p1=>{ let p=p1, Ma=0; for(let i=0;i<N;i++){ const r=rhoOf(g,p,T), v=m/(r*A), Re=r*v*d/mu;
+      const f=Re<2300?64/Math.max(Re,1e-9):Math.pow(-1.8*Math.log10(Math.pow(1.5e-6/d/3.7,1.11)+6.9/Re),-2);
+      const c=Math.sqrt(g.k*Zpr(g,p,T)*RU*T/(g.M/1000)); Ma=Math.max(Ma,v/c);
+      p-=rough*f*(L/N)/d*r*v*v/2/BAR; if(p<=0||Ma>0.9)return{fail:'tube chokes: flow too high for this bore and length',choke:true}; }
+    return{p2:p,flag:Ma>0.3?'Mach '+Ma.toFixed(2)+': rough estimate':''}; }; }
+function elFilt(a,b,g,T,m){ const mu=muOf(g,T);
+  return p1=>{ let p2=p1; for(let i=0;i<6;i++){ const r=rhoOf(g,Math.max((p1+p2)/2,1e-4),T), Q=m/r/6.309e-5; // US gal/min, actual
+      const dp=(a*(mu/1.0e-3)*Q+b*(r/998)*Q*Q)/14.5038; p2=p1-dp; if(p2<=0)return{fail:'filter cannot pass this flow'}; }
+    return{p2,flag:(p1-p2)>0.3*p1?'large drop: rough estimate':''}; }; }
+function backward(fw,p2){ // smallest inlet pressure that gives p2 at the outlet
+  let lo=p2, hi=Math.max(p2*2,p2+0.01); for(let i=0;i<60;i++){ const r=fw(hi); if(!r.fail&&r.p2>=p2)break; hi*=2; if(hi>5000)return null; }
+  for(let i=0;i<80;i++){ const mid=(lo+hi)/2, r=fw(mid); if(r.fail||r.p2<p2)lo=mid; else hi=mid; } return hi; }
+// the flow path in order: [{name, grp, fw, basis, c?, ctrl?, reg?, tee?}]
+function flowPath(r){
+  const g=GASES[COND.gas]||GASES.N2O, T=(+COND.T||20)+273.15, m=mdotOf(g), out=[];
+  const tubeL=c=>c&&c.tubeL!=null&&c.tubeL!==''?+c.tubeL:(+COND.tubeL||0);
+  r.chain.forEach((n,i)=>{ const c=line[i];
+    if(n.gap){ const prev=line[i-1], grp='Between '+prev.n+' and '+c.n;
+      n.gap.items.forEach(it=>{
+        if(it.tube){ const L=tubeL(prev), D=TUBEID[it.tube]||4; out.push({grp,name:'tube '+it.tube+', '+L+' m',fw:elPipe(L,D,g,T,m),basis:'Darcy–Weisbach, bore '+D+' mm'}); }
+        else { const p=it.p, el=/Elbow/.test(p.g)?0.75:0.2, D=minBore(p.e); out.push({grp,name:p.p,fw:elK(el,D,g,T,m),basis:'K '+el+' at '+D+' mm'}); } }); }
+    const grp=c.n;
+    if(c.branch){ const t=n.op.items.find(x=>x.tee); if(t){ const D=minBore([t.p.e[0],t.p.e[1]]); out.push({grp,name:'tee run '+t.p.p,fw:elK(0.4,D,g,T,m),basis:'K 0.4 at '+D+' mm',tee:c}); } return; }
+    const part=c.t==='pick'?n.op.items[0]&&n.op.items[0].p:null, x=(part&&part.x)||{}; const n0=out.length; flowComp(); if(out.length>n0&&x.prat)out[out.length-1].prat=x.prat; return;
+    function flowComp(){
+    if(c.type==='tank'){ out.push({grp,name:c.n,src:true,c}); return; }
+    if(c.type==='mfc'){ out.push({grp,name:c.n,ctrl:true,c,basis:'controls the flow'}); return; }
+    if(c.type==='reg'){ const cv=part?x.cv:(+c.cv||0), set=c.setP!=null&&c.setP!==''?+c.setP+ATM:null, cvf=elCv(cv,g,T,m);
+      out.push({grp,name:part?part.p:c.n,c,reg:true,basis:set==null?'no set pressure given':'set '+(+c.setP).toFixed(2)+' bar(g)'+(cv?', Cv '+cv:''),
+        fw:p1=>{ if(set==null)return{p2:p1,flag:'set pressure missing'}; if(p1<set){ const r=cv?cvf(p1):{p2:p1}; return r.fail?r:{p2:r.p2,flag:'inlet below set pressure: regulator wide open'}; }
+          if(cv){ const r=cvf(p1); if(r.fail||r.p2<set)return r.fail?r:{p2:r.p2,flag:'Cv limits flow: outlet below set pressure'}; } return{p2:set}; }}); return; }
+    if(c.type==='hose'&&(part||c.hoseL)){ const L=part?(x.len||12)*0.0254:+c.hoseL, D=part?x.bore:(+c.hoseD||boreOf(c.in)||4);
+      out.push({grp,name:part?part.p:c.n,fw:elPipe(L,D,g,T,m,part?x.rough:1),basis:'hose '+L.toFixed(2)+' m, bore '+(+D).toFixed(1)+' mm'+(part&&x.rough>1?', corrugated ×'+x.rough:'')}); return; }
+    if(part&&part.k==='filter'&&x.fa!=null){ out.push({grp,name:part.p,fw:elFilt(x.fa,x.fb,g,T,m),basis:'catalogue water-flow fit'}); return; }
+    if(part&&part.k==='check'){ const cr=(x.crack==='1/3'?1/3:+x.crack||0)/14.5038, cvf=elCv(x.cv,g,T,m);
+      out.push({grp,name:part.p,fw:p1=>{const r=cvf(p1-cr); return r.fail?r:{p2:r.p2,choke:r.choke};},basis:'cracking '+(cr*1000).toFixed(0)+' mbar + Cv '+x.cv}); return; }
+    if(part&&x.cv){ out.push({grp,name:part.p,fw:elCv(x.cv,g,T,m),basis:'Cv '+x.cv}); return; }
+    if(c.t==='fixed'&&+c.cv>0){ out.push({grp,name:c.n,fw:elCv(+c.cv,g,T,m),basis:'Cv '+c.cv+' (your value)'}); return; }
+    out.push({grp,name:part?part.p:c.n,fw:p1=>({p2:p1}),basis:'no flow data: counted as no drop',nodata:true});
+    }
+  });
+  return {els:out,g,T,m};
+}
+function solvePressure(r){
+  const P=flowPath(r), els=P.els, warn=[];
+  const src=els.findIndex(e=>e.src); let pIn;
+  if(COND.inMode==='sat'){ if(COND.gas!=='N2O')warn.push('Saturation pressure is only worked out for N₂O; using the inlet pressure you typed.'); const ps=COND.gas==='N2O'?psatN2O(P.T):null; pIn=ps||(+COND.pIn||1); if(COND.gas==='N2O'&&!ps)warn.push('Above the N₂O critical temperature (36.4 °C): there is no saturation pressure; using the typed inlet pressure.'); if(!ps)pIn=+COND.pIn||1; }
+  else pIn=+COND.pIn||1;
+  const ctrl=els.findIndex(e=>e.ctrl); if(els.filter(e=>e.ctrl).length>1)warn.push('More than one flow controller: only the first is treated as the control point.');
+  const rows=els.map(e=>({...e,p1:null,p2:null}));
+  // forward from the source
+  let p=pIn, broke=null; const stop=ctrl>=0?ctrl:rows.length;
+  for(let i=Math.max(src,0);i<stop;i++){ const e=rows[i]; e.p1=p; if(e.src){e.p2=p;continue;} const q=e.fw(p); if(q.fail){e.fail=q.fail;broke=i;break;} e.p2=q.p2; e.flag=q.flag||(q.choke?'near choking':''); p=q.p2; }
+  let pEnd=+COND.pEnd; if(!(pEnd>=0))pEnd=0.001;
+  const res={rows,pIn,warn,g:P.g,T:P.T,m:P.m,ctrl,broke};
+  if(ctrl>=0&&broke==null){ // backward from the end to the controller
+    let q=Math.max(pEnd,1e-6), bad=null;
+    for(let i=rows.length-1;i>ctrl;i--){ const e=rows[i]; e.p2=q; if(e.reg)warn.push(e.name+' sits after the flow controller; its set pressure is not modelled there.');
+      const fw=e.reg?(x=>({p2:x})):e.fw; const p1=backward(fw,q); if(p1==null){e.fail='cannot pass this flow';bad=i;break;} e.p1=p1; q=p1; }
+    const C=rows[ctrl]; C.p1=p; C.p2=q; res.ctrlIn=p; res.ctrlOut=q; res.avail=p-q; res.need=+C.c.dpMin||0; res.downBad=bad;
+  } else if(broke==null){ res.endP=p; res.surplus=p-pEnd; }
+  return res;
+}
+const fb=v=>v==null||!isFinite(v)?'—':v>=100?v.toFixed(0):v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=0.01?v.toFixed(3):(+v.toPrecision(2)).toString();
+const fdp=v=>v==null||!isFinite(v)?'—':v>=1?v.toFixed(2)+' bar':v>=1e-3?(v*1000).toFixed(v>=0.1?0:1)+' mbar':v>=1e-6?(v*1e5).toFixed(1)+' Pa':'< 0.1 Pa';
+function renderPressure(r){
+  const box=$('#pres'); if(!box)return;
+  const g=GASES[COND.gas]||GASES.N2O;
+  const ps=COND.gas==='N2O'?psatN2O((+COND.T||20)+273.15):null;
+  $('#pSat').textContent=COND.inMode==='sat'?(ps?'= '+ps.toFixed(1)+' bar(a) at '+(+COND.T)+' °C':'no saturation above 36.4 °C'):'';
+  $('#pIn').disabled=COND.inMode==='sat'&&!!ps;
+  if(!r||r.err){ box.innerHTML='<p class="note">The pressure profile appears once the line is complete.</p>'; $('#pchart').innerHTML=''; return; }
+  const R=solvePressure(r), rows=R.rows;
+  // summary per group (gap or component)
+  const groups=[]; rows.forEach(e=>{ let G=groups[groups.length-1]; if(!G||G.grp!==e.grp){G={grp:e.grp,items:[]};groups.push(G);} G.items.push(e); });
+  const kpi=[];
+  if(R.broke!=null) kpi.push(`<div class="k warnk"><b>stops</b><span>${esc(rows[R.broke].name)} cannot pass the flow</span></div>`);
+  else if(R.ctrl>=0){ const ok=R.avail>=R.need; kpi.push(`<div class="k ${ok&&R.avail>0?'y':'warnk'}"><b>${fdp(R.avail)}</b><span>available across ${esc(rows[R.ctrl].name)}${R.need?' (needs '+fdp(R.need)+')':''}</span></div>`);
+    kpi.push(`<div class="k"><b>${fb(R.ctrlIn)}</b><span>bar(a) at its inlet</span></div>`); }
+  else kpi.push(`<div class="k ${R.surplus>=0?'y':'warnk'}"><b>${fb(R.endP)}</b><span>bar(a) at the line end</span></div>`);
+  const big=rows.filter(e=>e.p1!=null&&e.p2!=null&&!e.src&&!e.ctrl&&!e.reg).sort((a,b)=>(b.p1-b.p2)-(a.p1-a.p2))[0];
+  if(big)kpi.push(`<div class="k"><b>${fdp(big.p1-big.p2)}</b><span>largest drop: ${esc(big.name)}</span></div>`);
+  const notes=[...R.warn];
+  if(R.ctrl>=0&&R.broke==null){ if(R.avail<=0)notes.push('No pressure is left across the flow controller: the line cannot deliver this flow.'); else if(R.need&&R.avail<R.need)notes.push(`The flow controller needs ${fdp(R.need)} but only ${fdp(R.avail)} is available: raise the regulator set pressure.`); }
+  if(R.ctrl<0&&R.broke==null){ if(R.surplus<0)notes.push('The line cannot reach the end pressure at this flow.'); else notes.push(`Nothing in the line controls the flow: ${fdp(R.surplus)} is left over at the end, so the real flow will rise until that is used up. Add a flow controller or an orifice.`); }
+  const info=[];
+  rows.forEach(e=>{ if(e.tee&&e.p1!=null){ const c=e.tee, w=(CAT.windows||[]).find(w=>c.flt&&w.id===c.flt.win), pg=e.p1-ATM; if(!w)return;
+    if(pg>=w.hi)notes.push(`${c.n}: the line is at ${pg.toFixed(1)} bar(g) there, above the top of its ${w.l} window: it would vent. Pick a higher window.`);
+    else info.push(`${c.n}: the line is at ${pg.toFixed(1)} bar(g) there; set it between ${Math.max(pg*1.1,w.lo).toFixed(1)} and ${w.hi} bar(g) (${w.l} window).`); } });
+  rows.forEach(e=>{ if(e.p1!=null&&e.p1-ATM>(e.prat||1e9))notes.push(e.name+': above its pressure rating.'); });
+  if(COND.gas==='N2O'&&COND.inMode==='sat'&&rows.some(e=>e.reg))notes.push('Saturated N₂O cools strongly as it drops through the regulator (Joule–Thomson) and can condense or freeze the seat at high flow. Not modelled here: temperature is held constant along the line.');
+  rows.filter(e=>e.reg&&(e.c.setP==null||e.c.setP==='')).forEach(e=>notes.push(e.c.n+' has no set pressure yet: open it and type one, otherwise it is treated as fully open.'));
+  if(rows.some(e=>e.nodata))notes.push('Components marked "no flow data" are counted as no drop. Give them a Cv in their editor for a better estimate.');
+  let h=`<div class="kpi">${kpi.join('')}</div>`;
+  h+=notes.map(t=>`<p class="warn">${esc(t)}</p>`).join('')+info.map(t=>`<p class="note">${esc(t)}</p>`).join('');
+  h+=`<table class="stack"><thead><tr><th>Element</th><th class="num">In, bar(a)</th><th class="num">Drop</th><th class="num">Out, bar(a)</th><th>Basis</th></tr></thead><tbody>`;
+  groups.forEach(G=>{ const a=G.items[0], z=G.items[G.items.length-1], gap=/^Between /.test(G.grp);
+    const dp=(a.p1!=null&&z.p2!=null)?a.p1-z.p2:null;
+    const basis=G.items.some(e=>e.fail)?G.items.find(e=>e.fail).fail:gap?G.items.map(e=>e.name).join(', '):(a.basis||'')+(a.flag?' · '+a.flag:'')+(z.flag&&z!==a?' · '+z.flag:'');
+    h+=`<tr class="${gap?'gp':''}${G.items.some(e=>e.fail)?' bad':''}"><td>${esc(gap?G.grp:G.grp)}</td><td class="num">${fb(a.p1)}</td><td class="num">${a.src?'—':a.ctrl?fdp(dp)+' (control)':fdp(dp)}</td><td class="num">${fb(z.p2)}</td><td class="note">${esc(basis)}${gap&&G.items.some(e=>e.flag)?' · '+esc(G.items.filter(e=>e.flag).map(e=>e.flag)[0]):''}</td></tr>`; });
+  h+=`</tbody></table>`;
+  h+=`<p class="note">Mass flow ${fb(R.m*1e6)} mg/s of ${esc(g.l)} at ${(R.T-273.15).toFixed(0)} °C. Gas only, temperature constant, steady flow. Cv and pressure ratings from Swagelok product pages; filter resistance fitted to Swagelok's water-flow data (catalogue MS-01-92); fittings use loss coefficients at their smallest bore. Treat it as an estimate for sizing, not a test result.</p>`;
+  box.innerHTML=h;
+  drawPressure(R,groups);
+}
+function drawPressure(R,groups){
+  const el=$('#pchart'), W=Math.max(320,el.clientWidth||640), H=230, L=54, Rm=14, T0=14, B=58;
+  const pts=[]; groups.forEach(G=>{ const a=G.items[0], z=G.items[G.items.length-1]; if(a.p1!=null)pts.push({p:a.p1,lab:/^Between /.test(G.grp)?'':G.grp,gap:/^Between /.test(G.grp)}); if(z.p2!=null)pts.push({p:z.p2,lab:'',gap:true}); });
+  const ok=pts.filter(q=>q.p>0); if(ok.length<2){el.innerHTML='';return;}
+  const lo=Math.pow(10,Math.floor(Math.log10(Math.min(...ok.map(q=>q.p))))), hi=Math.pow(10,Math.ceil(Math.log10(Math.max(...ok.map(q=>q.p)))+1e-9));
+  const y=p=>T0+(H-T0-B)*(1-(Math.log10(p)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)||1));
+  const x=i=>L+(W-L-Rm)*(i/(ok.length-1));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Pressure along the line, logarithmic scale">`;
+  for(let d=lo;d<=hi*1.0001;d*=10){ s+=`<line x1="${L}" x2="${W-Rm}" y1="${y(d)}" y2="${y(d)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(d)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${d>=1?d:d.toExponential(0)}</text>`; }
+  s+=`<text x="4" y="10" font-size="11" fill="var(--mut)">bar(a)</text>`;
+  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${ok.map((q,i)=>x(i)+','+y(q.p)).join(' ')}"/>`;
+  ok.forEach((q,i)=>{ if(!q.gap){ s+=`<circle cx="${x(i)}" cy="${y(q.p)}" r="4" fill="var(--acc)"/>`; const t=q.lab.length>16?q.lab.slice(0,15)+'…':q.lab; s+=`<text transform="translate(${x(i)},${H-B+14}) rotate(28)" font-size="11" fill="var(--ink)">${esc(t)}</text>`; } });
+  el.innerHTML=s+'</svg>';
+}
+
 // ---------- schematic
 function sym(kind,x,y){
   const s='stroke="currentColor" fill="var(--bg)" stroke-width="1.6"';
@@ -544,11 +844,11 @@ $('#list').addEventListener('change',ev=>{
   if(a==='sc11'){c.flt=c.flt||{}; c.flt.sc11=t.checked;}
   if(a==='tube')c.tube=t.checked;
   if(a==='teestyle'){c.teeStyle=t.value;c.tee=null;}
+  if(a==='num'){const k=t.dataset.k; if(t.value==='')delete c[k]; else c[k]=+t.value;}
   renderAll();
 });
 $('#addBtn').onclick=()=>openAdd();
 $('#browseBtn').onclick=()=>openBrowse('',null);
-$('#resetBtn').onclick=()=>guard(()=>{line=EXAMPLE();selIdx=-1;CUR={id:null,name:'N₂O example',saved:null};saveCur();closeDlg();renderAll();});
 ['tubeCost','optR','optEl','optNoPrice','optThr'].forEach(id=>$('#'+id).addEventListener('change',renderAll));
 $('#tubes').addEventListener('change',renderAll);
 new ResizeObserver(()=>{ if(CAT)renderAll(); }).observe($('#fig'));
@@ -615,8 +915,27 @@ $('#dlg').addEventListener('change',ev=>{ const t=ev.target; if(!D||D.m!=='brows
 document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&D)closeDlg(); });
 
 // ---------- saved lines: private per person in the artifact's store; this browser only when the store is not available
-let DB=null, UIDV=null, ASSETS=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
-const lineJSON=()=>JSON.stringify(line.map(c=>{const o={...c}; return o;}));
+let DB=null, UIDV=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
+// Saved-line format. Raise SCHEMA when the stored shape changes and teach migrate() the step;
+// older saves are upgraded when they are loaded, never rewritten behind the user's back.
+const APP_VERSION='1.0', SCHEMA=2;
+function migrateLine(arr,notes){
+  const L=Array.isArray(arr)?arr:[]; let id=0;
+  L.forEach(c=>{ if(!c||typeof c!=='object')return; if(!c.id)c.id=++id+1000; fixEnd(c.in); fixEnd(c.out);
+    if(c.type&&!TYPES[c.type]){notes.push(c.n+': unknown component type, kept as "other".'); c.type='other'; c.sym='box';}
+    if(c.part&&PARTS.length&&!byPn(c.part)){notes.push(c.n+': '+c.part+' is no longer in the catalogue, back to automatic.'); c.part=null;}
+    if(c.tee&&PARTS.length&&!byPn(c.tee)){notes.push(c.n+': tee '+c.tee+' is no longer in the catalogue, back to automatic.'); c.tee=null;} });
+  return L.filter(c=>c&&typeof c==='object');
+}
+// any saved document (v1: line only; v2: line + flow conditions) -> {line, cond, notes}
+function migrate(d){
+  const notes=[]; const v=+d.v||1;
+  if(v>SCHEMA)notes.push('Saved by a newer version of the app; loaded what this version understands.');
+  let ln=d.line; if(typeof ln==='string'){try{ln=JSON.parse(ln)}catch(e){ln=[]}}
+  let cond=d.cond; if(typeof cond==='string'){try{cond=JSON.parse(cond)}catch(e){cond=null}}
+  return {line:migrateLine(ln,notes),cond:{...DEFCOND,...(cond||{})},notes};
+}
+const lineJSON=()=>JSON.stringify(line.map(c=>{const o={...c}; return o;}))+'|'+JSON.stringify(COND);
 const dirty=()=>CUR.saved!==lineJSON();
 function saveCur(){try{localStorage.setItem('glf-cur',JSON.stringify(CUR))}catch(e){}}
 function loadCur(){try{const c=JSON.parse(localStorage.getItem('glf-cur')||'null'); if(c&&typeof c.name==='string')CUR=c;}catch(e){}}
@@ -633,35 +952,50 @@ function renderSaved(){
 function updSide(){ const n=$('#lineName'); if(document.activeElement!==n)n.value=CUR.name; $('#saveState').textContent=CUR.id?(dirty()?'Unsaved changes':'Saved '+when(CUR.savedAt||Date.now())):(line.length?'Not saved yet':'Empty line'); renderSaved(); }
 async function doSave(asCopy){
   const id=(!CUR.id||asCopy)?newId():CUR.id; const name=(($('#lineName').value||'').trim()||'Untitled line')+(asCopy&&CUR.id?' (copy)':'');
-  const d={id,name,saved:Date.now(),n:line.length,line:lineJSON()};
-  try{ await storePut(d); CUR={id,name,saved:d.line,savedAt:d.saved}; saveCur(); updSide(); }
+  const d={id,name,saved:Date.now(),n:line.length,v:SCHEMA,app:APP_VERSION,line:JSON.stringify(line),cond:JSON.stringify(COND)};
+  try{ await storePut(d); CUR={id,name,saved:lineJSON(),savedAt:d.saved}; saveCur(); updSide(); }
   catch(e){ $('#saveState').textContent='Could not save: '+(e&&e.code==='quota_exceeded'?'storage is full, delete an old line':'try again'); }
 }
 function confirmDlg(title,text,yes,fn){ showDlg(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="p" data-d="yes">${esc(yes)}</button><button data-d="close">Cancel</button></div>`); D={m:'confirm',fn}; }
 function guard(fn){ if(line.length&&dirty())confirmDlg('Discard unsaved changes?','"'+CUR.name+'" has changes that are not saved.','Discard them',fn); else fn(); }
-$('#newBtn').onclick=()=>guard(()=>{ line=[]; selIdx=-1; CUR={id:null,name:'Untitled line',saved:null}; saveCur(); closeDlg(); renderAll(); });
+$('#newBtn').onclick=()=>guard(()=>{ line=[]; selIdx=-1; COND={...DEFCOND}; saveCond(); condToForm(); CUR={id:null,name:'Untitled line',saved:null}; saveCur(); closeDlg(); renderAll(); });
 $('#saveBtn').onclick=()=>doSave(false);
 $('#saveAsBtn').onclick=()=>doSave(true);
 $('#lineName').addEventListener('change',()=>{CUR.name=$('#lineName').value.trim()||'Untitled line'; saveCur(); if(CUR.id)doSave(false); else updSide();});
 $('#saved').addEventListener('click',ev=>{ const b=ev.target.closest('button[data-s]'); if(!b)return; const id=b.closest('.sv').dataset.id; const d=SAVED.find(x=>x.id===id); if(!d)return;
-  if(b.dataset.s==='load')guard(()=>{ try{ line=JSON.parse(d.line); line.forEach(c=>{fixEnd(c.in);fixEnd(c.out);}); uid=Math.max(0,...line.map(c=>c.id||0))+1; CUR={id:d.id,name:d.name,saved:d.line,savedAt:d.saved}; saveCur(); selIdx=-1; closeDlg(); renderAll(); }catch(e){} });
+  if(b.dataset.s==='load')guard(()=>{ try{ const m=migrate(d); line=m.line; COND=m.cond; saveCond(); condToForm(); uid=Math.max(0,...line.map(c=>c.id||0))+1; CUR={id:d.id,name:d.name,saved:lineJSON(),savedAt:d.saved}; saveCur(); selIdx=-1; closeDlg(); renderAll(); $('#xState').textContent=m.notes.join(' '); }catch(e){ $('#xState').textContent='That line could not be read.'; } });
   if(b.dataset.s==='del')confirmDlg('Delete "'+d.name+'"?','This removes the saved line for good.','Delete',async()=>{ closeDlg(); await storeDel(id).catch(()=>{}); if(CUR.id===id){CUR.id=null;CUR.saved=null;saveCur();} updSide(); });
 });
+
+// export / import: portable files, also how lines move between computers or from a local copy to the hosted one
+function download(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+$('#exportBtn').onclick=()=>{ const cur={id:CUR.id||'unsaved',name:CUR.name,saved:Date.now(),n:line.length,v:SCHEMA,app:APP_VERSION,line:JSON.stringify(line),cond:JSON.stringify(COND)};
+  const all=[...SAVED]; if(!CUR.id||dirty())all.unshift(cur);
+  const f={format:'gas-line-fitter',v:SCHEMA,app:APP_VERSION,exported:new Date().toISOString(),lines:all};
+  try{ download('gas-lines-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(f,null,1)); $('#xState').textContent=all.length+' line'+(all.length===1?'':'s')+' exported.'; }catch(e){ $('#xState').textContent='The download was blocked here.'; } };
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async ev=>{ const f=ev.target.files[0]; ev.target.value=''; if(!f)return;
+  try{ const j=JSON.parse(await f.text()); const L=Array.isArray(j)?j:Array.isArray(j.lines)?j.lines:[j]; let n=0;
+    for(const d of L){ if(!d||!d.line)continue; const m=migrate(d); await storePut({id:newId(),name:String(d.name||'Imported line').slice(0,120),saved:Date.now(),n:m.line.length,v:SCHEMA,app:APP_VERSION,line:JSON.stringify(m.line),cond:JSON.stringify(m.cond)}); n++; }
+    $('#xState').textContent=n?n+' line'+(n===1?'':'s')+' imported into Saved lines.':'No lines found in that file.'; }
+  catch(e){ $('#xState').textContent='That file could not be read.'; } };
 async function initStore(){
   try{ DB=await window.claude?.use?.('db'); const U=await window.claude?.use?.('user'); UIDV=U?await U.id():null; }catch(e){DB=null;}
   const c=col();
   if(c){ let t=setTimeout(()=>{$('#saved').innerHTML='<p class="state">Saved lines cannot be reached yet.</p>';},10000);
     c.orderBy('saved','desc').onSnapshot(q=>{clearTimeout(t); SAVED=q.docs.map(x=>x.data()).filter(Boolean); renderSaved();},e=>{clearTimeout(t); SAVED=LS.list(); renderSaved();}); }
   else { SAVED=LS.list(); renderSaved(); }
-  // logo: an image you upload, shared with everyone who opens the tool
-  try{ ASSETS=await window.claude?.use?.('assets'); }catch(e){ASSETS=null;}
-  const showLogo=id=>{ $('#logo').innerHTML=id?`<img alt="Logo" src="/_blob/${encodeURIComponent(id)}">`:''; if(ASSETS){ const b=document.createElement('button'); b.className='ghost'; b.textContent=id?'Change logo':'Add logo'; b.onclick=()=>$('#logoFile').click(); $('#logo').appendChild(b);} };
-  if(DB){ DB.doc('settings/brand').onSnapshot(sn=>showLogo(sn.exists?sn.data().logo:null),()=>showLogo(null)); } else showLogo(null);
-  $('#logoFile').onchange=async ev=>{ const f=ev.target.files[0]; if(!f||!ASSETS||!DB)return; try{ const a=await ASSETS.upload(f); await DB.doc('settings/brand').set({logo:a.id}); }catch(e){ $('#saveState').textContent='Logo upload failed'; } ev.target.value=''; };
   // desktop app
   try{ const dk=await window.claude?.use?.('desktop'); const st=dk&&dk.install?await dk.install.state():null;
     if(st==='available'||st==='installed'){ $('#appSec').hidden=false; const b=$('#installBtn'); b.textContent=st==='installed'?'Open the desktop app':'Install as desktop app'; b.onclick=()=>st==='installed'?dk.install.open?.():dk.install.request(); } }catch(e){}
 }
+
+
+// ---------- flow conditions form
+function condToForm(){ $('#cGas').value=COND.gas; $('#cT').value=COND.T; $('#cMode').value=COND.inMode; $('#pIn').value=COND.pIn; $('#cFlow').value=COND.flow; $('#cUnit').value=COND.unit; $('#cEnd').value=COND.pEnd; $('#cTubeL').value=COND.tubeL; }
+$('#pinForm').addEventListener('change',()=>{ const n=(id,d)=>{const v=parseFloat($(id).value); return isFinite(v)?v:d;};
+  COND={...COND,gas:$('#cGas').value,T:n('#cT',20),inMode:$('#cMode').value,pIn:n('#pIn',COND.pIn),flow:n('#cFlow',0),unit:$('#cUnit').value,pEnd:n('#cEnd',0.001),tubeL:n('#cTubeL',0.5)};
+  saveCond(); renderAll(); });
 
 // ---------- data
 fetch('catalog.json').then(r=>r.json()).then(d=>{
@@ -671,8 +1005,87 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
   const order=TUBE.filter(s=>tubeSizes.includes(s));
   $('#tubes').innerHTML=order.map(s=>`<label><input type="checkbox" value="${esc(s)}" ${['1/8 in','1/4 in','6 mm'].includes(s)?'checked':''}> ${esc(s)}</label>`).join('');
   $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs.`;
-  load(); loadCur(); if(CUR.saved===null&&!CUR.id)CUR.saved=null; renderAll(); initStore();
+  load(); loadCur(); loadCond(); condToForm(); if(CUR.saved&&!CUR.saved.includes('|'))CUR.saved=lineJSON(); renderAll(); initStore();
+  let tab='builder'; try{tab=localStorage.getItem('glf-tab')||(localStorage.getItem('glf-toured')?'builder':'intro');}catch(e){} showTab(tab);
 }).catch(e=>{$('#bom').innerHTML='<p class="warn">The catalogue file did not load.</p>';});
+// ---------- tabs and the guided tour
+function showTab(t){ document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;}); $('#builder').hidden=t!=='builder'; $('#intro').hidden=t!=='intro'; if(t==='intro')$('#intro').classList.remove('played'),void $('#intro').offsetWidth,$('#intro').classList.add('played'); else if(CAT)renderAll(); try{localStorage.setItem('glf-tab',t)}catch(e){} }
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[role=tab]'); if(b)showTab(b.dataset.tab);});
+document.querySelector('.tabs').addEventListener('keydown',ev=>{ if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return; const L=[...document.querySelectorAll('[role=tab]')], i=L.indexOf(document.activeElement); if(i<0)return; const n=L[(i+(ev.key==='ArrowRight'?1:L.length-1))%L.length]; n.focus(); showTab(n.dataset.tab); });
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STEPS=[
+  {t:'Your line and its name',d:'Name the line here. New clears it, Save keeps it, Save as copy keeps the current one and starts a copy.',el:()=>$('#sideLine')},
+  {t:'Saved lines',d:'Everything you save lands here, newest first. Load brings a line back, Delete removes it. Export and Import move lines between computers as small files.',el:()=>$('#sideSaved')},
+  {t:'The schematic',d:'Components sit in flow order. Yellow chips are the fittings the solver picked, grey chips are tube runs, and a branch component (like a relief valve) sits on a tee. A red "no path" marks a gap that nothing in the catalogue can join.',el:()=>$('#fig')},
+  {t:'The count',d:'How many fittings and tube runs the line needs, how many joints that makes, and what the Swagelok parts cost at web prices.',el:()=>$('#kpi')},
+  {t:'Components, in flow order',d:'Each card is one component. Drag a card by its ⠿ grip to move it: the fittings on both sides are worked out again straight away.',el:()=>$('#list'),act:'drag'},
+  {t:'Edit a component',d:'Open a card to set its ports (standard, size, male or female), whether a tube run must follow it, its placement, and its flow data: regulator set pressure, Cv, the flow controller\'s minimum pressure drop.',el:()=>$('#list .comp.sel')||$('#list'),act:'edit'},
+  {t:'Swagelok parts are picked for you',d:'A Swagelok component gets the catalogue unit whose ends save the most fittings. Switch part… lets you choose another; Back to automatic hands it back. Branch components show their tee, with Switch tee… to pick another style.',el:()=>$('#list [data-a=browse]')?.closest('.comp')||$('#list'),act:'switch'},
+  {t:'Add a component',d:'Pick a type, then say whether it is a Swagelok part. Yes picks a unit automatically; No asks for the real ports of your own part, such as an MFC with M5 female threads.',el:()=>$('.add'),act:'click'},
+  {t:'Parts between the components',d:'Every fitting and tube run per gap, with links to Swagelok, the chosen components, and an order list you can copy.',el:()=>$('#bom')},
+  {t:'Pressure along the line',d:'Set the gas, temperature, inlet pressure (or N₂O saturation), mass flow and end pressure. The profile shows the pressure after every part and how much is left across the flow controller.',el:()=>$('#presSec')},
+  {t:'Solver settings',d:'Which tube sizes may be used, the allowance per tube run, and whether elbows, bulkheads and thread joints are allowed.',el:()=>$('#solverSet'),act:'open'},
+  {t:'That is it',d:'Your own line is back. Run this tour again from the Introduction tab at any time.',el:()=>$('#saveBtn')}
+];
+let TOUR=null;
+function tourStart(at){
+  showTab('builder');
+  TOUR={i:at||0, keep:{line:JSON.parse(JSON.stringify(line)),cur:{...CUR},sel:selIdx,open:$('#solverSet').open}};
+  line=EXAMPLE(); selIdx=-1; renderAll();
+  const o=document.createElement('div'); o.id='tour'; o.innerHTML=`<div class="hole"></div><div class="cursor" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l15 9-6.5 1.5L8 19z" fill="#fff" stroke="#101418" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="bub" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="bubIn"></div></div>`;
+  document.body.appendChild(o); o.addEventListener('click',ev=>{const b=ev.target.closest('[data-t]'); if(!b)return; const a=b.dataset.t; if(a==='next')tourGo(TOUR.i+1); if(a==='back')tourGo(TOUR.i-1); if(a==='end')tourEnd(); if(a==='dot')tourGo(+b.dataset.i);});
+  addEventListener('scroll',tourPlace,{passive:true}); addEventListener('resize',tourPlace);
+  tourGo(TOUR.i);
+}
+function tourEnd(){ if(!TOUR)return; const k=TOUR.keep; TOUR=null; $('#tour')?.remove(); removeEventListener('scroll',tourPlace); removeEventListener('resize',tourPlace);
+  document.querySelectorAll('.comp').forEach(c=>c.style.transform=''); line=k.line; CUR=k.cur; selIdx=k.sel; $('#solverSet').open=k.open; renderAll(); try{localStorage.setItem('glf-toured','1')}catch(e){} $('#tabIntro').focus(); }
+function tourGo(i){
+  if(!TOUR)return; if(i>=STEPS.length)return tourEnd(); if(i<0)i=0; TOUR.i=i; const S=STEPS[i];
+  clearTimeout(TOUR.tm); document.querySelectorAll('.comp').forEach(c=>c.style.transform='');
+  $('#tour').classList.remove('press');
+  if(S.act==='edit'){ const k=line.findIndex(c=>c.type==='filter'); selIdx=k; renderList(); } else if(selIdx>=0&&S.act!=='edit'){ selIdx=-1; renderList(); }
+  $('#solverSet').open=S.act==='open'||(TOUR.keep.open&&false);
+  const el=S.el(); if(el)el.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'});
+  const b=$('#tour .bubIn');
+  b.innerHTML=`<div class="tstep">${i+1} of ${STEPS.length}</div><h3 id="tourT">${esc(S.t)}</h3><p>${esc(S.d)}</p><div class="dots">${STEPS.map((_,j)=>`<button data-t="dot" data-i="${j}" class="${j===i?'on':''}" aria-label="Step ${j+1}"></button>`).join('')}</div><div class="row"><button data-t="back" ${i?'':'disabled'}>Back</button><button class="p" data-t="next">${i===STEPS.length-1?'Finish':'Next'}</button><button data-t="end" class="link">End tour</button></div>`;
+  b.classList.remove('in'); void b.offsetWidth; b.classList.add('in');
+  b.querySelector('[data-t=next]').focus({preventScroll:true});
+  const t0=performance.now(); const track=()=>{ tourPlace(); if(TOUR&&performance.now()-t0<900)requestAnimationFrame(track); }; requestAnimationFrame(track);
+  if(!REDUCED)TOUR.tm=setTimeout(()=>tourAct(S.act),950);
+}
+function tourPlace(){
+  if(!TOUR)return; const S=STEPS[TOUR.i], el=S.el(), hole=$('#tour .hole'), bub=$('#tour .bub'); if(!el||!hole)return;
+  const r=el.getBoundingClientRect(), pad=8, vh=innerHeight, vw=innerWidth;
+  const top=Math.max(6,r.top-pad), bot=Math.min(vh-6,r.bottom+pad), left=Math.max(6,r.left-pad), right=Math.min(vw-6,r.right+pad);
+  Object.assign(hole.style,{top:top+'px',left:left+'px',width:Math.max(40,right-left)+'px',height:Math.max(30,bot-top)+'px'});
+  const bw=Math.min(360,vw-24), bh=bub.offsetHeight||200;
+  let bx, by;
+  if(vw>760&&right+bw+24<vw){ bx=right+16; by=Math.min(Math.max(12,top),vh-bh-12); }
+  else if(vw>760&&left-bw-24>0){ bx=left-bw-16; by=Math.min(Math.max(12,top),vh-bh-12); }
+  else if(bot+bh+20<vh){ bx=Math.min(Math.max(12,left),vw-bw-12); by=bot+12; }
+  else if(top-bh-20>0){ bx=Math.min(Math.max(12,left),vw-bw-12); by=top-bh-12; }
+  else { bx=(vw-bw)/2; by=vh-bh-12; }
+  Object.assign(bub.style,{left:bx+'px',top:by+'px',width:bw+'px'});
+}
+// little demonstrations: a pointer that shows the gesture
+function tourAct(a){
+  if(!TOUR)return; const cur=$('#tour .cursor'); if(!cur)return;
+  const at=(el,dx=0,dy=0)=>{ if(!el)return; const r=el.getBoundingClientRect(); cur.style.opacity=1; cur.style.transform=`translate(${r.left+r.width/2+dx}px,${r.top+r.height/2+dy}px)`; };
+  const wait=ms=>new Promise(res=>{TOUR.tm=setTimeout(res,ms);});
+  const run=async()=>{
+    if(a==='drag'){ const cards=[...document.querySelectorAll('#list .comp')]; if(cards.length<2)return; const c0=cards[1], c1=cards[2]||cards[0], g=c0.querySelector('.grip');
+      at(g); await wait(700); $('#tour').classList.add('press'); const h=c0.offsetHeight+10;
+      c0.style.transition='transform .7s ease'; c1.style.transition='transform .7s ease'; c0.style.transform=`translateY(${h}px)`; c1.style.transform=`translateY(${-h}px)`; at(g,0,h); await wait(1100);
+      $('#tour').classList.remove('press'); await wait(600); c0.style.transform=''; c1.style.transform=''; at(g); await wait(900); cur.style.opacity=0; }
+    if(a==='edit'){ const s=$('#list .comp.sel input[data-k=setP]')||$('#list .comp.sel select'); at(s); await wait(1400); cur.style.opacity=0; }
+    if(a==='switch'){ const b=$('#list [data-a=browse]'); at(b); await wait(800); $('#tour').classList.add('press'); await wait(300); $('#tour').classList.remove('press'); await wait(800); cur.style.opacity=0; }
+    if(a==='click'){ const b=$('#addBtn'); at(b); await wait(800); $('#tour').classList.add('press'); await wait(300); $('#tour').classList.remove('press'); await wait(800); cur.style.opacity=0; }
+  };
+  run();
+}
+document.addEventListener('keydown',ev=>{ if(!TOUR)return; if(ev.key==='Escape'){ev.preventDefault();tourEnd();} if(ev.key==='ArrowRight')tourGo(TOUR.i+1); if(ev.key==='ArrowLeft')tourGo(TOUR.i-1); },true);
+$('#intro').addEventListener('click',ev=>{ const b=ev.target.closest('[data-tour]'); if(b)tourStart(+b.dataset.tour); const g=ev.target.closest('[data-go]'); if(g)showTab('builder'); });
+
 }
 </script>
 </body>

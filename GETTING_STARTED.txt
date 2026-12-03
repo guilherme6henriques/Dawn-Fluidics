@@ -1,0 +1,225 @@
+GAS LINE FITTER V1.0 - HOW TO GET IT RUNNING ON YOUR COMPUTER
+==============================================================
+
+What you need
+-------------
+- A computer with Windows, macOS or Linux.
+- A web browser (Chrome, Edge, Firefox or Safari).
+- Python 3. It is only used to run a tiny local web server; you do not need
+  to know any Python. Step 2 shows how to check whether you already have it.
+- Access to the GitHub repository:
+  https://github.com/guilherme6henriques/Dawn-Fluidics
+
+The app is two files (index.html and catalog.json) plus three pictures. Nothing
+is installed and nothing is sent anywhere: it all runs in your own browser.
+
+
+STEP 1 - DOWNLOAD THE APP
+-------------------------
+Option A: download a ZIP (easiest, no Git needed)
+  1. Open https://github.com/guilherme6henriques/Dawn-Fluidics in your browser
+     and sign in to GitHub if asked.
+  2. Click the green "Code" button near the top right of the file list.
+  3. Click "Download ZIP". A file called Dawn-Fluidics-main.zip is saved,
+     usually in your Downloads folder.
+  4. Unzip it:
+       Windows: right-click the ZIP > "Extract All..." > Extract.
+       macOS:   double-click the ZIP.
+       Linux:   right-click > "Extract here", or run: unzip Dawn-Fluidics-main.zip
+  5. You now have a folder called Dawn-Fluidics-main. Move it somewhere you
+     will find again, for example your Documents folder.
+     Inside it you will see: app, data, tools, README.md and this file.
+
+Option B: clone with Git (better if you want to update later)
+  1. Open a terminal (see Step 2 for how).
+  2. Go to the folder where you want the app, for example:
+       cd Documents
+  3. Run:
+       git clone https://github.com/guilherme6henriques/Dawn-Fluidics.git
+  4. You now have a folder called Dawn-Fluidics.
+
+
+STEP 2 - OPEN A TERMINAL AND CHECK PYTHON
+-----------------------------------------
+Open a terminal:
+  Windows: press the Windows key, type "PowerShell" and press Enter.
+  macOS:   press Cmd+Space, type "Terminal" and press Enter.
+  Linux:   press Ctrl+Alt+T, or find "Terminal" in your applications.
+
+Check that Python 3 is installed. Type this and press Enter:
+  Windows:        python --version      (if that fails, try:  py --version)
+  macOS / Linux:  python3 --version
+
+You should see something like "Python 3.12.4". Any version from 3.8 up works.
+
+If you get "command not found" or "is not recognized":
+  Windows: install Python from https://www.python.org/downloads/
+           IMPORTANT: on the first screen of the installer tick
+           "Add python.exe to PATH", then click "Install Now".
+           Close PowerShell, open a new one and check again.
+           (Typing "python" may also open the Microsoft Store: installing
+           Python from there works too.)
+  macOS:   install Python from https://www.python.org/downloads/ ,
+           or, if you use Homebrew:  brew install python
+  Linux:   sudo apt install python3      (Debian / Ubuntu)
+           sudo dnf install python3      (Fedora)
+
+
+STEP 3 - GO INTO THE APP FOLDER
+-------------------------------
+In the terminal, move into the "app" folder inside the folder you downloaded.
+The easiest way, on every system:
+  1. Type  cd  followed by a space (do not press Enter yet).
+  2. Drag the "app" folder from your file explorer / Finder into the
+     terminal window. Its full path is typed for you.
+  3. Press Enter.
+
+Or type the path yourself, for example:
+  Windows:        cd $HOME\Documents\Dawn-Fluidics-main\app
+  macOS / Linux:  cd ~/Documents/Dawn-Fluidics-main/app
+(Use "Dawn-Fluidics" instead of "Dawn-Fluidics-main" if you cloned with Git.)
+
+Check you are in the right place: type  dir  (Windows) or  ls  (macOS/Linux)
+and press Enter. You should see index.html and catalog.json in the list.
+
+
+STEP 4 - START THE LOCAL WEB SERVER
+-----------------------------------
+Still in the app folder, run:
+  Windows:        python -m http.server 8000
+                  (or:  py -m http.server 8000)
+  macOS / Linux:  python3 -m http.server 8000
+
+You will see a line like:
+  Serving HTTP on :: port 8000 (http://[::]:8000/) ...
+
+That means it is running. LEAVE THIS WINDOW OPEN while you use the app.
+Windows may ask whether Python may use the network: "Allow" on private
+networks is enough (the server is only for your own computer).
+
+Why a server? Browsers do not let a page opened straight from a file
+(double-clicking index.html) load the parts catalogue. The small server
+fixes that. Double-clicking index.html will show "The catalogue file did not
+load".
+
+
+STEP 5 - OPEN THE APP
+---------------------
+Open your browser and go to:
+  http://localhost:8000
+
+Gas Line Fitter V1.0 opens. The first time, it shows the Introduction tab:
+click "Start the guided tour" for a two-minute walk through every part of
+the app, or "Go to the builder" to start straight away.
+
+Tip: bookmark http://localhost:8000 so you can come back to it.
+
+
+STEP 6 - STOP THE APP
+---------------------
+Go back to the terminal window and press Ctrl+C. (Closing the window also
+works.) Your saved lines are kept in the browser, not in the terminal.
+
+To use the app again later: repeat Step 2 (open a terminal), Step 3 (go into
+the app folder) and Step 4 (start the server), then open
+http://localhost:8000 again.
+
+
+USING THE APP IN SHORT
+----------------------
+1. Click "New" for an empty line (the first start is already empty).
+2. "Add a component": cylinder, regulator, relief valve, filter, check
+   valve, shut-off valve, hose, mass flow controller, feedthrough or other.
+   - Swagelok part? "Yes" lets the app pick the catalogue unit that needs
+     the fewest fittings. "Switch part..." on its card picks another one.
+   - Your own part (for example the MFC): give its real inlet and outlet
+     ports: standard, size and male/female (for example metric M5 female).
+3. Drag cards by the grip on their left to change the flow order. The
+   fittings in between are worked out again straight away.
+4. Open a card (pencil button) to change its ports, whether a tube run must
+   follow it, inline or on a branch tee, the tee style, and its flow data:
+   regulator set pressure, flow coefficient (Cv), the MFC's minimum pressure
+   drop, tube length after it.
+5. Read the result: the schematic, the fitting count and cost, the parts
+   list per gap (with links to Swagelok and a copyable order list), and
+   "Pressure along the line".
+6. Pressure along the line: choose the gas and temperature, the inlet
+   pressure (or N2O saturation at that temperature), the mass flow and the
+   pressure after the last component (for example the vacuum chamber). It
+   shows the pressure after every part and how much pressure is left across
+   the flow controller. It is an estimate for sizing, not a test result.
+7. Give the line a name at the top left and click "Save".
+   "Save as copy" keeps the current one and saves a copy.
+   "Saved lines" lists everything you saved: Load or Delete.
+
+
+YOUR SAVED LINES, AND UPDATING THE APP
+--------------------------------------
+- In this local copy, saved lines are stored by your browser for the address
+  http://localhost:8000 . They stay there when you stop the server, restart
+  the computer or update the app.
+- They are tied to that address, that browser and that computer. Always use
+  the same port (8000). A different port, another browser, a private window
+  or clearing your browsing data shows an empty list.
+- To move lines to another computer or browser, or to keep a backup:
+  click "Export" (under Saved lines). A file such as
+  gas-lines-2026-12-03.json is downloaded. On the other side click "Import"
+  and choose that file. Export files also work between this local copy and
+  the hosted version of the app.
+- Every saved line records the version of its format. When a new version of
+  the app changes the format, older lines are upgraded automatically the
+  moment you load them; nothing is lost. If a part you had pinned is no
+  longer in a newer catalogue, that component goes back to automatic and a
+  note says so.
+
+To update to a newer version:
+  If you cloned with Git: stop the server (Ctrl+C), then in the app folder run
+      git pull
+  and start the server again (Step 4).
+  If you downloaded a ZIP: download the new ZIP (Step 1), unzip it, and run
+  the server from the new app folder ON THE SAME PORT (8000). Your saved
+  lines are still there because they live in the browser. Export them first
+  anyway if you want a backup.
+
+
+TROUBLESHOOTING
+---------------
+"python is not recognized" / "command not found"
+    Python is not installed or not on the PATH: see Step 2. On Windows try
+    "py" instead of "python".
+
+"Address already in use" / "Only one usage of each socket address"
+    Something already uses port 8000 (perhaps the app is already running in
+    another terminal). Use that one, or close it. As a last resort use
+    another port, e.g.  python -m http.server 8001  and open
+    http://localhost:8001 , but note your saved lines belong to the port you
+    used before (Export / Import moves them).
+
+The page says "The catalogue file did not load"
+    You opened index.html by double-clicking it, or the server was started
+    in the wrong folder. Start the server inside the "app" folder (Step 3
+    and 4) and open http://localhost:8000 .
+
+The page is blank or "This site can't be reached"
+    The server is not running: look at the terminal window; start it again
+    with Step 4.
+
+Saved lines are gone
+    Same browser? Same port? Not a private window? Browsing data not
+    cleared? If you exported them, use Import.
+
+The font looks plain
+    The app loads its font from Google Fonts; without internet it falls back
+    to the system font. Everything else works offline.
+
+
+FOR DEVELOPERS
+--------------
+- app/index.html     the whole app (UI, solver, pressure model, tour)
+- app/catalog.json   Swagelok catalogue extract with prices and flow data
+- data/              raw scraped data the catalogue is built from
+- tools/build_catalog.py   rebuild catalog.json from data/
+- tools/add_flow_data.py   add Cv, pressure ratings and filter flow data
+- tools/smoke_test.js      headless check: npm i jsdom, then from app/:
+                           node ../tools/smoke_test.js
+See README.md for how the solver and the pressure model work.
