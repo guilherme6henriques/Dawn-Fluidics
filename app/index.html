@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Line Fitter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful instrumentation-shop tool, calm and exact.
+   IDEA: a P&ID sheet that redraws itself with the fewest fittings between your components.
+   PICTURE: the live line schematic, components as symbols, solved fittings as chips between them.
+   COLOUR and TYPE: white sheet, ink #101418, one warm-yellow slab for the part count, slate rules; Manrope.
+   LAYOUT: schematic across the top, editor and parts list in two columns below, stacking on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#5b6670,#9aa6b1);--rule:light-dark(#d9dee3,#2a323a);--soft:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--acc:light-dark(#0b5cad,#6fb2ff);--warn:light-dark(#a3330b,#ff9a74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0;max-width:70ch}
+.head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.k{padding:8px 14px;border:1px solid var(--rule);border-radius:6px;min-width:110px}
+.k b{display:block;font-size:26px;line-height:1.1;white-space:nowrap}.k span{font-size:13px;color:var(--mut)}
+.k.y{background:var(--yel);border-color:var(--yel);color:#101418}.k.y span{color:#3a3a2a}
+.fig{position:relative;min-height:200px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);margin-top:16px;overflow-x:auto}
+.fig svg{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.comp{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.comp.sel{outline:2px solid var(--acc)}
+.ch{display:flex;gap:8px;align-items:center}
+.ch{cursor:grab;touch-action:none;user-select:none}
+.ch .n{font-weight:700;flex:1}
+.grip{font-size:20px;line-height:1;color:var(--mut);padding:8px 4px;border-radius:4px}
+.grip:focus-visible{outline:2px solid var(--acc)}
+.comp{transition:transform .15s ease}
+.comp.dragging{transition:none;position:relative;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:grabbing}
+.ch .tag{font-size:13px;color:var(--mut)}
+.ends{font-size:14px;color:var(--mut);margin-top:4px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:6px 10px}
+button{cursor:pointer;font-weight:600}
+button.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.i{min-width:40px;padding:4px 8px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.row label{font-size:14px;color:var(--mut);min-width:84px}
+.ed{border-top:1px dashed var(--rule);margin-top:10px;padding-top:8px}
+.endsel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr);gap:6px;flex:1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+a{color:var(--acc)}
+.gap{margin:14px 0 4px;font-weight:700;font-size:15px}
+.note{font-size:14px;color:var(--mut)}
+.warn{color:var(--warn);font-size:14px}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.chk label{display:flex;gap:6px;align-items:center;min-height:32px}
+.chk input{min-height:0}
+/* sidebar: a deep ink slab with the yellow accent */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{background:#101418;color:#e9edf1;padding:22px 18px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{display:flex;flex-direction:column;gap:6px}
+.side .logo{min-height:40px;display:flex;align-items:center;gap:8px}
+.side .logo img{max-width:190px;max-height:64px;object-fit:contain}
+.side .appname{font-size:22px;font-weight:800;line-height:1.1}
+.side .appsub{font-size:13px;color:#9aa6b1}
+.side .sh{display:block;font-size:13px;font-weight:700;color:#ffd84a;margin-bottom:6px}
+.side input{width:100%;background:#1b2229;color:#e9edf1;border-color:#2f3942}
+.side .state{font-size:13px;color:#9aa6b1;margin:6px 0}
+.side .btns{display:flex;flex-wrap:wrap;gap:6px}
+.side button{background:#1b2229;color:#e9edf1;border-color:#2f3942;font-size:14px;min-height:36px}
+.side button.y{background:#ffd84a;color:#101418;border-color:#ffd84a}
+.side button.ghost{background:none;border-style:dashed;color:#9aa6b1}
+.saved{display:flex;flex-direction:column;gap:6px}
+.sv{background:#1b2229;border:1px solid #2f3942;border-radius:8px;padding:8px 10px}
+.sv.cur{border-color:#ffd84a}
+.sv b{display:block;font-size:14px;overflow-wrap:anywhere}.sv small{color:#9aa6b1;font-size:12px}
+.sv .btns button{min-height:30px;padding:2px 10px;font-size:13px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto}}
+#dlg{position:fixed;inset:0;background:rgba(16,20,24,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:10;overflow:auto}
+#dlg[hidden]{display:none}
+#dlg .box{background:var(--bg);color:var(--ink);border-radius:10px;padding:20px;width:min(860px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}.opts button{text-align:left}
+.tbl{max-height:55vh;overflow:auto;border:1px solid var(--rule);border-radius:6px}
+pre{overflow-x:auto;background:var(--soft);padding:10px;border-radius:6px;font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.endsel{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.chip.new rect{animation:flash 1.6s ease-out}}
+@keyframes flash{0%{stroke:#0b5cad;stroke-width:4}100%{stroke-width:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-label="Lines">
+  <div class="brand">
+    <div id="logo" class="logo"></div>
+    <div class="appname">Gas line fitter</div>
+    <div class="appsub">Swagelok fluid lines, fewest fittings</div>
+  </div>
+  <div class="sec">
+    <label for="lineName" class="sh">This line</label>
+    <input id="lineName" autocomplete="off">
+    <div class="state" id="saveState"></div>
+    <div class="btns"><button id="newBtn">New</button><button class="y" id="saveBtn">Save</button><button id="saveAsBtn">Save as copy</button></div>
+  </div>
+  <div class="sec">
+    <div class="sh">Saved lines</div>
+    <div id="saved"><p class="state">Loading…</p></div>
+  </div>
+  <div class="sec" id="appSec" hidden><button id="installBtn">Install as desktop app</button></div>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+</aside>
+<main>
+<section class="band">
+  <div class="head">
+    <div>
+      <h1>Gas line fitter</h1>
+      <p class="sub">Place the components in flow order with their real port threads. The fewest Swagelok fittings and tube runs that join them are worked out from the catalogue, cheapest first when the count ties.</p>
+    </div>
+    <div class="kpi" id="kpi"><div class="k y"><b>…</b><span>loading catalogue</span></div></div>
+  </div>
+  <div class="fig" id="fig"><svg id="svg" height="300"></svg></div>
+  <p class="note" id="meta"></p>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="grid">
+    <div>
+      <h2>Line, in flow order</h2>
+      <div id="list"></div>
+      <div class="add">
+        <button class="p" id="addBtn">Add a component</button>
+        <button id="browseBtn">Browse the catalogue</button>
+        <button id="resetBtn">Load the N₂O example</button>
+      </div>
+      <details>
+        <summary>Solver settings</summary>
+        <div class="row"><label>Tube sizes</label><div class="chk" id="tubes"></div></div>
+        <div class="row"><label for="tubeCost">Tube run</label><input id="tubeCost" type="number" min="0" step="1" value="15" style="width:90px"> <span class="note">€ allowance per run (316 seamless)</span></div>
+        <div class="row"><label>Options</label><div class="chk">
+          <label><input type="checkbox" id="optR" checked> R (tapered) male into Rp/G parallel female</label>
+          <label><input type="checkbox" id="optEl"> allow elbows and bulkheads</label>
+          <label><input type="checkbox" id="optNoPrice" checked> allow parts with no web price</label>
+          <label><input type="checkbox" id="optThr" checked> prefer tube-fitting joints over pipe threads (a thread joint counts as 0.4 part)</label>
+        </div></div>
+      </details>
+    </div>
+    <div>
+      <h2>Parts between the components</h2>
+      <div id="bom"><p class="note">Loading…</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <details>
+    <summary>How it decides, and its limits</summary>
+    <ul class="note">
+      <li>Every catalogue part is a link with two ends (three for tees). A path from one component's outlet to the next component's inlet is a chain of parts whose ends mate; a tube run is a part that joins two Swagelok tube-fitting ends of one size. The search minimises the number of parts, then the price.</li>
+      <li>Ends mate when they are the same thread standard and size with opposite genders, or a tube-fitting end meets a tube stub (tube adapter, port connector or tube). R tapered male into Rp parallel female follows ISO 7-1 and can be switched off.</li>
+      <li>Swagelok components you only place (filter, relief, check, ball valve, regulator) are chosen from every catalogue unit that matches your filter, picking the one whose ends save the most fittings on both sides.</li>
+      <li>A branch component sits on a tee in the line before the next component; tees and the parts on the branch are counted.</li>
+      <li>Catalogue: 316 stainless, up to 1/2 in. and 12 mm, threads NPT, ISO tapered and parallel, SAE/MS, 10-32 and metric. Prices are Swagelok's web prices for the signed-in Swagelok Nederland account on the date shown, taken as excluding VAT. Availability is by quote.</li>
+      <li>Not checked here: pressure ratings, oxygen cleaning (order SC-11 variants where offered), assembly space and orientation. Never mix tube-fitting brands in one joint.</li>
+    </ul>
+  </details>
+</section>
+</main>
+</div>
+<div id="dlg" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAM={TF:'Swagelok tube fitting',TA:'Tube stub (adapter / tube)',NPT:'NPT',RT:'ISO tapered (R / Rc)',RP:'ISO parallel (G / Rp)',UNF:'UNF / SAE straight',MET:'Metric thread',DIN:'DIN 477 cylinder',VCR:'VCR face seal',OTH:'Other / proprietary'};
+const TUBE=['1/16 in','1/8 in','3/16 in','1/4 in','5/16 in','3/8 in','1/2 in','2 mm','3 mm','4 mm','6 mm','8 mm','10 mm','12 mm'];
+const THR=['1/16','1/8','1/4','3/8','1/2','10-32','M5 x 0.8','M12 x 1.0','M18 x 1.5','No. 11','other'];
+const SZ={NPT:['1/16','1/8','1/4','3/8','1/2'],RT:['1/8','1/4','3/8','1/2'],RP:['1/8','1/4','3/8','1/2'],UNF:['10-32'],MET:['M5 x 0.8','M12 x 1.0','M18 x 1.5'],DIN:['No. 11','No. 1','No. 6','No. 9','No. 10','No. 14'],VCR:['1/8','1/4','3/8','1/2'],OTH:['other'],TF:[],TA:[]};
+const DEFSZ={NPT:'1/4',RT:'1/4',RP:'1/4',UNF:'10-32',MET:'M5 x 0.8',DIN:'No. 11',VCR:'1/4',OTH:'other',TF:'6 mm',TA:'6 mm'};
+// a size decides the standard where it can only be one: M-threads are metric, 10-32 is UNF
+function fixEnd(e){ if(!e)return e; if(/^M\d/.test(e.s))e.f='MET'; else if(/10-32/.test(e.s))e.f='UNF'; else if(/mm$|in$/.test(e.s)&&e.f!=='TF'&&e.f!=='TA')e.f='TF'; if(e.f==='TF')e.g='F'; if(e.f==='TA')e.g='M'; return e; }
+const KINDS={filter:'Filter',relief:'Relief valve',check:'Check valve',ball:'Ball valve',reg:'Regulator'};
+let CAT=null, PARTS=[], BYKEY=new Map(), TEES=[];
+const W=1000; // cost of one part, in € equivalents
+const key=e=>e.f+'|'+e.s+'|'+e.g;
+const fmt=e=>!e?'—':(e.f==='TF'?e.s+' tube fitting':e.f==='TA'?e.s+' tube stub':(e.g==='M'?'male ':'female ')+e.s+' '+(e.f==='OTH'?'':FAM[e.f]||e.f));
+const eur=v=>v==null?'—':'€'+v.toFixed(2);
+
+// ---------- mating
+function partners(e,o){
+  if(e.f==='TF')return[{f:'TA',s:e.s,g:'M'}];
+  if(e.f==='TA')return[{f:'TF',s:e.s,g:'F'}];
+  const g=e.g==='M'?'F':'M'; const r=[{f:e.f,s:e.s,g}];
+  if(o.optR){ if(e.f==='RT'&&e.g==='M')r.push({f:'RP',s:e.s,g:'F'}); if(e.f==='RP'&&e.g==='F')r.push({f:'RT',s:e.s,g:'M'}); }
+  return r;
+}
+const mates=(a,b,o)=>partners(a,o).some(p=>key(p)===key(b));
+
+// ---------- search: from an exposed end, all reachable exposed ends with cost
+let memo=new Map();
+function reach(start,o){
+  const k0=key(start)+'#0'; if(memo.has(k0))return memo.get(k0);
+  const dist=new Map([[k0,0]]), prev=new Map(), endOf=new Map([[k0,[start,0]]]), depth=new Map([[k0,0]]);
+  const q=[[0,k0]];
+  while(q.length){
+    q.sort((a,b)=>a[0]-b[0]); const [d,k]=q.shift(); if(d>dist.get(k))continue;
+    const [e,tf]=endOf.get(k);
+    const go=(ne,nt,cost,item)=>{const nk=key(ne)+'#'+nt,nd=d+cost; if(!dist.has(nk)||nd<dist.get(nk)){dist.set(nk,nd);prev.set(nk,[k,item]);endOf.set(nk,[ne,nt]);depth.set(nk,depth.get(k)+1);q.push([nd,nk]);}};
+    const tp=(e.f==='TF'||e.f==='TA')?0:o.thrPen;
+    for(const p of partners(e,o)){
+      for(const [part,i] of (BYKEY.get(key(p))||[])){ if(!usable(part,o))continue; const other=part.e[1-i]; go(other,tf,W+price(part)+pen(part,o)+tp,{p:part}); }
+    }
+    if(e.f==='TF'&&o.tubes.has(e.s)) go({f:'TA',s:e.s,g:'M'},1,W+o.tubeCost,{tube:e.s});
+  }
+  const r={dist,prev,endOf}; memo.set(k0,r); return r;
+}
+function price(p){return p.pr==null?40:p.pr}
+function pen(p,o){return /Elbow|Bulkhead/.test(p.g)?25:0}
+function usable(p,o){ if(p.pr==null&&!o.optNoPrice)return false; if(!o.optEl&&/Elbow|Bulkhead/.test(p.g))return false; return true; }
+// cheapest way from exposed end a into port b; returns {c,items}
+function path(a,b,o,need){
+  if(!a||!b)return null;
+  const r=reach(a,o); let best=null;
+  const tb=(b.f==='TF'||b.f==='TA')?0:o.thrPen;
+  for(const p of partners(b,o)) for(const t of need?[1]:[0,1]){ const k=key(p)+'#'+t; if(r.dist.has(k)&&(!best||r.dist.get(k)+tb<best.c))best={c:r.dist.get(k)+tb,k}; }
+  if(!best)return null;
+  const items=[]; let k=best.k; while(r.prev.has(k)){const [pk,it]=r.prev.get(k); items.unshift(it); k=pk;}
+  return {c:best.c,items};
+}
+
+// ---------- components
+const TYPES={
+  tank:{l:'Cylinder or tank',sym:'cyl',sw:null},
+  reg:{l:'Pressure regulator',sym:'reg',sw:'reg'},
+  relief:{l:'Relief valve',sym:'relief',sw:'relief',branch:true},
+  filter:{l:'Filter',sym:'filter',sw:'filter'},
+  check:{l:'Check valve',sym:'check',sw:'check'},
+  ball:{l:'Shut-off valve',sym:'valve',sw:'ball'},
+  mfc:{l:'Mass flow controller',sym:'mfc',sw:null},
+  hose:{l:'Hose',sym:'hose',sw:'hose'},
+  ft:{l:'Chamber feedthrough',sym:'wall',sw:null},
+  other:{l:'Other component',sym:'box',sw:null}
+};
+const P14={f:'NPT',s:'1/4',g:'F'};
+const PRESETS={
+  cyl:{type:'tank',n:'N₂O cylinder',in:null,out:{f:'DIN',s:'No. 11',g:'M'}},
+  gce:{type:'reg',n:'GCE DruvaPUR two-stage regulator',tube:true,in:{f:'DIN',s:'No. 11',g:'F'},out:{f:'TF',s:'6 mm',g:'F'}},
+  alicat:{type:'mfc',n:'Alicat MC-20SCCM (1/8 NPT, confirm)',in:{f:'NPT',s:'1/8',g:'F'},out:{f:'NPT',s:'1/8',g:'F'}},
+  mfcm5:{type:'mfc',n:'MFC, M5 ports',in:{f:'MET',s:'M5 x 0.8',g:'F'},out:{f:'MET',s:'M5 x 0.8',g:'F'}},
+  mfc1032:{type:'mfc',n:'MFC, 10-32 ports',in:{f:'UNF',s:'10-32',g:'F'},out:{f:'UNF',s:'10-32',g:'F'}},
+  hose14:{type:'hose',n:'Hose, 1/4 in. tube-stub ends',in:{f:'TA',s:'1/4 in',g:'M'},out:{f:'TA',s:'1/4 in',g:'M'}},
+  hose14n:{type:'hose',n:'Hose, 1/4 in. female NPT ends',in:{...P14},out:{...P14}},
+  ft:{type:'ft',n:'Chamber feedthrough (6 mm)',in:{f:'TF',s:'6 mm',g:'F'},out:null}
+};
+const DEFFLT={relief:{win:'RL'},filter:{micron:2}};
+function mkFixed(type,pre){ const T=TYPES[type]; const base=pre?JSON.parse(JSON.stringify(PRESETS[pre])):{type,n:T.l,in:type==='tank'?null:{...P14},out:type==='ft'?null:{...P14}};
+  return Object.assign({t:'fixed',sym:T.sym,branch:!!T.branch},base,{id:++uid}); }
+function mkSw(type,part){ const T=TYPES[type]; return {id:++uid,type,t:'pick',kind:T.sw,sym:T.sym,n:T.l+' (Swagelok)',branch:!!T.branch,flt:part?{}:{...(DEFFLT[T.sw]||{})},part:part||null}; }
+const EXAMPLE=()=>[mkFixed('tank','cyl'),mkFixed('reg','gce'),mkSw('relief'),mkSw('filter'),mkFixed('mfc','alicat'),Object.assign(mkSw('ball'),{tube:true}),mkFixed('ft','ft')];
+let line=[], selIdx=-1, uid=0;
+function load(){try{const s=JSON.parse(localStorage.getItem('glf-line2')||'null'); if(Array.isArray(s)&&s.length){s.forEach(c=>{fixEnd(c.in);fixEnd(c.out);});line=s;uid=Math.max(...s.map(c=>c.id))+1;return;}}catch(e){} line=EXAMPLE();}
+function save(){try{localStorage.setItem('glf-line2',JSON.stringify(line))}catch(e){}}
+const byPn=pn=>PARTS.find(p=>p.p===pn);
+const SYMK=new Set(['hose','ball']); // parts that work either way round
+
+function candidates(c,o){
+  let L=PARTS.filter(p=>p.k===c.kind&&usable(p,o)); const f=c.flt||{};
+  if(c.kind==='filter'&&f.micron)L=L.filter(p=>p.x&&p.x.micron===+f.micron);
+  if(c.kind==='filter'&&f.style)L=L.filter(p=>f.style==='inline'?/Inline/.test(p.g):/Tee/.test(p.g));
+  if(c.kind==='relief'&&f.series)L=L.filter(p=>p.x&&p.x.series===f.series);
+  if(c.kind==='relief'&&f.win)L=L.filter(p=>p.x&&(p.x.win||[]).includes(f.win));
+  if(f.end)L=L.filter(p=>p.e.some(e=>key(e)===f.end));
+  if(c.kind==='check'&&f.crack)L=L.filter(p=>p.x&&p.x.crack===f.crack);
+  if(c.kind==='reg'&&f.stage)L=L.filter(p=>f.stage==='dual'?/Dual/.test(p.g):/Single/.test(p.g));
+  if(c.kind==='hose'&&f.len)L=L.filter(p=>p.x&&p.x.len===+f.len);
+  if(f.sc11)L=L.filter(p=>/SC11/.test(p.p));
+  return L;
+}
+// options for one line item: [{in,out,c,parts,label}]
+function options(c,o){
+  if(c.t==='fixed')return[{in:c.in,out:c.out,c:0,items:[],label:c.n}];
+  const L=c.part?[byPn(c.part)].filter(Boolean):candidates(c,o); const out=[];
+  for(const p of L){ out.push({in:p.e[0],out:p.e[1],c:price(p),items:[{p,comp:true}],label:p.p}); if(SYMK.has(p.k)&&key(p.e[0])!==key(p.e[1]))out.push({in:p.e[1],out:p.e[0],c:price(p),items:[{p,comp:true}],label:p.p}); }
+  return out;
+}
+// branch: tee in the line, component on its branch
+const TEESTYLE={'':'any tee','union':'union tee, all three tube fittings','fbranch':'tube run, female thread branch','mbranch':'tube run, male thread branch','pipe':'pipe tee, all threads'};
+const isThr=e=>e.f!=='TF'&&e.f!=='TA';
+function teeOK(t,st){ const [a,b,c]=t.e; if(!st)return true;
+  if(st==='union')return [a,b,c].every(e=>e.f==='TF');
+  if(st==='fbranch')return !isThr(a)&&!isThr(b)&&isThr(c)&&c.g==='F';
+  if(st==='mbranch')return !isThr(a)&&!isThr(b)&&isThr(c)&&c.g==='M';
+  if(st==='pipe')return [a,b,c].every(isThr);
+  return true; }
+function teeOptions(c,o){
+  const br=options(c,o); if(!br.length)return[];
+  const out=[];
+  for(const t of TEES){ if(!usable(t,o))continue; if(c.tee?t.p!==c.tee:!teeOK(t,c.teeStyle))continue;
+    let best=null;
+    for(const b of br){ const pa=path(t.e[2],b.in,o); if(!pa)continue; const cc=pa.c+b.c; if(!best||cc<best.c)best={c:cc,items:[...pa.items,...b.items],lab:b.label}; }
+    if(!best)continue;
+    for(const [i,j] of [[0,1],[1,0]]) out.push({in:t.e[i],out:t.e[j],c:W+price(t)+best.c,items:[{p:t,tee:true}],branch:best.items,label:best.lab});
+  }
+  return out;
+}
+function solve(){
+  const o=opts(); memo=new Map();
+  if(!line.length)return{err:['The line is empty. Add a component to start.'],empty:true};
+  // build stages: inline items; a branch component becomes a tee stage at its position
+  const st=line.map(c=>({c,opt:c.branch?teeOptions(c,o):options(c,o)}));
+  const err=[];
+  st.forEach(s=>{if(!s.opt.length)err.push(s.c.n+': no catalogue match for these settings')});
+  if(err.length)return{err};
+  // DP
+  let prev=st[0].opt.map(op=>({c:op.c,back:null,op,gap:null}));
+  const layers=[prev];
+  for(let i=1;i<st.length;i++){
+    const cur=[];
+    for(const op of st[i].opt){
+      let best=null;
+      const need=!!line[i-1].tube; for(const pv of prev){ if(!pv.op.out||!op.in)continue; const pa=path(pv.op.out,op.in,o,need); if(!pa)continue; const v=pv.c+pa.c+op.c; if(!best||v<best.c)best={c:v,back:pv,op,gap:pa}; }
+      if(best)cur.push(best);
+    }
+    if(!cur.length){ const why=[]; const A=st[i-1].c, B=st[i].c;
+      const lonely=(e)=>e&&!partners(e,o).some(p=>(BYKEY.get(key(p))||[]).length||TEES.some(t=>t.e.some(x=>key(x)===key(p))));
+      if(A.t==='fixed'&&lonely(A.out))why.push(`No Swagelok part in the catalogue mates the ${A.n} outlet (${fmt(A.out)}).`);
+      if(B.t==='fixed'&&lonely(B.in))why.push(`No Swagelok part in the catalogue mates the ${B.n} inlet (${fmt(B.in)}).`);
+      if(A.t==='fixed'&&!A.out)why.push(`${A.n} has no outlet port.`);
+      if(!why.length)why.push(line[i-1].tube?'A tube run is required in this gap: allow more tube sizes in the solver settings, or untick "tube run required".':'Check the port standards and genders, or allow more tube sizes in the solver settings.');
+      return{bad:i,err:['No way to join '+A.n+' to '+B.n+': every combination of catalogue parts was tried.',...why]}; }
+    layers.push(cur); prev=cur;
+  }
+  let end=prev.reduce((a,b)=>a.c<=b.c?a:b); const chain=[];
+  for(let n=end;n;n=n.back)chain.unshift(n);
+  return {chain,o};
+}
+function opts(){
+  const tubes=new Set([...document.querySelectorAll('#tubes input:checked')].map(i=>i.value));
+  return{tubes,tubeCost:+$('#tubeCost').value||0,optR:$('#optR').checked,optEl:$('#optEl').checked,optNoPrice:$('#optNoPrice').checked,thrPen:$('#optThr').checked?400:0};
+}
+
+// ---------- render
+function endPicker(c,which){
+  const e=c[which]; if(e===undefined)return'';
+  const none=e===null;
+  const fams=Object.keys(FAM).map(f=>`<option value="${f}" ${!none&&e.f===f?'selected':''}>${esc(FAM[f])}</option>`).join('');
+  const sizes=none?[]:(e.f==='TF'||e.f==='TA')?TUBE:(SZ[e.f]||THR);
+  const sv=none?'':e.s; const sz=[...new Set([...sizes,sv].filter(Boolean))].map(s=>`<option ${s===sv?'selected':''}>${esc(s)}</option>`).join('');
+  return `<div class="row"><label>${which==='in'?'Inlet':'Outlet'}</label>${none?`<button data-a="addend" data-w="${which}">Add port</button>`:`<div class="endsel">
+   <select data-a="fam" data-w="${which}" aria-label="${which} standard">${fams}</select>
+   <select data-a="size" data-w="${which}" aria-label="${which} size">${sz}</select>
+   <select data-a="gen" data-w="${which}" aria-label="${which} gender" ${e.f==='TF'||e.f==='TA'?'disabled':''}><option value="M" ${e.g==='M'?'selected':''}>male</option><option value="F" ${e.g==='F'?'selected':''}>female</option></select></div><button class="i" data-a="noend" data-w="${which}" aria-label="Remove port">×</button>`}</div>`;
+}
+function filterEditor(c){
+  const f=c.flt||{}; const L=PARTS.filter(p=>p.k===c.kind);
+  const uniq=a=>[...new Set(a.filter(v=>v!=null))].sort((x,y)=>(typeof x==='number'?x-y:String(x).localeCompare(String(y))));
+  const sel=(name,label,vals,cur)=>`<div class="row"><label>${label}</label><select data-a="flt" data-k="${name}"><option value="">any</option>${vals.map(v=>`<option ${String(v)===String(cur??'')?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;
+  let h='';
+  if(c.kind==='filter'){h+=sel('micron','Rating, µm',uniq(L.map(p=>p.x&&p.x.micron)),f.micron);h+=sel('style','Style',['inline','tee'],f.style);}
+  if(c.kind==='relief'){ const W=(CAT.windows||[]); h+=`<div class="row"><label>Set pressure</label><select data-a="flt" data-k="win" style="flex:1"><option value="">any window</option>${W.map(w=>`<option value="${esc(w.id)}" ${w.id===f.win?'selected':''}>${esc(w.l)} · ${esc(w.note)}</option>`).join('')}</select></div>`; }
+  if(c.kind==='check')h+=sel('crack','Cracking, psig',uniq(L.map(p=>p.x&&p.x.crack)),f.crack);
+  if(c.kind==='reg')h+=sel('stage','Stages',['single','dual'],f.stage);
+  if(c.kind==='hose')h+=sel('len','Length, in.',uniq(L.map(p=>p.x&&p.x.len)),f.len);
+  { const ends=new Map(); L.forEach(p=>p.e.forEach(e=>ends.set(key(e),e))); const opt=[...ends.entries()].sort((a,b)=>fmt(a[1]).localeCompare(fmt(b[1]),undefined,{numeric:true}));
+    h+=`<div class="row"><label>End thread</label><select data-a="flt" data-k="end" style="flex:1"><option value="">any</option>${opt.map(([k,e])=>`<option value="${esc(k)}" ${k===f.end?'selected':''}>${esc(fmt(e))}</option>`).join('')}</select></div>`; }
+  h+=`<div class="row"><label>Cleaning</label><label style="min-width:0"><input type="checkbox" data-a="sc11" ${f.sc11?'checked':''}> SC-11 oxygen-clean only</label></div>`;
+  return h+`<p class="note">${candidates(c,opts()).length} catalogue units match.</p>`;
+}
+function renderList(){
+  $('#list').innerHTML=line.map((c,i)=>`<div class="comp ${i===selIdx?'sel':''}" data-i="${i}">
+   <div class="ch"><span class="grip" tabindex="0" role="button" aria-label="Drag to move; arrow keys also move it" title="Drag to move">⠿</span><span class="n">${i+1}. ${esc(c.n)}</span><span class="tag">${c.t==='pick'?(c.part?'Swagelok, your choice':'Swagelok, chosen by the tool'):'own part'}${c.branch?' · branch':''}${c.tube?' · tube after':''}</span>
+   <button class="i" data-a="ed" aria-label="Edit">✎</button><button class="i" data-a="rm" aria-label="Remove">×</button></div>
+   <div class="ends">${c.t==='fixed'?'in: '+esc(fmt(c.in))+' · out: '+esc(fmt(c.out)):(()=>{const pn=c.part||LAST[c.id]; const p=pn&&byPn(pn); return (p?`<b>${esc(p.p)}</b> · ${esc(p.t)} · ${eur(p.pr)}`:'picked once the line is complete')+`<div class="row" style="margin:6px 0 0"><button data-a="browse">Switch part…</button>${c.part?'<button data-a="auto">Back to automatic</button>':''}</div>`;})()}</div>
+   ${c.branch?(()=>{const pn=c.tee||LASTTEE[c.id]; const p=pn&&byPn(pn); return `<div class="ends teeRow">Tee: ${p?`<b>${esc(p.p)}</b> · ${esc(fmt(p.e[0]))} × ${esc(fmt(p.e[1]))}, branch ${esc(fmt(p.e[2]))} · ${eur(p.pr)}`:'picked once the line is complete'}${c.tee?' · your choice':''}<div class="row" style="margin:6px 0 0"><button data-a="teebrowse">Switch tee…</button>${c.tee?'<button data-a="teeauto">Automatic tee</button>':''}</div></div>`;})():''}
+   ${i===selIdx?`<div class="ed">
+     <div class="row"><label>Name</label><input data-a="name" value="${esc(c.n)}" style="flex:1"></div>
+     ${i<line.length-1&&!c.branch?`<div class="row"><label>After it</label><label style="min-width:0"><input type="checkbox" data-a="tube" ${c.tube?'checked':''}> a tube run is required before the next component (they sit apart)</label></div>`:''}
+     <div class="row"><label>Placement</label><select data-a="branch"><option value="0" ${!c.branch?'selected':''}>inline</option><option value="1" ${c.branch?'selected':''}>branch, on a tee</option></select></div>
+     ${c.branch?`<div class="row"><label>Tee style</label><select data-a="teestyle" style="flex:1">${Object.entries(TEESTYLE).map(([k,v])=>`<option value="${k}" ${(c.teeStyle||'')===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`:''}
+     ${TYPES[c.type]&&TYPES[c.type].sw?`<div class="row"><label>Swagelok?</label><select data-a="sw"><option value="1" ${c.t==='pick'?'selected':''}>yes, a Swagelok part</option><option value="0" ${c.t!=='pick'?'selected':''}>no, my own part</option></select></div>`:''}
+     ${c.t==='fixed'?endPicker(c,'in')+endPicker(c,'out'):`<p class="note">${c.part?'Your choice is fixed. These settings guide the automatic choice and the browser.':'The tool picks the unit, within these settings, that needs the fewest fittings.'}</p>`+filterEditor(c)}
+   </div>`:''}
+  </div>`).join('');
+}
+let LAST={}, LASTTEE={};
+function renderAll(){
+  save();
+  const r=solve();
+  if(!r.err){ LAST={}; LASTTEE={}; r.chain.forEach((n,i)=>{ const c=line[i]; if(c.branch){const t=n.op.items.find(x=>x.tee); if(t)LASTTEE[c.id]=t.p.p;} if(c.t!=='pick')return; const it=(n.op.branch||n.op.items).find(x=>x.comp); if(it)LAST[c.id]=it.p.p; }); }
+  updSide();
+  renderList();
+  if(r.err){$('#bom').innerHTML=r.err.map(e=>`<p class="warn">${esc(e)}</p>`).join('');$('#kpi').innerHTML=`<div class="k y"><b>—</b><span>no complete line</span></div>`;if(r.empty){$('#svg').innerHTML='';$('#svg').setAttribute('height',120);$('#fig').style.minHeight='120px';$('#svg').innerHTML='<text x="24" y="66" font-size="15" fill="var(--mut)">Empty line: add a component to start.</text>';} else drawLine(null,null,r.bad);return;}
+  const rows=[], agg=new Map(); let parts=0, tubes=0, eurSum=0, joints=0, nop=0;
+  const addP=(p,why)=>{const a=agg.get(p.p)||{p,q:0,why:new Set()}; a.q++; a.why.add(why); agg.set(p.p,a);};
+  const gaps=[];
+  r.chain.forEach((n,i)=>{
+    const c=line[i];
+    if(n.gap){ const dn=x=>x.branch?'tee for '+x.n:x.n; const g={from:dn(line[i-1]),to:dn(c),items:n.gap.items}; gaps.push(g); }
+    n.op.items.forEach(it=>{ if(it.p){addP(it.p, it.tee?'tee for '+c.n:c.n);} });
+    (n.op.branch||[]).forEach(it=>{ if(it.p)addP(it.p,it.comp?c.n:'branch to '+c.n); else tubes++; });
+    if(n.op.branch)joints+=n.op.branch.length+1;
+  });
+  gaps.forEach(g=>{ g.items.forEach(it=>{ if(it.tube)tubes++; else addP(it.p,'between '+g.from+' and '+g.to); }); joints+=g.items.length+1; });
+  const springs=[];
+  line.forEach(c=>{ const p=c.t==='pick'&&byPn(c.part||LAST[c.id]); if(!p||p.k!=='relief'||!['R3A','R4'].includes(p.x.series))return;
+    const w=c.flt&&c.flt.win; const kit=w&&PARTS.find(k=>k.k==='spring'&&k.x.series===p.x.series&&k.x.win===w);
+    if(kit){addP(kit,'spring for '+c.n);springs.push({c,kit});} else springs.push({c,kit:null,p}); });
+  for(const a of agg.values()){ if(!a.why.has(a.p.k&&a.p.k!=='fit'?'':'_'))parts+=a.p.k==='fit'?a.q:0; eurSum+=(a.p.pr??0)*a.q; if(a.p.pr==null)nop++; }
+  const fit=[...agg.values()].filter(a=>a.p.k==='fit').reduce((s,a)=>s+a.q,0);
+  $('#kpi').innerHTML=`<div class="k y"><b>${fit+tubes}</b><span>fittings + tube runs</span></div><div class="k"><b>${joints}</b><span>joints</span></div><div class="k"><b>${eur(eurSum)}</b><span>Swagelok parts, net${nop?' (+'+nop+' unpriced)':''}</span></div>`;
+  const link=p=>`<a href="https://products.swagelok.com/en/c/x/p/${encodeURIComponent(p.p)}" target="_blank" rel="noopener">${esc(p.p)}</a>`;
+  let h='';
+  h+=gaps.map(g=>`<div class="gap">${esc(g.from)} → ${esc(g.to)}</div>`+(g.items.length?`<table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${g.items.map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD 316 seamless, cut to length</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc(it.p.t||it.p.g)}</td><td class="num">${eur(it.p.pr)}</td></tr>`).join('')}</tbody></table>`:`<p class="note">Direct: the ports mate, nothing needed.</p>`)).join('');
+  const brs=r.chain.map((n,i)=>n.op.branch?{c:line[i],n}:null).filter(Boolean);
+  h+=brs.map(b=>`<div class="gap">Branch: ${esc(b.c.n)} on a tee</div><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${[...b.n.op.items,...b.n.op.branch].map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc((it.tee?'Tee · ':it.comp?'Component · ':'')+(it.p.t||it.p.g))}</td><td class="num">${eur(it.p.pr)}</td></tr>`).join('')}</tbody></table>`).join('');
+  if(springs.length)h+=`<div class="gap">Relief springs</div>`+springs.map(x=>x.kit?`<p class="note">${esc(x.c.n)}: spring kit <b>${esc(x.kit.p)}</b> (${esc(x.kit.t)}, ${eur(x.kit.pr)}) added to the order list for the chosen window; drop it if the valve is delivered with that spring.</p>`:`<p class="warn">${esc(x.c.n)}: ${esc(x.p.p)} needs a spring kit; pick a set-pressure window to add it.</p>`).join('');
+  const picks=r.chain.map((n,i)=>line[i].t==='pick'&&!line[i].branch?{c:line[i],p:n.op.items[0].p}:null).filter(Boolean);
+  if(picks.length)h+=`<div class="gap">Chosen components</div><table class="stack"><thead><tr><th>For</th><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${picks.map(x=>`<tr><td>${esc(x.c.n)}</td><td>${link(x.p)}</td><td>${esc(x.p.t||x.p.g)}</td><td class="num">${eur(x.p.pr)}</td></tr>`).join('')}</tbody></table>`;
+  h+=`<details><summary>Order list (all Swagelok parts, summed)</summary><table class="stack"><thead><tr><th>Part</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr></thead><tbody>${[...agg.values()].map(a=>`<tr><td>${link(a.p)}</td><td class="num">${a.q}</td><td class="num">${eur(a.p.pr)}</td><td class="num">${a.p.pr==null?'—':eur(a.p.pr*a.q)}</td></tr>`).join('')}</tbody></table><div class="row"><button id="copyBtn">Copy order list</button><span class="note" id="copyMsg"></span></div></details>`;
+  $('#bom').innerHTML=h;
+  const cb=$('#copyBtn'); if(cb)cb.onclick=()=>{const t=[...agg.values()].map(a=>a.p.p+'\t'+a.q).join('\n'); navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='Copied part numbers and quantities.',()=>$('#copyMsg').textContent='Copy was blocked; select the table instead.');};
+  drawLine(r,gaps);
+}
+// ---------- schematic
+function sym(kind,x,y){
+  const s='stroke="currentColor" fill="var(--bg)" stroke-width="1.6"';
+  switch(kind){
+    case 'cyl':return `<rect x="${x-14}" y="${y-34}" width="28" height="58" rx="12" ${s}/><rect x="${x-5}" y="${y-44}" width="10" height="10" ${s}/>`;
+    case 'reg':return `<circle cx="${x}" cy="${y}" r="16" ${s}/><path d="M${x-8} ${y+8}L${x+8} ${y-8}M${x+8} ${y-8}l-6 0M${x+8} ${y-8}l0 6" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M${x} ${y-16}v-12h-8h16" stroke="currentColor" fill="none" stroke-width="1.6"/>`;
+    case 'relief':return `<path d="M${x-14} ${y+14}L${x} ${y}L${x+14} ${y+14}Z" ${s}/><path d="M${x} ${y}v-14m-6 -14l12 6l-12 6l12 6" stroke="currentColor" fill="none" stroke-width="1.6"/>`;
+    case 'filter':return `<path d="M${x-16} ${y}L${x} ${y-16}L${x+16} ${y}L${x} ${y+16}Z" ${s}/><path d="M${x} ${y-16}v32" stroke="currentColor" stroke-dasharray="3 2"/>`;
+    case 'check':return `<circle cx="${x}" cy="${y}" r="14" ${s}/><path d="M${x-6} ${y-8}L${x+6} ${y}L${x-6} ${y+8}" stroke="currentColor" fill="none" stroke-width="1.6"/>`;
+    case 'valve':return `<path d="M${x-16} ${y-10}L${x+16} ${y+10}V${y-10}L${x-16} ${y+10}Z" ${s}/>`;
+    case 'mfc':return `<rect x="${x-24}" y="${y-18}" width="48" height="36" rx="3" ${s}/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">MFC</text>`;
+    case 'hose':return `<path d="M${x-26} ${y}c6 -14 10 14 16 0s10 14 16 0s10 14 16 0" stroke="currentColor" fill="none" stroke-width="3"/>`;
+    case 'wall':return `<path d="M${x+6} ${y-34}v68" stroke="currentColor" stroke-width="5"/><path d="M${x+6} ${y-34}l10 -8M${x+6} ${y-14}l10 -8M${x+6} ${y+6}l10 -8M${x+6} ${y+26}l10 -8" stroke="currentColor"/>`;
+    default:return `<rect x="${x-18}" y="${y-14}" width="36" height="28" ${s}/>`;
+  }
+}
+function wrap(t,max){ const w=String(t).split(/\s+/), L=[]; let cur='';
+  for(const x of w){ if(!cur)cur=x; else if((cur+' '+x).length<=max)cur+=' '+x; else {L.push(cur);cur=x;} }
+  if(cur)L.push(cur); if(L.length>3){L.length=3;L[2]=L[2].slice(0,max-1)+'…';} return L.map(l=>l.length>max+4?l.slice(0,max+3)+'…':l); }
+const tw=(t,px)=>String(t).length*px;
+function drawLine(r,gaps,bad){
+  const svg=$('#svg'), fig=$('#fig'), CW=6.9, NAME=18;
+  const chipOf=it=>{const lab=it.tube?'tube '+it.tube:it.p.p; return {lab,w:Math.max(56,tw(lab,6.4)+16),tube:!!it.tube};};
+  // per component: label lines and slot width
+  const info=line.map((c,i)=>{ const L=wrap(c.n,NAME); const sub=r&&r.chain[i]?(c.branch?'tee '+r.chain[i].op.items[0].p.p:(c.t==='pick'?r.chain[i].op.label:'')):'';
+    const br=(r&&c.branch&&r.chain[i])?r.chain[i].op.branch.filter(it=>!it.comp).map(chipOf):[];
+    const wLab=Math.max(...L.map(l=>tw(l,CW+0.4)),tw(sub,6.2),...br.map(x=>x.w),64);
+    return {L,sub,br,w:wLab+16}; });
+  const gw=(gaps||[]).map(g=>{ const cs=g.items.map(chipOf); return {cs,w:Math.max(56,cs.reduce((s,c)=>s+c.w,0)+(cs.length+1)*14)}; });
+  // vertical space: branch stacks need room above the line
+  const above=Math.max(40,...line.map((c,i)=>c.branch?70+info[i].br.length*32+info[i].L.length*15+24:30));
+  const below=Math.max(...line.map((c,i)=>c.branch?36:46+info[i].L.length*15+(info[i].sub?16:0)))+16;
+  const y=above+20, H=y+below;
+  let x=16+info[0].w/2; const pos=[x];
+  for(let i=1;i<line.length;i++){ x+=info[i-1].w/2+(gw[i-1]?gw[i-1].w:60)+info[i].w/2; pos.push(x); }
+  const Wd=Math.max(fig.clientWidth-2,x+info[line.length-1].w/2+16);
+  svg.setAttribute('width',Wd); svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`); fig.style.minHeight=H+'px';
+  const T=(xx,yy,t,o='')=>`<text x="${xx}" y="${yy}" text-anchor="middle" ${o||'font-size="13" font-weight="700"'} fill="${o.includes('mut')?'var(--mut)':'currentColor'}">${esc(t)}</text>`;
+  const chip=(cx,cy,c)=>`<g class="chip${PREV.size&&!PREV.has(c.lab)?' new':''}"><rect x="${cx-c.w/2}" y="${cy-12}" width="${c.w}" height="24" rx="4" fill="${c.tube?'var(--soft)':'#ffd84a'}" stroke="currentColor" stroke-width="1"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="600" fill="${c.tube?'currentColor':'#101418'}">${esc(c.lab)}</text></g>`;
+  let h=`<g style="color:var(--ink)"><line x1="${pos[0]}" y1="${y}" x2="${pos[pos.length-1]}" y2="${y}" stroke="currentColor" stroke-width="2"/>`;
+  line.forEach((c,i)=>{ const X=pos[i], I=info[i];
+    if(c.branch){
+      const top=y-60-I.br.length*32;
+      h+=`<circle cx="${X}" cy="${y}" r="4.5" fill="currentColor"/><line x1="${X}" y1="${y}" x2="${X}" y2="${top+14}" stroke="currentColor" stroke-width="2"/>`;
+      I.br.forEach((cc,j)=>{h+=chip(X,y-36-j*32,cc);});
+      h+=sym(c.sym,X,top);
+      I.L.slice().reverse().forEach((l,k)=>{h+=T(X,top-34-k*15,l);});
+      if(I.sub)h+=T(X,y+22,I.sub,'font-size="12" class="mut" ');
+    } else {
+      h+=sym(c.sym,X,y);
+      I.L.forEach((l,k)=>{h+=T(X,y+50+k*15,l);});
+      if(I.sub)h+=T(X,y+52+I.L.length*15,I.sub,'font-size="12" class="mut" ');
+    }
+  });
+  (gw||[]).forEach((g,i)=>{ const x0=pos[i]+info[i].w/2, x1=pos[i+1]-info[i+1].w/2; let cx=x0+(x1-x0-g.cs.reduce((s,c)=>s+c.w,0)-(g.cs.length-1)*14)/2;
+    g.cs.forEach(c=>{ h+=chip(cx+c.w/2,y,c); cx+=c.w+14; }); });
+  if(bad){ const x0=pos[bad-1]+info[bad-1].w/2, x1=pos[bad]-info[bad].w/2, cx=(x0+x1)/2;
+    h+=`<line x1="${x0+6}" y1="${y}" x2="${x1-6}" y2="${y}" stroke="var(--warn)" stroke-width="4" stroke-dasharray="6 5"/><rect x="${cx-34}" y="${y-12}" width="68" height="24" rx="4" fill="var(--bg)" stroke="var(--warn)"/><text x="${cx}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">no path</text>`; }
+  svg.innerHTML=h+'</g>';
+  PREV=new Set([...gw.flatMap(g=>g.cs.map(c=>c.lab)),...info.flatMap(I=>I.br.map(c=>c.lab))]);
+}
+let PREV=new Set();
+const short=s=>s.length>26?s.slice(0,24)+'…':s;
+
+// ---------- drag to reorder (mouse, pen or touch on the card header)
+let drag=null, justDragged=false;
+function moveItem(from,to){ if(to===from||to<0||to>=line.length)return; const sel=line[selIdx]; const [c]=line.splice(from,1); line.splice(to,0,c); selIdx=sel?line.indexOf(sel):-1; renderAll(); }
+$('#list').addEventListener('pointerdown',ev=>{
+  const head=ev.target.closest('.ch'); if(!head||ev.target.closest('button,input,select')||ev.button>0)return;
+  const card=head.closest('.comp'), cards=[...$('#list').querySelectorAll('.comp')];
+  drag={card,cards,from:cards.indexOf(card),y0:ev.clientY+scrollY,rects:cards.map(c=>{const q=c.getBoundingClientRect();return{top:q.top+scrollY,height:q.height}}),moved:false,to:cards.indexOf(card),id:ev.pointerId,head};
+  head.setPointerCapture(ev.pointerId);
+});
+$('#list').addEventListener('pointermove',ev=>{
+  if(!drag||ev.pointerId!==drag.id)return; if(ev.clientY<50)scrollBy(0,-14); else if(ev.clientY>innerHeight-50)scrollBy(0,14); const dy=ev.clientY+scrollY-drag.y0;
+  if(!drag.moved&&Math.abs(dy)<6)return;
+  if(!drag.moved){drag.moved=true;drag.card.classList.add('dragging');}
+  const R=drag.rects, f=drag.from, h=R[f].height+10, mid=R[f].top+R[f].height/2+dy;
+  let to=0; R.forEach((q,k)=>{ if(k!==f&&q.top+q.height/2<mid)to++; }); drag.to=to;
+  drag.card.style.transform=`translateY(${dy}px)`;
+  drag.cards.forEach((c,k)=>{ if(k===f)return; let t=0; if(f<to&&k>f&&k<=to)t=-h; if(to<f&&k>=to&&k<f)t=h; c.style.transform=t?`translateY(${t}px)`:''; });
+});
+function endDrag(ev){ if(!drag||ev.pointerId!==drag.id)return; const d=drag; drag=null;
+  d.cards.forEach(c=>{c.style.transform='';c.classList.remove('dragging');});
+  if(d.moved){ justDragged=true; setTimeout(()=>justDragged=false,0); moveItem(d.from,d.to); } }
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>$('#list').addEventListener(t,endDrag));
+$('#list').addEventListener('keydown',ev=>{ const g=ev.target.closest('.grip'); if(!g)return; const i=+g.closest('.comp').dataset.i;
+  if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ ev.preventDefault(); const to=i+(ev.key==='ArrowUp'?-1:1); moveItem(i,to); const ng=$('#list').querySelectorAll('.grip')[Math.max(0,Math.min(line.length-1,to))]; ng&&ng.focus(); } });
+
+// ---------- events
+$('#list').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-a]'); const box=ev.target.closest('.comp'); if(!box)return; const i=+box.dataset.i; const c=line[i];
+  if(!b){ if(justDragged){justDragged=false;return;} if(!ev.target.closest('.ed')){selIdx=selIdx===i?-1:i;renderList();} return; }
+  const a=b.dataset.a;
+  if(a==='rm'){line.splice(i,1);selIdx=-1;}
+  if(a==='ed'){selIdx=selIdx===i?-1:i;renderList();return;}
+  if(a==='addend'){c[b.dataset.w]={f:'NPT',s:'1/4',g:'F'};}
+  if(a==='noend'){c[b.dataset.w]=null;}
+  if(a==='auto'){c.part=null;}
+  if(a==='teeauto'){c.tee=null;}
+  if(a==='teebrowse'){openBrowse('tee',pn=>{c.tee=pn;closeDlg();renderAll();},c);return;}
+  if(a==='browse'){openBrowse(c.kind,pn=>{c.part=pn;closeDlg();renderAll();},c);return;}
+  renderAll();
+});
+$('#list').addEventListener('change',ev=>{
+  const t=ev.target, box=t.closest('.comp'); if(!box)return; const c=line[+box.dataset.i]; const a=t.dataset.a, w=t.dataset.w;
+  if(a==='name')c.n=t.value;
+  if(a==='sw'){ const i=+box.dataset.i; const keep={id:c.id,tube:c.tube,branch:c.branch};
+    if(t.value==='1'){ line[i]=Object.assign(mkSw(c.type),keep); }
+    else { const p=c.part&&byPn(c.part); line[i]=Object.assign(mkFixed(c.type),keep,p?{in:{...p.e[0]},out:{...p.e[1]},n:TYPES[c.type].l+' (like '+p.p+')'}:{}); }
+    renderAll(); return; }
+  if(a==='branch')c.branch=t.value==='1';
+  if(a==='fam'){const e=c[w]; e.f=t.value; const L=(e.f==='TF'||e.f==='TA')?TUBE:(SZ[e.f]||[]); if(!L.includes(e.s))e.s=DEFSZ[e.f]||e.s; if(e.f==='TF')e.g='F'; if(e.f==='TA')e.g='M';}
+  if(a==='size'){ c[w].s=t.value; fixEnd(c[w]); }
+  if(a==='gen')c[w].g=t.value;
+  if(a==='flt'){c.flt=c.flt||{}; const v=t.value; c.flt[t.dataset.k]=v===''?undefined:(t.dataset.k==='micron'?+v:v);}
+  if(a==='sc11'){c.flt=c.flt||{}; c.flt.sc11=t.checked;}
+  if(a==='tube')c.tube=t.checked;
+  if(a==='teestyle'){c.teeStyle=t.value;c.tee=null;}
+  renderAll();
+});
+$('#addBtn').onclick=()=>openAdd();
+$('#browseBtn').onclick=()=>openBrowse('',null);
+$('#resetBtn').onclick=()=>guard(()=>{line=EXAMPLE();selIdx=-1;CUR={id:null,name:'N₂O example',saved:null};saveCur();closeDlg();renderAll();});
+['tubeCost','optR','optEl','optNoPrice','optThr'].forEach(id=>$('#'+id).addEventListener('change',renderAll));
+$('#tubes').addEventListener('change',renderAll);
+new ResizeObserver(()=>{ if(CAT)renderAll(); }).observe($('#fig'));
+
+// ---------- dialog: add a component, browse the catalogue
+const KL={tee:'Tees',fit:'Fittings',filter:'Filters',relief:'Relief valves',check:'Check valves',ball:'Ball valves',reg:'Regulators',hose:'Hoses'};
+let D=null;
+function closeDlg(){D=null;$('#dlg').hidden=true;$('#dlg').innerHTML='';}
+function showDlg(h){const d=$('#dlg');d.hidden=false;d.innerHTML=`<div class="box" role="dialog" aria-modal="true">${h}</div>`; const f=d.querySelector('input,button.p,button'); f&&f.focus();}
+function addItem(c){ line.push(c); selIdx=line.length-1; closeDlg(); renderAll(); }
+function openAdd(){ D={m:'type'}; drawAdd(); }
+function drawAdd(){
+  const T=D.type&&TYPES[D.type];
+  if(D.m==='type') return showDlg(`<h2>Add a component</h2><p class="note">Pick what it is. It goes at the end of the line; move it with the arrows.</p><div class="opts">${Object.entries(TYPES).map(([k,t])=>`<button data-d="type" data-v="${k}">${esc(t.l)}</button>`).join('')}</div><div class="row"><button data-d="close">Cancel</button></div>`);
+  if(D.m==='sw') return showDlg(`<h2>${esc(T.l)}</h2><p>Should this be a Swagelok part?</p><div class="opts"><button class="p" data-d="sw" data-v="1">Yes, a Swagelok part (the tool picks one; you can switch it later)</button><button data-d="sw" data-v="0">No, my own part</button></div><div class="row"><button data-d="back">Back</button></div>`);
+  if(D.m==='how') return showDlg(`<h2>Swagelok ${esc(T.l.toLowerCase())}</h2><div class="opts"><button class="p" data-d="auto">Let the tool choose the unit that saves the most fittings</button><button data-d="browse">Browse and choose a part</button></div><div class="row"><button data-d="back">Back</button></div>`);
+  if(D.m==='own'){ const pre=Object.entries(PRESETS).filter(([k,p])=>p.type===D.type);
+    return showDlg(`<h2>${esc(T.l)}, your own part</h2><p class="note">Pick a preset or start with plain ports; you can set each port's thread after adding.</p><div class="opts">${pre.map(([k,p])=>`<button data-d="pre" data-v="${k}">${esc(p.n)}</button>`).join('')}<button data-d="pre" data-v="">Set the ports myself</button></div><div class="row"><button data-d="back">Back</button></div>`); }
+}
+function openBrowse(kind,onPick,comp){ D={m:'browse',kind:kind||'',q:'',size:'',sort:'price',onPick,comp:comp||null,match:!!comp}; drawBrowse(); }
+function drawBrowse(){
+  const ks=D.onPick?[D.kind]:Object.keys(KL);
+  let L=PARTS.filter(p=>p.k!=='spring'&&(D.kind==='tee'?(p.k==='fit'&&p.e.length===3):(!D.kind||p.k===D.kind)));
+  if(D.comp&&D.match){ if(D.kind==='tee')L=L.filter(t=>teeOK(t,D.comp.teeStyle)); else { const ok=new Set(candidates(D.comp,opts()).map(p=>p.p)); L=L.filter(p=>ok.has(p.p)); } }
+  const cur=D.comp&&(D.kind==='tee'?(D.comp.tee||LASTTEE[D.comp.id]):(D.comp.part||LAST[D.comp.id]));
+  const sizes=[...new Set(L.flatMap(p=>p.e.map(e=>e.s)))].sort();
+  const q=D.q.trim().toLowerCase(); if(q)L=L.filter(p=>(p.p+' '+p.t).toLowerCase().includes(q));
+  if(D.size)L=L.filter(p=>p.e.some(e=>e.s===D.size));
+  L=L.slice().sort(D.sort==='price'?(a,b)=>(a.pr??1e9)-(b.pr??1e9):(a,b)=>a.p.localeCompare(b.p));
+  const n=L.length; L=L.slice(0,150);
+  const rows=L.map(p=>`<tr><td><a href="https://products.swagelok.com/en/c/x/p/${encodeURIComponent(p.p)}" target="_blank" rel="noopener">${esc(p.p)}</a></td><td>${esc(p.t)}</td><td class="num">${eur(p.pr)}</td>${D.onPick?`<td>${p.p===cur?'<b>current</b>':`<button data-d="pick" data-v="${esc(p.p)}">Choose</button>`}</td>`:''}</tr>`).join('');
+  showDlg(`<h2>${D.onPick?'Choose a Swagelok '+esc((KL[D.kind]||'part').toLowerCase().replace(/s$/,'')):'Swagelok catalogue'}</h2>${D.kind==='tee'&&D.onPick?'<p class="note">Run ends are the first two, the branch is the third. A tee that needs an extra adapter is still allowed; the parts list shows it.</p>':''}
+   <div class="row">${D.onPick?'':`<select data-d="kind" aria-label="Kind"><option value="">all kinds</option>${ks.map(k=>`<option value="${k}" ${k===D.kind?'selected':''}>${esc(KL[k])}</option>`).join('')}</select>`}
+   <input data-d="q" type="search" placeholder="Search part number or description" value="${esc(D.q)}" style="flex:1;min-width:200px">
+   <select data-d="size" aria-label="End size"><option value="">any end size</option>${sizes.map(z=>`<option ${z===D.size?'selected':''}>${esc(z)}</option>`).join('')}</select>
+   ${D.comp?`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" data-d="match" ${D.match?'checked':''}> only ${D.kind==='tee'?'tees of the chosen style':'parts that match this component\'s settings'}</label>`:''}
+   <select data-d="sort" aria-label="Sort"><option value="price" ${D.sort==='price'?'selected':''}>cheapest first</option><option value="pn" ${D.sort==='pn'?'selected':''}>by part number</option></select></div>
+   <p class="note">${n} parts${n>150?', first 150 shown: narrow the search':''}.</p>
+   <div class="scroll tbl"><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th>${D.onPick?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="row"><button data-d="${D.from?'back':'close'}">${D.from?'Back':'Close'}</button></div>`);
+  const qi=$('#dlg input[data-d=q]'); if(qi&&D.focusQ){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length);}
+}
+$('#dlg').addEventListener('click',ev=>{
+  if(ev.target.id==='dlg'){closeDlg();return;}
+  const b=ev.target.closest('button[data-d]'); if(!b)return; const a=b.dataset.d, v=b.dataset.v;
+  if(a==='close')return closeDlg();
+  if(D&&D.m==='confirm'){ if(a==='yes')D.fn(); return; }
+  if(D.m==='browse'){
+    if(a==='pick'&&D.onPick)return D.onPick(v);
+    if(a==='back'){D=D.from;return drawAdd();}
+    return;
+  }
+  if(a==='type'){D.type=v; D.m=TYPES[v].sw?'sw':'own'; return drawAdd();}
+  if(a==='sw'){ if(v==='1')return addItem(mkSw(D.type)); D.m='own'; return drawAdd();}
+  if(a==='back'){D.m=D.m==='type'?'type':(D.m==='sw'||(D.m==='own'&&!TYPES[D.type].sw))?'type':'sw'; return drawAdd();}
+  if(a==='auto')return addItem(mkSw(D.type));
+  if(a==='browse'){const from={...D}; const type=D.type; D={m:'browse',kind:TYPES[type].sw,q:'',size:'',sort:'price',from,onPick:pn=>addItem(mkSw(type,pn))}; return drawBrowse();}
+  if(a==='pre')return addItem(mkFixed(D.type,v||null));
+});
+$('#dlg').addEventListener('input',ev=>{ const t=ev.target; if(!D||D.m!=='browse')return; const a=t.dataset.d;
+  if(a==='q'){D.q=t.value;D.focusQ=true;drawBrowse();} });
+$('#dlg').addEventListener('change',ev=>{ const t=ev.target; if(!D||D.m!=='browse')return; const a=t.dataset.d;
+  if(a==='kind'){D.kind=t.value;D.size='';} if(a==='match')D.match=t.checked; if(a==='size')D.size=t.value; if(a==='sort')D.sort=t.value; if(a!=='q'){D.focusQ=false;drawBrowse();} });
+document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&D)closeDlg(); });
+
+// ---------- saved lines: private per person in the artifact's store; this browser only when the store is not available
+let DB=null, UIDV=null, ASSETS=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
+const lineJSON=()=>JSON.stringify(line.map(c=>{const o={...c}; return o;}));
+const dirty=()=>CUR.saved!==lineJSON();
+function saveCur(){try{localStorage.setItem('glf-cur',JSON.stringify(CUR))}catch(e){}}
+function loadCur(){try{const c=JSON.parse(localStorage.getItem('glf-cur')||'null'); if(c&&typeof c.name==='string')CUR=c;}catch(e){}}
+const LS={list(){try{return JSON.parse(localStorage.getItem('glf-saved')||'[]')}catch(e){return[]}},put(d){const L=LS.list().filter(x=>x.id!==d.id);L.unshift(d);try{localStorage.setItem('glf-saved',JSON.stringify(L))}catch(e){}},del(id){try{localStorage.setItem('glf-saved',JSON.stringify(LS.list().filter(x=>x.id!==id)))}catch(e){}}};
+const col=()=>DB&&UIDV?DB.collection('data/users/'+UIDV):null;
+async function storePut(d){ const c=col(); if(c){ await c.doc(d.id).set(d); } else { LS.put(d); SAVED=LS.list(); renderSaved(); } }
+async function storeDel(id){ const c=col(); if(c){ await c.doc(id).delete(); } else { LS.del(id); SAVED=LS.list(); renderSaved(); } }
+const newId=()=>'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const when=t=>{const d=new Date(t); return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});};
+function renderSaved(){
+  const el=$('#saved'); if(!SAVED.length){el.innerHTML='<p class="state">Nothing saved yet. Save keeps this line under your account'+(col()?'':' (in this browser only right now)')+'.</p>';return;}
+  el.innerHTML='<div class="saved">'+SAVED.map(d=>`<div class="sv${d.id===CUR.id?' cur':''}" data-id="${esc(d.id)}"><b>${esc(d.name)}</b><small>${esc((d.n||0)+' components · '+when(d.saved))}</small><div class="btns" style="margin-top:6px"><button data-s="load">Load</button><button data-s="del">Delete</button></div></div>`).join('')+'</div>';
+}
+function updSide(){ const n=$('#lineName'); if(document.activeElement!==n)n.value=CUR.name; $('#saveState').textContent=CUR.id?(dirty()?'Unsaved changes':'Saved '+when(CUR.savedAt||Date.now())):(line.length?'Not saved yet':'Empty line'); renderSaved(); }
+async function doSave(asCopy){
+  const id=(!CUR.id||asCopy)?newId():CUR.id; const name=(($('#lineName').value||'').trim()||'Untitled line')+(asCopy&&CUR.id?' (copy)':'');
+  const d={id,name,saved:Date.now(),n:line.length,line:lineJSON()};
+  try{ await storePut(d); CUR={id,name,saved:d.line,savedAt:d.saved}; saveCur(); updSide(); }
+  catch(e){ $('#saveState').textContent='Could not save: '+(e&&e.code==='quota_exceeded'?'storage is full, delete an old line':'try again'); }
+}
+function confirmDlg(title,text,yes,fn){ showDlg(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="p" data-d="yes">${esc(yes)}</button><button data-d="close">Cancel</button></div>`); D={m:'confirm',fn}; }
+function guard(fn){ if(line.length&&dirty())confirmDlg('Discard unsaved changes?','"'+CUR.name+'" has changes that are not saved.','Discard them',fn); else fn(); }
+$('#newBtn').onclick=()=>guard(()=>{ line=[]; selIdx=-1; CUR={id:null,name:'Untitled line',saved:null}; saveCur(); closeDlg(); renderAll(); });
+$('#saveBtn').onclick=()=>doSave(false);
+$('#saveAsBtn').onclick=()=>doSave(true);
+$('#lineName').addEventListener('change',()=>{CUR.name=$('#lineName').value.trim()||'Untitled line'; saveCur(); if(CUR.id)doSave(false); else updSide();});
+$('#saved').addEventListener('click',ev=>{ const b=ev.target.closest('button[data-s]'); if(!b)return; const id=b.closest('.sv').dataset.id; const d=SAVED.find(x=>x.id===id); if(!d)return;
+  if(b.dataset.s==='load')guard(()=>{ try{ line=JSON.parse(d.line); line.forEach(c=>{fixEnd(c.in);fixEnd(c.out);}); uid=Math.max(0,...line.map(c=>c.id||0))+1; CUR={id:d.id,name:d.name,saved:d.line,savedAt:d.saved}; saveCur(); selIdx=-1; closeDlg(); renderAll(); }catch(e){} });
+  if(b.dataset.s==='del')confirmDlg('Delete "'+d.name+'"?','This removes the saved line for good.','Delete',async()=>{ closeDlg(); await storeDel(id).catch(()=>{}); if(CUR.id===id){CUR.id=null;CUR.saved=null;saveCur();} updSide(); });
+});
+async function initStore(){
+  try{ DB=await window.claude?.use?.('db'); const U=await window.claude?.use?.('user'); UIDV=U?await U.id():null; }catch(e){DB=null;}
+  const c=col();
+  if(c){ let t=setTimeout(()=>{$('#saved').innerHTML='<p class="state">Saved lines cannot be reached yet.</p>';},10000);
+    c.orderBy('saved','desc').onSnapshot(q=>{clearTimeout(t); SAVED=q.docs.map(x=>x.data()).filter(Boolean); renderSaved();},e=>{clearTimeout(t); SAVED=LS.list(); renderSaved();}); }
+  else { SAVED=LS.list(); renderSaved(); }
+  // logo: an image you upload, shared with everyone who opens the tool
+  try{ ASSETS=await window.claude?.use?.('assets'); }catch(e){ASSETS=null;}
+  const showLogo=id=>{ $('#logo').innerHTML=id?`<img alt="Logo" src="/_blob/${encodeURIComponent(id)}">`:''; if(ASSETS){ const b=document.createElement('button'); b.className='ghost'; b.textContent=id?'Change logo':'Add logo'; b.onclick=()=>$('#logoFile').click(); $('#logo').appendChild(b);} };
+  if(DB){ DB.doc('settings/brand').onSnapshot(sn=>showLogo(sn.exists?sn.data().logo:null),()=>showLogo(null)); } else showLogo(null);
+  $('#logoFile').onchange=async ev=>{ const f=ev.target.files[0]; if(!f||!ASSETS||!DB)return; try{ const a=await ASSETS.upload(f); await DB.doc('settings/brand').set({logo:a.id}); }catch(e){ $('#saveState').textContent='Logo upload failed'; } ev.target.value=''; };
+  // desktop app
+  try{ const dk=await window.claude?.use?.('desktop'); const st=dk&&dk.install?await dk.install.state():null;
+    if(st==='available'||st==='installed'){ $('#appSec').hidden=false; const b=$('#installBtn'); b.textContent=st==='installed'?'Open the desktop app':'Install as desktop app'; b.onclick=()=>st==='installed'?dk.install.open?.():dk.install.request(); } }catch(e){}
+}
+
+// ---------- data
+fetch('catalog.json').then(r=>r.json()).then(d=>{
+  CAT=d; PARTS=d.parts;
+  for(const p of PARTS){ if(p.k==='fit'&&p.e.length===2){ p.e.forEach((e,i)=>{const k=key(e); if(!BYKEY.has(k))BYKEY.set(k,[]); BYKEY.get(k).push([p,i]);}); } if(p.k==='fit'&&p.e.length===3)TEES.push(p); }
+  const tubeSizes=[...new Set(PARTS.flatMap(p=>p.e.filter(e=>e.f==='TF').map(e=>e.s)))];
+  const order=TUBE.filter(s=>tubeSizes.includes(s));
+  $('#tubes').innerHTML=order.map(s=>`<label><input type="checkbox" value="${esc(s)}" ${['1/8 in','1/4 in','6 mm'].includes(s)?'checked':''}> ${esc(s)}</label>`).join('');
+  $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs.`;
+  load(); loadCur(); if(CUR.saved===null&&!CUR.id)CUR.saved=null; renderAll(); initStore();
+}).catch(e=>{$('#bom').innerHTML='<p class="warn">The catalogue file did not load.</p>';});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+SS-FL4TA4TA4-12;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;191.19;12;316L Convoluted (FL) Hose
+SS-FL4TA4TA4-24;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;214.52;24;316L Convoluted (FL) Hose
+SS-FL4TA4TA4-36;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;237.66;36;316L Convoluted (FL) Hose
+SS-FL4TA4TA4-48;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;260.81;48;316L Convoluted (FL) Hose
+SS-FL8TA8TA8-12;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;236.79;12;316L Convoluted (FL) Hose
+SS-FL8TA8TA8-24;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;266.33;24;316L Convoluted (FL) Hose
+SS-FL8TA8TA8-36;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;295.97;36;316L Convoluted (FL) Hose
+SS-FM12SL12SL12-18;3/4 in.;Swagelok® Tube Fitting;3/4 in.;Swagelok® Tube Fitting;983.01;18;316L Convoluted (FM) Hose
+SS-FM8SL8PM8-18;1/2 in.;Swagelok® Tube Fitting;1/2 in.;Male NPT;633.9;18;316L Convoluted (FM) Hose
+SS-FM4SL4PM4-12;1/4 in.;Swagelok® Tube Fitting;1/4 in.;Male NPT;451.08;12;316L Convoluted (FM) Hose
+SS-FM4SL4PM4-36;1/4 in.;Swagelok® Tube Fitting;1/4 in.;Male NPT;292.95;36;316L Convoluted (FM) Hose
+SS-FM4SL4SL4-12;1/4 in.;Swagelok® Tube Fitting;1/4 in.;Swagelok® Tube Fitting;221.88;12;316L Convoluted (FM) Hose
+SS-FM4SL4SL4-36;1/4 in.;Swagelok® Tube Fitting;1/4 in.;Swagelok® Tube Fitting;298.01;36;316L Convoluted (FM) Hose
+SS-FM4TA4TA4-12;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;218.58;12;316L Convoluted (FM) Hose
+SS-FM4TA4TA4-24;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;260.67;24;316L Convoluted (FM) Hose
+SS-FM4TA4TA4-36;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;293.97;36;316L Convoluted (FM) Hose
+SS-FM4TA4TA4-48;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;324.64;48;316L Convoluted (FM) Hose
+SS-FM6SL6PM6-18;3/8 in.;Swagelok® Tube Fitting;3/8 in.;Male NPT;538.19;18;316L Convoluted (FM) Hose
+SS-FM6SL6SL6-18;3/8 in.;Swagelok® Tube Fitting;3/8 in.;Swagelok® Tube Fitting;233.31;18;316L Convoluted (FM) Hose
+SS-FM6SL6SL6-36;3/8 in.;Swagelok® Tube Fitting;3/8 in.;Swagelok® Tube Fitting;341;36;316L Convoluted (FM) Hose
+SS-FM8SL8SL8-18;1/2 in.;Swagelok® Tube Fitting;1/2 in.;Swagelok® Tube Fitting;252.86;18;316L Convoluted (FM) Hose
+SS-FM8SL8SL8-48;1/2 in.;Swagelok® Tube Fitting;1/2 in.;Swagelok® Tube Fitting;379.92;48;316L Convoluted (FM) Hose
+SS-4MBHT-36;6 mm;Swagelok® Tube Adapter;6 mm;Swagelok® Tube Adapter;106.1;34.2;PTFE-Lined
+SS-6BHT-12;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;124.65;9.6;PTFE-Lined
+SS-6BHT-18;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;131.57;15.6;PTFE-Lined
+SS-6BHT-24;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;137.08;21.6;PTFE-Lined
+SS-6BHT-36;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;146.62;33.6;PTFE-Lined
+SS-6BHT-48;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;159.06;45.6;PTFE-Lined
+SS-6BHT-60;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;171.09;57.6;PTFE-Lined
+SS-6BHT-72;3/8 in.;Swagelok® Tube Adapter;3/8 in.;Swagelok® Tube Adapter;183.09;69.6;PTFE-Lined
+SS-8BHT-12;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;132.3;9.1;PTFE-Lined
+SS-8BHT-120;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;247.05;117.1;PTFE-Lined
+SS-8BHT-18;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;140.12;15.1;PTFE-Lined
+SS-8BHT-24;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;147.64;21.1;PTFE-Lined
+SS-8BHT-36;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;163.26;33.1;PTFE-Lined
+SS-8BHT-48;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;178.9;45.1;PTFE-Lined
+SS-8BHT-60;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;181.78;57.1;PTFE-Lined
+SS-8BHT-72;1/2 in.;Swagelok® Tube Adapter;1/2 in.;Swagelok® Tube Adapter;194.97;69.1;PTFE-Lined
+SS-8MBHT-24;12 mm;Swagelok® Tube Adapter;12 mm;Swagelok® Tube Adapter;155.6;21.1;PTFE-Lined
+SS-8MBHT-36;12 mm;Swagelok® Tube Adapter;12 mm;Swagelok® Tube Adapter;171.11;33.1;PTFE-Lined
+SS-12BHT-24;3/4 in.;Swagelok® Tube Adapter;3/4 in.;Swagelok® Tube Adapter;211.31;;PTFE-Lined
+SS-12BHT-36;3/4 in.;Swagelok® Tube Adapter;3/4 in.;Swagelok® Tube Adapter;237.51;;PTFE-Lined
+SS-12BHT-48;3/4 in.;Swagelok® Tube Adapter;3/4 in.;Swagelok® Tube Adapter;263.42;;PTFE-Lined
+SS-4BHT-12;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;85.98;10.2;PTFE-Lined
+SS-4BHT-120;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;160.08;118.2;PTFE-Lined
+SS-4BHT-18;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;90.9;16.2;PTFE-Lined
+SS-4BHT-24;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;95.52;22.2;PTFE-Lined
+SS-4BHT-36;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;104.93;34.2;PTFE-Lined
+SS-4BHT-48;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;114.49;46.2;PTFE-Lined
+SS-4BHT-6;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;81.36;4.2;PTFE-Lined
+SS-4BHT-60;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;126.79;58.2;PTFE-Lined
+SS-4BHT-72;1/4 in.;Swagelok® Tube Adapter;1/4 in.;Swagelok® Tube Adapter;132.01;70.2;PTFE-Lined
+SS-4MBHT-12;6 mm;Swagelok® Tube Adapter;6 mm;Swagelok® Tube Adapter;88.45;10.2;PTFE-Lined
+SS-4MBHT-24;6 mm;Swagelok® Tube Adapter;6 mm;Swagelok® Tube Adapter;98.44;22.2;PTFE-Lined

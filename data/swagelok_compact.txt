@@ -1,0 +1,1447 @@
+SS-6-A-RT;fit;Straights;RT:3/8:F~RT:3/8:M;;
+SS-2-A;fit;Straights;NPT:1/8:F~NPT:1/8:M;14.64;
+SS-2-A-2RT;fit;Straights;NPT:1/8:F~RT:1/8:M;12.32;
+SS-4-A-4RS;fit;Straights;NPT:1/4:F~RP:1/4:M;19.83;
+SS-4-AG-4;fit;Straights;RP:1/4:F~NPT:1/4:M;16.22;
+SS-6-A-6RS;fit;Straights;NPT:3/8:F~RP:3/8:M;23.59;
+SS-6-AG-6;fit;Straights;RP:3/8:F~NPT:3/8:M;17.52;
+SS-6-AT-6;fit;Straights;RT:3/8:F~NPT:3/8:M;19.7;
+SS-8-A;fit;Straights;NPT:1/2:F~NPT:1/2:M;29.69;
+SS-8-A-8RT;fit;Straights;NPT:1/2:F~RT:1/2:M;35.77;
+SS-4-A-4RT;fit;Straights;NPT:1/4:F~RT:1/4:M;14.64;
+SS-4-AT-4;fit;Straights;RT:1/4:F~NPT:1/4:M;16.22;
+SS-6-A;fit;Straights;NPT:3/8:F~NPT:3/8:M;21.58;
+SS-6-A-6RT;fit;Straights;NPT:3/8:F~RT:3/8:M;21.86;
+SS-8-AT-8;fit;Straights;RT:1/2:F~NPT:1/2:M;30.68;
+SS-8-A-8RS;fit;Straights;NPT:1/2:F~RP:1/2:M;35.89;
+SS-8-AG-8;fit;Straights;RP:1/2:F~NPT:1/2:M;35.76;
+SS-2-A-2RS;fit;Straights;NPT:1/8:F~RP:1/8:M;13.91;
+SS-4-A;fit;Straights;NPT:1/4:F~NPT:1/4:M;14.78;
+SS-2-SE;fit;90° Elbows;NPT:1/8:F~NPT:1/8:M;27.78;
+SS-4-SE;fit;90° Elbows;NPT:1/4:F~NPT:1/4:M;31.56;
+SS-4-SE-RT;fit;90° Elbows;RT:1/4:M~RT:1/4:F;31.47;
+SS-6-SE;fit;90° Elbows;NPT:3/8:F~NPT:3/8:M;44.46;
+SS-8-SE;fit;90° Elbows;NPT:1/2:F~NPT:1/2:M;74.71;
+SS-2-BT;fit;Tees;NPT:1/8:F~NPT:1/8:F~NPT:1/8:M;40.69;
+SS-2-ST;fit;Tees;NPT:1/8:F~NPT:1/8:M~NPT:1/8:F;40.24;
+SS-4-BT;fit;Tees;NPT:1/4:F~NPT:1/4:F~NPT:1/4:M;42.69;
+SS-4-ST;fit;Tees;NPT:1/4:F~NPT:1/4:M~NPT:1/4:F;42.58;
+SS-6-BT;fit;Tees;NPT:3/8:F~NPT:3/8:F~NPT:3/8:M;76;
+SS-6-ST;fit;Tees;NPT:3/8:F~NPT:3/8:M~NPT:3/8:F;75.42;
+SS-8-BT;fit;Tees;NPT:1/2:F~NPT:1/2:F~NPT:1/2:M;101.89;
+SS-8-ST;fit;Tees;NPT:1/2:F~NPT:1/2:M~NPT:1/2:F;101.76;
+SS-2-E;fit;90° Elbows;NPT:1/8:F~NPT:1/8:F;27.35;
+SS-2-ME;fit;90° Elbows;NPT:1/8:M~NPT:1/8:M;22.89;
+SS-4-E;fit;90° Elbows;NPT:1/4:F~NPT:1/4:F;31.86;
+SS-4-ME;fit;90° Elbows;NPT:1/4:M~NPT:1/4:M;24.06;
+SS-6-E;fit;90° Elbows;NPT:3/8:F~NPT:3/8:F;44.29;
+SS-6-E-RT;fit;90° Elbows;RT:3/8:F~RT:3/8:F;43.85;
+SS-6-ME;fit;90° Elbows;NPT:3/8:M~NPT:3/8:M;35.03;
+SS-8-E;fit;90° Elbows;NPT:1/2:F~NPT:1/2:F;72.81;
+SS-8-ME;fit;90° Elbows;NPT:1/2:M~NPT:1/2:M;57.33;
+SS-8-E-10K;fit;90° Elbows;NPT:1/2:F~NPT:1/2:F;211.18;
+SS-2-HCG;fit;Straights;NPT:1/8:F~NPT:1/8:F;13.17;
+SS-4-HCG;fit;Straights;NPT:1/4:F~NPT:1/4:F;16.95;
+SS-4-HCG-RT;fit;Straights;RT:1/4:F~RT:1/4:F;17.09;
+SS-6-HCG;fit;Straights;NPT:3/8:F~NPT:3/8:F;23.3;
+SS-8-HCG;fit;Straights;NPT:1/2:F~NPT:1/2:F;33.86;
+SS-8-HCG-RT;fit;Straights;RT:1/2:F~RT:1/2:F;34.03;
+SS-2-MT;fit;Tees;NPT:1/8:M~NPT:1/8:M~NPT:1/8:M;27.25;
+SS-2-T;fit;Tees;NPT:1/8:F~NPT:1/8:F~NPT:1/8:F;35.77;
+SS-4-MT;fit;Tees;NPT:1/4:M~NPT:1/4:M~NPT:1/4:M;36.94;
+SS-4-T;fit;Tees;NPT:1/4:F~NPT:1/4:F~NPT:1/4:F;40.67;
+SS-4-T-RT;fit;Tees;RT:1/4:F~RT:1/4:F~RT:1/4:F;40.67;
+SS-6-MT;fit;Tees;NPT:3/8:M~NPT:3/8:M~NPT:3/8:M;48.65;
+SS-6-T;fit;Tees;NPT:3/8:F~NPT:3/8:F~NPT:3/8:F;74.7;
+SS-6-T-RT;fit;Tees;RT:3/8:F~RT:3/8:F~RT:3/8:F;74.7;
+SS-8-MT;fit;Tees;NPT:1/2:M~NPT:1/2:M~NPT:1/2:M;81.64;
+SS-8-T;fit;Tees;NPT:1/2:F~NPT:1/2:F~NPT:1/2:F;98.44;
+SS-8-T-RT;fit;Tees;RT:1/2:F~RT:1/2:F~RT:1/2:F;98.44;
+SS-2-HN;fit;Hex Nipples;NPT:1/8:M~NPT:1/8:M;7.97;
+SS-2-HN-2RS;fit;Hex Nipples;NPT:1/8:M~RP:1/8:M;10.29;
+SS-2-HN-2RT;fit;Hex Nipples;NPT:1/8:M~RT:1/8:M;8.69;
+SS-4-HN;fit;Hex Nipples;NPT:1/4:M~NPT:1/4:M;10.3;
+SS-4-HN-4RS;fit;Hex Nipples;NPT:1/4:M~RP:1/4:M;16.64;
+SS-4-HN-4RT;fit;Hex Nipples;NPT:1/4:M~RT:1/4:M;11.58;
+SS-4-HN-RT;fit;Hex Nipples;RT:1/4:M~RT:1/4:M;11.01;
+SS-6-HN;fit;Hex Nipples;NPT:3/8:M~NPT:3/8:M;15.23;
+SS-6-HN-6RS;fit;Hex Nipples;NPT:3/8:M~RP:3/8:M;17.09;
+SS-6-HN-6RT;fit;Hex Nipples;NPT:3/8:M~RT:3/8:M;15.34;
+SS-6-HN-RT;fit;Hex Nipples;RT:3/8:M~RT:3/8:M;15.23;
+SS-8-HN;fit;Hex Nipples;NPT:1/2:M~NPT:1/2:M;21.17;
+SS-8-HN-8RS;fit;Hex Nipples;NPT:1/2:M~RP:1/2:M;23.31;
+SS-8-HN-8RT;fit;Hex Nipples;NPT:1/2:M~RT:1/2:M;23.18;
+SS-8-HN-RT;fit;Hex Nipples;RT:1/2:M~RT:1/2:M;20.99;
+2507-8-HN-SG2;fit;Hex Nipples;NPT:1/2:M~NPT:1/2:M;182.01;
+SS-2-CN;fit;Close Nipples;NPT:1/8:M~NPT:1/8:M;6.97;
+SS-4-CN;fit;Close Nipples;NPT:1/4:M~NPT:1/4:M;9.57;
+SS-6-CN;fit;Close Nipples;NPT:3/8:M~NPT:3/8:M;11.16;
+SS-8-CN;fit;Close Nipples;NPT:1/2:M~NPT:1/2:M;16.53;
+SS-2-HLN-1.50;fit;Hex Long Nipples;NPT:1/8:M~NPT:1/8:M;13.04;
+SS-2-HLN-2.00;fit;Hex Long Nipples;NPT:1/8:M~NPT:1/8:M;13.9;
+SS-2-HLN-3.00;fit;Hex Long Nipples;NPT:1/8:M~NPT:1/8:M;15.92;
+SS-4-HLN-1.50;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;11.43;
+SS-4-HLN-2.00;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;14.47;
+SS-4-HLN-2.50;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;18.52;
+SS-4-HLN-3.00;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;20.83;
+SS-4-HLN-4.00;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;24.91;
+SS-4-HLN-6.00;fit;Hex Long Nipples;NPT:1/4:M~NPT:1/4:M;36.51;
+SS-6-HLN-1.50;fit;Hex Long Nipples;NPT:3/8:M~NPT:3/8:M;40.67;
+SS-6-HLN-2.00;fit;Hex Long Nipples;NPT:3/8:M~NPT:3/8:M;25.63;
+SS-6-HLN-2.50;fit;Hex Long Nipples;NPT:3/8:M~NPT:3/8:M;43.58;
+SS-6-HLN-3.00;fit;Hex Long Nipples;NPT:3/8:M~NPT:3/8:M;32.14;
+SS-6-HLN-4.00;fit;Hex Long Nipples;NPT:3/8:M~NPT:3/8:M;43.56;
+SS-8-HLN-2.00;fit;Hex Long Nipples;NPT:1/2:M~NPT:1/2:M;27.94;
+SS-8-HLN-2.50;fit;Hex Long Nipples;NPT:1/2:M~NPT:1/2:M;36.19;
+SS-8-HLN-3.00;fit;Hex Long Nipples;NPT:1/2:M~NPT:1/2:M;38.96;
+SS-8-HLN-4.00;fit;Hex Long Nipples;NPT:1/2:M~NPT:1/2:M;44.46;
+SS-8-HLN-6.00;fit;Hex Long Nipples;NPT:1/2:M~NPT:1/2:M;71.37;
+SS-4-RSE-2;fit;90° Elbows;NPT:1/4:F~NPT:1/8:M;33.15;
+SS-6-RSE-4;fit;90° Elbows;NPT:3/8:F~NPT:1/4:M;48.93;
+SS-8-RSE-4;fit;90° Elbows;NPT:1/2:F~NPT:1/4:M;81.64;
+SS-8-RSE-6;fit;90° Elbows;NPT:1/2:F~NPT:3/8:M;75.85;
+SS-2-HRN-1;fit;Straights;NPT:1/8:M~NPT:1/16:M;9.41;
+SS-2-RA-1;fit;Straights;NPT:1/8:F~NPT:1/16:M;12.76;
+SS-4-HRCG-2;fit;Straights;NPT:1/4:F~NPT:1/8:F;18.4;
+SS-4-HRN-2;fit;Straights;NPT:1/4:M~NPT:1/8:M;12.46;
+SS-4-RA-2;fit;Straights;NPT:1/4:F~NPT:1/8:M;15.23;
+SS-4-RB-2;fit;Straights;NPT:1/4:M~NPT:1/8:F;9.7;
+SS-4-RBT-2RT;fit;Straights;RT:1/4:M~RT:1/8:F;12.87;
+SS-6-HRCG-4;fit;Straights;NPT:3/8:F~NPT:1/4:F;23.47;
+SS-6-HRN-2;fit;Straights;NPT:3/8:M~NPT:1/8:M;14.47;
+SS-8-HRCG-4;fit;Straights;NPT:1/2:F~NPT:1/4:F;35.76;
+SS-8-HRCG-6;fit;Straights;NPT:1/2:F~NPT:3/8:F;34.9;
+SS-8-HRN-2;fit;Straights;NPT:1/2:M~NPT:1/8:M;24.18;
+SS-8-HRN-4;fit;Straights;NPT:1/2:M~NPT:1/4:M;22.02;
+SS-8-HRN-6;fit;Straights;NPT:1/2:M~NPT:3/8:M;21.42;
+SS-8-HRNT-6RT;fit;Straights;RT:1/2:M~RT:3/8:M;21.29;
+SS-8-RA-2;fit;Straights;NPT:1/2:F~NPT:1/8:M;32.72;
+SS-8-RA-4;fit;Straights;NPT:1/2:F~NPT:1/4:M;30.68;
+SS-8-RA-6;fit;Straights;NPT:1/2:F~NPT:3/8:M;30.11;
+SS-8-RAT-4RT;fit;Straights;RT:1/2:F~RT:1/4:M;30.41;
+SS-8-RB-2;fit;Straights;NPT:1/2:M~NPT:1/8:F;18.4;
+SS-8-RB-4;fit;Straights;NPT:1/2:M~NPT:1/4:F;18.96;
+SS-8-RB-6;fit;Straights;NPT:1/2:M~NPT:3/8:F;19.55;
+SS-8-RBT-4RT;fit;Straights;RT:1/2:M~RT:1/4:F;18.96;
+SS-8-RBT-6RT;fit;Straights;RT:1/2:M~RT:3/8:F;19.55;
+SS-6-HRN-4;fit;Straights;NPT:3/8:M~NPT:1/4:M;14.04;
+SS-6-RA-2;fit;Straights;NPT:3/8:F~NPT:1/8:M;20.99;
+SS-6-RA-4;fit;Straights;NPT:3/8:F~NPT:1/4:M;20.55;
+SS-6-RAT-4RT;fit;Straights;RT:3/8:F~RT:1/4:M;20.71;
+SS-6-RB-2;fit;Straights;NPT:3/8:M~NPT:1/8:F;11.43;
+SS-6-RB-4;fit;Straights;NPT:3/8:M~NPT:1/4:F;12.87;
+SS-6-RBT-4RT;fit;Straights;RT:3/8:M~RT:1/4:F;12.87;
+SS-8-HRCG-2;fit;Straights;NPT:1/2:F~NPT:1/8:F;36.18;
+SS-200-11-2;fit;Straights;TF:1/8 in:F~NPT:1/8:M;30.12;
+SS-200-61;fit;Straights;TF:1/8 in:F~TF:1/8 in:F;35.76;
+SS-200-61-1;fit;Straights;TF:1/8 in:F~TF:1/16 in:F;42.12;
+SS-200-71-2;fit;Straights;TF:1/8 in:F~NPT:1/8:F;33.86;
+SS-200-R1-2;fit;Straights;TF:1/8 in:F~TA:1/8 in:M;38.52;
+SS-300-61;fit;Straights;TF:3/16 in:F~TF:3/16 in:F;36.5;
+SS-3M0-61;fit;Straights;TF:3 mm:F~TF:3 mm:F;36.79;
+SS-400-11-2;fit;Straights;TF:1/4 in:F~NPT:1/8:M;19.55;
+SS-400-11-4;fit;Straights;TF:1/4 in:F~NPT:1/4:M;20.12;
+SS-400-61;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;26.2;
+SS-400-61-2;fit;Straights;TF:1/4 in:F~TF:1/8 in:F;27.06;
+SS-400-61-6;fit;Straights;TF:1/4 in:F~TF:3/8 in:F;31.13;
+SS-400-61BT;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;28.38;
+SS-400-61SC11;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;29.68;
+SS-400-71-2;fit;Straights;TF:1/4 in:F~NPT:1/8:F;23.46;
+SS-400-71-4;fit;Straights;TF:1/4 in:F~NPT:1/4:F;27.06;
+SS-400-R1-4;fit;Straights;TF:1/4 in:F~TA:1/4 in:M;24.05;
+SS-4M0-61;fit;Straights;TF:4 mm:F~TF:4 mm:F;36.5;
+SS-500-61;fit;Straights;TF:5/16 in:F~TF:5/16 in:F;30.85;
+SS-600-11-4;fit;Straights;TF:3/8 in:F~NPT:1/4:M;28.38;
+SS-600-11-6;fit;Straights;TF:3/8 in:F~NPT:3/8:M;30.26;
+SS-600-11-8;fit;Straights;TF:3/8 in:F~NPT:1/2:M;33.74;
+SS-600-61;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;37.64;
+SS-600-61-4;fit;Straights;TF:3/8 in:F~TF:1/4 in:F;37.64;
+SS-600-61-8;fit;Straights;TF:3/8 in:F~TF:1/2 in:F;53.42;
+SS-600-61BT;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;41.82;
+SS-600-71-4;fit;Straights;TF:3/8 in:F~NPT:1/4:F;31.86;
+SS-600-71-6;fit;Straights;TF:3/8 in:F~NPT:3/8:F;37.64;
+SS-600-71-8;fit;Straights;TF:3/8 in:F~NPT:1/2:F;45.16;
+SS-600-R1-6;fit;Straights;TF:3/8 in:F~TA:3/8 in:M;34.16;
+SS-6M0-11-4;fit;Straights;TF:6 mm:F~NPT:1/4:M;20.12;
+SS-6M0-61;fit;Straights;TF:6 mm:F~TF:6 mm:F;26.2;
+SS-6M0-71-4;fit;Straights;TF:6 mm:F~NPT:1/4:F;27.06;
+SS-810-11-6;fit;Straights;TF:1/2 in:F~NPT:3/8:M;40.67;
+SS-810-11-8;fit;Straights;TF:1/2 in:F~NPT:1/2:M;43.01;
+SS-810-61;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;54.14;
+SS-810-61-4;fit;Straights;TF:1/2 in:F~TF:1/4 in:F;46.9;
+SS-810-61-6;fit;Straights;TF:1/2 in:F~TF:3/8 in:F;46.76;
+SS-810-61BT;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;58.19;
+SS-810-71-6;fit;Straights;TF:1/2 in:F~NPT:3/8:F;43.85;
+SS-810-71-8;fit;Straights;TF:1/2 in:F~NPT:1/2:F;53.71;
+SS-810-R1-8;fit;Straights;TF:1/2 in:F~TA:1/2 in:M;41.82;
+SS-8M0-61;fit;Straights;TF:8 mm:F~TF:8 mm:F;29.82;
+SS-8M0-61-6M;fit;Straights;TF:8 mm:F~TF:6 mm:F;28.27;
+SS-100-61;fit;Straights;TF:1/16 in:F~TF:1/16 in:F;67.31;
+SS-10M0-61;fit;Straights;TF:10 mm:F~TF:10 mm:F;37.64;
+SS-12M0-11-8;fit;Straights;TF:12 mm:F~NPT:1/2:M;43.01;
+SS-12M0-61;fit;Straights;TF:12 mm:F~TF:12 mm:F;54.14;
+SS-12M0-71-8;fit;Straights;TF:12 mm:F~NPT:1/2:F;53.71;
+SS-10M0-R1-10M;fit;Straights;TF:10 mm:F~TA:10 mm:M;37.36;
+2507-400-61-SG2;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;225.96;
+2507-600-61-SG2;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;324.43;
+2507-810-61-SG2;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;467.63;
+SS-12M0-3-8TTF;fit;Tees;TF:12 mm:F~TF:12 mm:F~NPT:1/2:F;80.19;
+SS-200-3TFT;fit;Tees;TF:1/8 in:F~NPT:1/8:F~TF:1/8 in:F;47.76;
+SS-200-3TTF;fit;Tees;TF:1/8 in:F~TF:1/8 in:F~NPT:1/8:F;47.47;
+SS-400-3-4RTTTF;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~RT:1/4:F;50.81;
+SS-400-3-4TFT;fit;Tees;TF:1/4 in:F~NPT:1/4:F~TF:1/4 in:F;50.81;
+SS-400-3-4TTF;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~NPT:1/4:F;50.81;
+SS-400-3TFT;fit;Tees;TF:1/4 in:F~NPT:1/8:F~TF:1/4 in:F;45.31;
+SS-400-3TTF;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~NPT:1/8:F;45.31;
+SS-600-3-6TFT;fit;Tees;TF:3/8 in:F~NPT:3/8:F~TF:3/8 in:F;57.16;
+SS-600-3-6TTF;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~NPT:3/8:F;57.16;
+SS-600-3-8TTF;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~NPT:1/2:F;102.61;
+SS-600-3RTTTF;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~RT:1/4:F;60.36;
+SS-600-3TFT;fit;Tees;TF:3/8 in:F~NPT:1/4:F~TF:3/8 in:F;52.25;
+SS-600-3TTF;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~NPT:1/4:F;52.25;
+SS-6M0-3-4TFT;fit;Tees;TF:6 mm:F~NPT:1/4:F~TF:6 mm:F;50.81;
+SS-6M0-3-4TTF;fit;Tees;TF:6 mm:F~TF:6 mm:F~NPT:1/4:F;50.81;
+SS-6M0-3TTF;fit;Tees;TF:6 mm:F~TF:6 mm:F~NPT:1/8:F;45.31;
+SS-810-3-4TTF;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:1/4:F;79.19;
+SS-810-3-8TFT;fit;Tees;TF:1/2 in:F~NPT:1/2:F~TF:1/2 in:F;84.67;
+SS-810-3-8TTF;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:1/2:F;80.19;
+SS-810-3TFT;fit;Tees;TF:1/2 in:F~NPT:3/8:F~TF:1/2 in:F;78.89;
+SS-810-3TTF;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:3/8:F;74.26;
+SS-8M0-3-4TTF;fit;Tees;TF:8 mm:F~TF:8 mm:F~NPT:1/4:F;83.66;
+SS-10M0-3TFT;fit;Tees;TF:10 mm:F~NPT:1/4:F~TF:10 mm:F;52.25;
+SS-10M0-3TTF;fit;Tees;TF:10 mm:F~TF:10 mm:F~NPT:1/4:F;52.25;
+SS-12M0-3-4TFT;fit;Tees;TF:12 mm:F~NPT:1/4:F~TF:12 mm:F;83.69;
+SS-12M0-3-4TTF;fit;Tees;TF:12 mm:F~TF:12 mm:F~NPT:1/4:F;79.19;
+SS-200-7-2RT;fit;Straights;TF:1/8 in:F~RT:1/8:F;15.51;
+SS-12M0-7-6;fit;Straights;TF:12 mm:F~NPT:3/8:F;26.37;
+SS-12M0-7-8;fit;Straights;TF:12 mm:F~NPT:1/2:F;36.18;
+SS-200-7-2;fit;Straights;TF:1/8 in:F~NPT:1/8:F;15.52;
+SS-300-7-2;fit;Straights;TF:3/16 in:F~NPT:1/8:F;14.35;
+SS-3M0-7-4;fit;Straights;TF:3 mm:F~NPT:1/4:F;18.25;
+SS-400-7-4;fit;Straights;TF:1/4 in:F~NPT:1/4:F;18.25;
+SS-400-7-4SC11;fit;Straights;TF:1/4 in:F~NPT:1/4:F;21.59;
+SS-400-7-6RT;fit;Straights;TF:1/4 in:F~RT:3/8:F;22.31;
+SS-400-7-8RT;fit;Straights;TF:1/4 in:F~RT:1/2:F;25.76;
+SS-600-7-2;fit;Straights;TF:3/8 in:F~NPT:1/8:F;18.98;
+SS-600-7-4;fit;Straights;TF:3/8 in:F~NPT:1/4:F;18.83;
+SS-600-7-4RT;fit;Straights;TF:3/8 in:F~RT:1/4:F;18.83;
+SS-600-7-6;fit;Straights;TF:3/8 in:F~NPT:3/8:F;24.61;
+SS-600-7-8;fit;Straights;TF:3/8 in:F~NPT:1/2:F;32.28;
+SS-6M0-7-2;fit;Straights;TF:6 mm:F~NPT:1/8:F;14.49;
+SS-6M0-7-2RT;fit;Straights;TF:6 mm:F~RT:1/8:F;14.47;
+SS-6M0-7-4;fit;Straights;TF:6 mm:F~NPT:1/4:F;18.25;
+SS-6M0-7-4RT;fit;Straights;TF:6 mm:F~RT:1/4:F;18.25;
+SS-6M0-7-8;fit;Straights;TF:6 mm:F~NPT:1/2:F;24.76;
+SS-6M0-7-8RT;fit;Straights;TF:6 mm:F~RT:1/2:F;25.76;
+SS-810-7-4;fit;Straights;TF:1/2 in:F~NPT:1/4:F;25.64;
+SS-810-7-4RT;fit;Straights;TF:1/2 in:F~RT:1/4:F;25.76;
+SS-810-7-6RT;fit;Straights;TF:1/2 in:F~RT:3/8:F;26.37;
+SS-810-7-8RT;fit;Straights;TF:1/2 in:F~RT:1/2:F;36.18;
+SS-8M0-7-2;fit;Straights;TF:8 mm:F~NPT:1/8:F;17.38;
+SS-8M0-7-6;fit;Straights;TF:8 mm:F~NPT:3/8:F;24.49;
+SS-8M0-7-8;fit;Straights;TF:8 mm:F~NPT:1/2:F;29.1;
+SS-100-7-2;fit;Straights;TF:1/16 in:F~NPT:1/8:F;27.35;
+SS-10M0-7-4RT;fit;Straights;TF:10 mm:F~RT:1/4:F;18.83;
+SS-10M0-7-8;fit;Straights;TF:10 mm:F~NPT:1/2:F;32.28;
+SS-10M0-7-8RT;fit;Straights;TF:10 mm:F~RT:1/2:F;32.3;
+SS-12M0-7-6RT;fit;Straights;TF:12 mm:F~RT:3/8:F;26.37;
+SS-12M0-7-8RT;fit;Straights;TF:12 mm:F~RT:1/2:F;36.18;
+SS-200-7-4;fit;Straights;TF:1/8 in:F~NPT:1/4:F;18.25;
+SS-10M0-7-6;fit;Straights;TF:10 mm:F~NPT:3/8:F;24.61;
+SS-10M0-7-6RT;fit;Straights;TF:10 mm:F~RT:3/8:F;24.61;
+SS-400-7-2;fit;Straights;TF:1/4 in:F~NPT:1/8:F;14.49;
+SS-400-7-2RT;fit;Straights;TF:1/4 in:F~RT:1/8:F;14.47;
+SS-400-7-6;fit;Straights;TF:1/4 in:F~NPT:3/8:F;22.31;
+SS-100-7-4;fit;Straights;TF:1/16 in:F~NPT:1/4:F;32.72;
+SS-10M0-7-4;fit;Straights;TF:10 mm:F~NPT:1/4:F;18.83;
+SS-12M0-7-4;fit;Straights;TF:12 mm:F~NPT:1/4:F;25.64;
+SS-12M0-7-4RT;fit;Straights;TF:12 mm:F~RT:1/4:F;25.76;
+SS-400-7-4RT;fit;Straights;TF:1/4 in:F~RT:1/4:F;18.25;
+SS-400-7-8;fit;Straights;TF:1/4 in:F~NPT:1/2:F;24.76;
+SS-500-7-4;fit;Straights;TF:5/16 in:F~NPT:1/4:F;20.12;
+SS-600-7-6RT;fit;Straights;TF:3/8 in:F~RT:3/8:F;24.61;
+SS-600-7-8RT;fit;Straights;TF:3/8 in:F~RT:1/2:F;32.3;
+SS-6M0-7-2RP;fit;Straights;TF:6 mm:F~RP:1/8:F;24.06;
+SS-6M0-7-4RP;fit;Straights;TF:6 mm:F~RP:1/4:F;27.08;
+SS-6M0-7-6;fit;Straights;TF:6 mm:F~NPT:3/8:F;22.31;
+SS-6M0-7-6RT;fit;Straights;TF:6 mm:F~RT:3/8:F;22.31;
+SS-810-7-6;fit;Straights;TF:1/2 in:F~NPT:3/8:F;26.37;
+SS-810-7-8;fit;Straights;TF:1/2 in:F~NPT:1/2:F;36.18;
+SS-8M0-7-4;fit;Straights;TF:8 mm:F~NPT:1/4:F;20.12;
+SS-8M0-7-4RT;fit;Straights;TF:8 mm:F~RT:1/4:F;20.27;
+SS-8M0-7-6RT;fit;Straights;TF:8 mm:F~RT:3/8:F;24.49;
+SS-8M0-7-8RT;fit;Straights;TF:8 mm:F~RT:1/2:F;29.12;
+2507-810-7-8-SG2;fit;Straights;TF:1/2 in:F~NPT:1/2:F;311.91;
+SS-10M0-8-4;fit;90° Elbows;TF:10 mm:F~NPT:1/4:F;31.29;
+SS-12M0-8-4;fit;90° Elbows;TF:12 mm:F~NPT:1/4:F;39.67;
+SS-12M0-8-8;fit;90° Elbows;TF:12 mm:F~NPT:1/2:F;56.3;
+SS-200-8-2;fit;90° Elbows;TF:1/8 in:F~NPT:1/8:F;32.43;
+SS-200-8-4;fit;90° Elbows;TF:1/8 in:F~NPT:1/4:F;36.5;
+SS-400-8-2;fit;90° Elbows;TF:1/4 in:F~NPT:1/8:F;28.22;
+SS-400-8-4;fit;90° Elbows;TF:1/4 in:F~NPT:1/4:F;29.97;
+SS-400-8-6;fit;90° Elbows;TF:1/4 in:F~NPT:3/8:F;45.44;
+SS-400-8-8;fit;90° Elbows;TF:1/4 in:F~NPT:1/2:F;51.67;
+SS-600-8-2;fit;90° Elbows;TF:3/8 in:F~NPT:1/8:F;29.82;
+SS-600-8-4;fit;90° Elbows;TF:3/8 in:F~NPT:1/4:F;31.29;
+SS-600-8-6;fit;90° Elbows;TF:3/8 in:F~NPT:3/8:F;34.72;
+SS-600-8-8;fit;90° Elbows;TF:3/8 in:F~NPT:1/2:F;50.96;
+SS-6M0-8-2;fit;90° Elbows;TF:6 mm:F~NPT:1/8:F;28.22;
+SS-6M0-8-4;fit;90° Elbows;TF:6 mm:F~NPT:1/4:F;29.97;
+SS-810-8-4;fit;90° Elbows;TF:1/2 in:F~NPT:1/4:F;39.67;
+SS-810-8-6;fit;90° Elbows;TF:1/2 in:F~NPT:3/8:F;41.82;
+SS-810-8-8;fit;90° Elbows;TF:1/2 in:F~NPT:1/2:F;56.3;
+SS-810-8-8RT;fit;90° Elbows;TF:1/2 in:F~RT:1/2:F;56.45;
+SS-8M0-8-4;fit;90° Elbows;TF:8 mm:F~NPT:1/4:F;47.92;
+SS-12M0-1-8ST;fit;Straights;TF:12 mm:F~UNF:1/2:M;;
+SS-12M0-1-M18X1.5RS;fit;Straights;TF:12 mm:F~MET:M18 x 1.5:M;;
+SS-8M0-1-8BT;fit;Straights;TF:8 mm:F~NPT:1/2:M;;
+SS-600-1-6RS;fit;Straights;TF:3/8 in:F~RP:3/8:M;24.76;
+SS-600-1-6RT;fit;Straights;TF:3/8 in:F~RT:3/8:M;17.25;
+SS-600-1-6RTBT;fit;Straights;TF:3/8 in:F~RT:3/8:M;21.59;
+SS-600-1-8;fit;Straights;TF:3/8 in:F~NPT:1/2:M;20.72;
+SS-600-1-8BT;fit;Straights;TF:3/8 in:F~NPT:1/2:M;24.92;
+SS-600-1-8RS;fit;Straights;TF:3/8 in:F~RP:1/2:M;29.83;
+SS-600-1-8RT;fit;Straights;TF:3/8 in:F~RT:1/2:M;20.72;
+SS-6M0-1-0046;fit;Straights;TF:6 mm:F~MET:M5 x 0.8:M;23.17;
+SS-6M0-1-2;fit;Straights;TF:6 mm:F~NPT:1/8:M;10.73;
+SS-6M0-1-2BT;fit;Straights;TF:6 mm:F~NPT:1/8:M;12.89;
+SS-6M0-1-2RP;fit;Straights;TF:6 mm:F~RP:1/8:M;18.4;
+SS-6M0-1-2RS;fit;Straights;TF:6 mm:F~RP:1/8:M;14.78;
+SS-6M0-1-2RT;fit;Straights;TF:6 mm:F~RT:1/8:M;10.73;
+SS-6M0-1-2RTBT;fit;Straights;TF:6 mm:F~RT:1/8:M;12.89;
+SS-6M0-1-4;fit;Straights;TF:6 mm:F~NPT:1/4:M;11.16;
+SS-6M0-1-4BT;fit;Straights;TF:6 mm:F~NPT:1/4:M;13.34;
+SS-6M0-1-4RP;fit;Straights;TF:6 mm:F~RP:1/4:M;18.52;
+SS-6M0-1-4RS;fit;Straights;TF:6 mm:F~RP:1/4:M;15.63;
+SS-6M0-1-4RSBT;fit;Straights;TF:6 mm:F~RP:1/4:M;17.81;
+SS-6M0-1-4RT;fit;Straights;TF:6 mm:F~RT:1/4:M;11.16;
+SS-6M0-1-4RTBT;fit;Straights;TF:6 mm:F~RT:1/4:M;13.34;
+SS-6M0-1-6;fit;Straights;TF:6 mm:F~NPT:3/8:M;14.35;
+SS-6M0-1-6RP;fit;Straights;TF:6 mm:F~RP:3/8:M;25.05;
+SS-6M0-1-6RS;fit;Straights;TF:6 mm:F~RP:3/8:M;20.71;
+SS-6M0-1-6RT;fit;Straights;TF:6 mm:F~RT:3/8:M;14.35;
+SS-6M0-1-8;fit;Straights;TF:6 mm:F~NPT:1/2:M;19.28;
+SS-6M0-1-8BT;fit;Straights;TF:6 mm:F~NPT:1/2:M;21.42;
+SS-6M0-1-8RP;fit;Straights;TF:6 mm:F~RP:1/2:M;33.31;
+SS-6M0-1-8RS;fit;Straights;TF:6 mm:F~RP:1/2:M;28.22;
+SS-6M0-1-8RT;fit;Straights;TF:6 mm:F~RT:1/2:M;19.28;
+SS-6M0-1-M10X1.0RS;fit;Straights;TF:6 mm:F~RP:10 mm:M;22.45;
+SS-6M0-1-M12X1.0RS;fit;Straights;TF:6 mm:F~MET:M12 x 1.0:M;22.16;
+SS-810-1-2;fit;Straights;TF:1/2 in:F~NPT:1/8:M;27.23;
+SS-810-1-4;fit;Straights;TF:1/2 in:F~NPT:1/4:M;22.3;
+SS-8M0-1-8RT;fit;Straights;TF:8 mm:F~RT:1/2:M;20.57;
+SS-810-1-6;fit;Straights;TF:1/2 in:F~NPT:3/8:M;23.17;
+SS-810-1-6BT;fit;Straights;TF:1/2 in:F~NPT:3/8:M;27.23;
+SS-810-1-6RP;fit;Straights;TF:1/2 in:F~RP:3/8:M;39.23;
+SS-810-1-6RS;fit;Straights;TF:1/2 in:F~RP:3/8:M;31.98;
+SS-810-1-6RT;fit;Straights;TF:1/2 in:F~RT:3/8:M;23.17;
+SS-8M0-1-2RP;fit;Straights;TF:8 mm:F~RP:1/8:M;21;
+SS-8M0-1-2RS;fit;Straights;TF:8 mm:F~RP:1/8:M;18.24;
+SS-8M0-1-2RT;fit;Straights;TF:8 mm:F~RT:1/8:M;12.17;
+SS-8M0-1-4;fit;Straights;TF:8 mm:F~NPT:1/4:M;14.36;
+SS-8M0-1-4BT;fit;Straights;TF:8 mm:F~NPT:1/4:M;17.69;
+SS-8M0-1-4RP;fit;Straights;TF:8 mm:F~RP:1/4:M;24.62;
+SS-8M0-1-4RS;fit;Straights;TF:8 mm:F~RP:1/4:M;19.99;
+SS-8M0-1-4RT;fit;Straights;TF:8 mm:F~RT:1/4:M;14.36;
+SS-8M0-1-4RTBT;fit;Straights;TF:8 mm:F~RT:1/4:M;17.69;
+SS-810-1-4RS;fit;Straights;TF:1/2 in:F~RP:1/4:M;31.86;
+SS-810-1-4RT;fit;Straights;TF:1/2 in:F~RT:1/4:M;22.3;
+SS-12M0-1-2;fit;Straights;TF:12 mm:F~NPT:1/8:M;27.23;
+SS-12M0-1-2RT;fit;Straights;TF:12 mm:F~RT:1/8:M;31.43;
+SS-12M0-1-4;fit;Straights;TF:12 mm:F~NPT:1/4:M;22.3;
+SS-12M0-1-4RP;fit;Straights;TF:12 mm:F~RP:1/4:M;36.5;
+SS-12M0-1-4RS;fit;Straights;TF:12 mm:F~RP:1/4:M;31.86;
+SS-12M0-1-4RT;fit;Straights;TF:12 mm:F~RT:1/4:M;22.3;
+SS-12M0-1-6;fit;Straights;TF:12 mm:F~NPT:3/8:M;23.17;
+SS-12M0-1-6RP;fit;Straights;TF:12 mm:F~RP:3/8:M;39.23;
+SS-12M0-1-6RS;fit;Straights;TF:12 mm:F~RP:3/8:M;31.98;
+SS-12M0-1-6RT;fit;Straights;TF:12 mm:F~RT:3/8:M;23.17;
+SS-12M0-1-8;fit;Straights;TF:12 mm:F~NPT:1/2:M;25.48;
+SS-12M0-1-8BT;fit;Straights;TF:12 mm:F~NPT:1/2:M;29.54;
+SS-12M0-1-8RP;fit;Straights;TF:12 mm:F~RP:1/2:M;43.28;
+SS-12M0-1-8RS;fit;Straights;TF:12 mm:F~RP:1/2:M;36.78;
+SS-12M0-1-8RSBT;fit;Straights;TF:12 mm:F~RP:1/2:M;40.78;
+SS-12M0-1-8RT;fit;Straights;TF:12 mm:F~RT:1/2:M;25.47;
+SS-200-1-1;fit;Straights;TF:1/8 in:F~NPT:1/16:M;11.72;
+SS-200-1-1BT;fit;Straights;TF:1/8 in:F~NPT:1/16:M;14.19;
+SS-200-1-2;fit;Straights;TF:1/8 in:F~NPT:1/8:M;11.72;
+SS-200-1-2BT;fit;Straights;TF:1/8 in:F~NPT:1/8:M;14.19;
+SS-200-1-2RP;fit;Straights;TF:1/8 in:F~RP:1/8:M;19.98;
+SS-200-1-2RS;fit;Straights;TF:1/8 in:F~RP:1/8:M;16.95;
+SS-200-1-2RT;fit;Straights;TF:1/8 in:F~RT:1/8:M;11.72;
+SS-200-1-2RTBT;fit;Straights;TF:1/8 in:F~RT:1/8:M;14.19;
+SS-200-1-4;fit;Straights;TF:1/8 in:F~NPT:1/4:M;13.17;
+SS-200-1-4BT;fit;Straights;TF:1/8 in:F~NPT:1/4:M;15.63;
+SS-200-1-4RP;fit;Straights;TF:1/8 in:F~RP:1/4:M;22.3;
+SS-200-1-4RS;fit;Straights;TF:1/8 in:F~RP:1/4:M;18.83;
+SS-200-1-4RT;fit;Straights;TF:1/8 in:F~RT:1/4:M;13.17;
+SS-200-1-4RTBT;fit;Straights;TF:1/8 in:F~RT:1/4:M;15.63;
+SS-200-1-6;fit;Straights;TF:1/8 in:F~NPT:3/8:M;20.83;
+SS-200-1-6BT;fit;Straights;TF:1/8 in:F~NPT:3/8:M;23.31;
+SS-200-1-6RS;fit;Straights;TF:1/8 in:F~RP:3/8:M;29.82;
+SS-200-1-8;fit;Straights;TF:1/8 in:F~NPT:1/2:M;23.02;
+SS-200-1-8BT;fit;Straights;TF:1/8 in:F~NPT:1/2:M;25.47;
+SS-10M0-1-2;fit;Straights;TF:10 mm:F~NPT:1/8:M;13.63;
+SS-10M0-1-2RS;fit;Straights;TF:10 mm:F~RP:1/8:M;19.99;
+SS-10M0-1-2RT;fit;Straights;TF:10 mm:F~RT:1/8:M;13.63;
+SS-10M0-1-4;fit;Straights;TF:10 mm:F~NPT:1/4:M;15.35;
+SS-10M0-1-4RP;fit;Straights;TF:10 mm:F~RP:1/4:M;24.76;
+SS-10M0-1-4RS;fit;Straights;TF:10 mm:F~RP:1/4:M;21.58;
+SS-10M0-1-4RT;fit;Straights;TF:10 mm:F~RT:1/4:M;15.35;
+SS-10M0-1-6;fit;Straights;TF:10 mm:F~NPT:3/8:M;17.25;
+SS-10M0-1-6BT;fit;Straights;TF:10 mm:F~NPT:3/8:M;21.59;
+SS-10M0-1-6RP;fit;Straights;TF:10 mm:F~RP:3/8:M;28.83;
+SS-10M0-1-6RS;fit;Straights;TF:10 mm:F~RP:3/8:M;24.76;
+SS-10M0-1-6RT;fit;Straights;TF:10 mm:F~RT:3/8:M;17.25;
+SS-10M0-1-8;fit;Straights;TF:10 mm:F~NPT:1/2:M;20.72;
+SS-10M0-1-8BT;fit;Straights;TF:10 mm:F~NPT:1/2:M;24.92;
+SS-10M0-1-8RP;fit;Straights;TF:10 mm:F~RP:1/2:M;34.03;
+SS-10M0-1-8RS;fit;Straights;TF:10 mm:F~RP:1/2:M;29.83;
+SS-10M0-1-8RT;fit;Straights;TF:10 mm:F~RT:1/2:M;20.72;
+SS-10M0-1-8RTBT;fit;Straights;TF:10 mm:F~RT:1/2:M;24.92;
+SS-400-1-4RT;fit;Straights;TF:1/4 in:F~RT:1/4:M;11.16;
+SS-400-1-4RTBT;fit;Straights;TF:1/4 in:F~RT:1/4:M;13.34;
+SS-400-1-4SC11;fit;Straights;TF:1/4 in:F~NPT:1/4:M;14.64;
+SS-400-1-6;fit;Straights;TF:1/4 in:F~NPT:3/8:M;14.35;
+SS-400-1-6BT;fit;Straights;TF:1/4 in:F~NPT:3/8:M;16.5;
+SS-400-1-6RS;fit;Straights;TF:1/4 in:F~RP:3/8:M;20.71;
+SS-400-1-6RT;fit;Straights;TF:1/4 in:F~RT:3/8:M;14.35;
+SS-400-1-8;fit;Straights;TF:1/4 in:F~NPT:1/2:M;19.28;
+SS-400-1-8BT;fit;Straights;TF:1/4 in:F~NPT:1/2:M;21.42;
+SS-400-1-8RS;fit;Straights;TF:1/4 in:F~RP:1/2:M;28.22;
+SS-400-1-8RT;fit;Straights;TF:1/4 in:F~RT:1/2:M;19.28;
+SS-4M0-1-2;fit;Straights;TF:4 mm:F~NPT:1/8:M;11.73;
+SS-4M0-1-2BT;fit;Straights;TF:4 mm:F~NPT:1/8:M;13.76;
+SS-4M0-1-2RP;fit;Straights;TF:4 mm:F~RP:1/8:M;19.39;
+SS-4M0-1-2RS;fit;Straights;TF:4 mm:F~RP:1/8:M;15.93;
+SS-4M0-1-2RT;fit;Straights;TF:4 mm:F~RT:1/8:M;11.89;
+SS-4M0-1-4;fit;Straights;TF:4 mm:F~NPT:1/4:M;13.18;
+SS-4M0-1-4RT;fit;Straights;TF:4 mm:F~RT:1/4:M;13.47;
+SS-500-1-2;fit;Straights;TF:5/16 in:F~NPT:1/8:M;13.18;
+SS-500-1-4;fit;Straights;TF:5/16 in:F~NPT:1/4:M;14.36;
+SS-500-1-4BT;fit;Straights;TF:5/16 in:F~NPT:1/4:M;17.69;
+SS-500-1-4RT;fit;Straights;TF:5/16 in:F~RT:1/4:M;14.36;
+SS-500-1-6;fit;Straights;TF:5/16 in:F~NPT:3/8:M;16.81;
+SS-600-1-2;fit;Straights;TF:3/8 in:F~NPT:1/8:M;13.63;
+SS-600-1-2RS;fit;Straights;TF:3/8 in:F~RP:1/8:M;19.99;
+SS-600-1-2RT;fit;Straights;TF:3/8 in:F~RT:1/8:M;13.63;
+SS-600-1-4;fit;Straights;TF:3/8 in:F~NPT:1/4:M;15.35;
+SS-600-1-4BT;fit;Straights;TF:3/8 in:F~NPT:1/4:M;19.7;
+SS-600-1-4RS;fit;Straights;TF:3/8 in:F~RP:1/4:M;21.58;
+SS-600-1-4RT;fit;Straights;TF:3/8 in:F~RT:1/4:M;15.35;
+SS-600-1-6;fit;Straights;TF:3/8 in:F~NPT:3/8:M;17.25;
+SS-600-1-6BT;fit;Straights;TF:3/8 in:F~NPT:3/8:M;21.59;
+SS-810-1-4SC11;fit;Straights;TF:1/2 in:F~NPT:1/4:M;24.32;
+SS-810-1-8;fit;Straights;TF:1/2 in:F~NPT:1/2:M;25.48;
+SS-810-1-8BT;fit;Straights;TF:1/2 in:F~NPT:1/2:M;29.54;
+SS-810-1-8RP;fit;Straights;TF:1/2 in:F~RP:1/2:M;43.28;
+SS-810-1-8RS;fit;Straights;TF:1/2 in:F~RP:1/2:M;36.78;
+SS-810-1-8RT;fit;Straights;TF:1/2 in:F~RT:1/2:M;25.47;
+SS-810-1-8RTBT;fit;Straights;TF:1/2 in:F~RT:1/2:M;29.54;
+SS-810-1-8SC11;fit;Straights;TF:1/2 in:F~NPT:1/2:M;27.5;
+SS-8M0-1-2;fit;Straights;TF:8 mm:F~NPT:1/8:M;13.18;
+SS-8M0-1-6;fit;Straights;TF:8 mm:F~NPT:3/8:M;16.81;
+SS-8M0-1-6RP;fit;Straights;TF:8 mm:F~RP:3/8:M;27.06;
+SS-8M0-1-6RS;fit;Straights;TF:8 mm:F~RP:3/8:M;23.02;
+SS-8M0-1-6RT;fit;Straights;TF:8 mm:F~RT:3/8:M;16.81;
+SS-8M0-1-8;fit;Straights;TF:8 mm:F~NPT:1/2:M;20.57;
+SS-8M0-1-8RP;fit;Straights;TF:8 mm:F~RP:1/2:M;32.88;
+SS-8M0-1-8RS;fit;Straights;TF:8 mm:F~RP:1/2:M;28.67;
+SS-300-1-2;fit;Straights;TF:3/16 in:F~NPT:1/8:M;11.73;
+SS-300-1-2BT;fit;Straights;TF:3/16 in:F~NPT:1/8:M;13.76;
+SS-300-1-4;fit;Straights;TF:3/16 in:F~NPT:1/4:M;13.18;
+SS-300-1-4BT;fit;Straights;TF:3/16 in:F~NPT:1/4:M;15.23;
+SS-3M0-1-2;fit;Straights;TF:3 mm:F~NPT:1/8:M;11.72;
+SS-3M0-1-2BT;fit;Straights;TF:3 mm:F~NPT:1/8:M;14.19;
+SS-3M0-1-2RP;fit;Straights;TF:3 mm:F~RP:1/8:M;19.98;
+SS-3M0-1-2RS;fit;Straights;TF:3 mm:F~RP:1/8:M;16.95;
+SS-3M0-1-2RSBT;fit;Straights;TF:3 mm:F~RP:1/8:M;19.41;
+SS-3M0-1-2RT;fit;Straights;TF:3 mm:F~RT:1/8:M;11.72;
+SS-3M0-1-2RTBT;fit;Straights;TF:3 mm:F~RT:1/8:M;14.19;
+SS-3M0-1-4;fit;Straights;TF:3 mm:F~NPT:1/4:M;13.17;
+SS-3M0-1-4BT;fit;Straights;TF:3 mm:F~NPT:1/4:M;15.63;
+SS-3M0-1-4RS;fit;Straights;TF:3 mm:F~RP:1/4:M;18.83;
+SS-3M0-1-4RT;fit;Straights;TF:3 mm:F~RT:1/4:M;13.17;
+SS-3M0-1-4RTBT;fit;Straights;TF:3 mm:F~RT:1/4:M;15.63;
+SS-400-1-1;fit;Straights;TF:1/4 in:F~NPT:1/16:M;13.04;
+SS-400-1-2;fit;Straights;TF:1/4 in:F~NPT:1/8:M;10.73;
+SS-400-1-2BT;fit;Straights;TF:1/4 in:F~NPT:1/8:M;12.89;
+SS-400-1-2RP;fit;Straights;TF:1/4 in:F~RP:1/8:M;18.4;
+SS-400-1-2RS;fit;Straights;TF:1/4 in:F~RP:1/8:M;14.78;
+SS-400-1-2RT;fit;Straights;TF:1/4 in:F~RT:1/8:M;10.73;
+SS-400-1-2SC11;fit;Straights;TF:1/4 in:F~NPT:1/8:M;14.04;
+SS-400-1-4;fit;Straights;TF:1/4 in:F~NPT:1/4:M;11.16;
+SS-400-1-4BT;fit;Straights;TF:1/4 in:F~NPT:1/4:M;13.34;
+SS-400-1-4JA;fit;Straights;TF:1/4 in:F~NPT:1/4:M;58.93;
+SS-400-1-4RP;fit;Straights;TF:1/4 in:F~RP:1/4:M;18.52;
+SS-400-1-4RS;fit;Straights;TF:1/4 in:F~RP:1/4:M;15.63;
+SS-100-1-1;fit;Straights;TF:1/16 in:F~NPT:1/16:M;17.38;
+SS-100-1-1BT;fit;Straights;TF:1/16 in:F~NPT:1/16:M;21.42;
+SS-100-1-2;fit;Straights;TF:1/16 in:F~NPT:1/8:M;17.82;
+SS-100-1-2BT;fit;Straights;TF:1/16 in:F~NPT:1/8:M;21.86;
+SS-100-1-2RS;fit;Straights;TF:1/16 in:F~RP:1/8:M;25.05;
+SS-100-1-2RT;fit;Straights;TF:1/16 in:F~RT:1/8:M;17.82;
+SS-100-1-2RTBT;fit;Straights;TF:1/16 in:F~RT:1/8:M;21.86;
+SS-100-1-4;fit;Straights;TF:1/16 in:F~NPT:1/4:M;25.04;
+SS-100-1-4BT;fit;Straights;TF:1/16 in:F~NPT:1/4:M;29.24;
+2507-400-1-4-SG2;fit;Straights;TF:1/4 in:F~NPT:1/4:M;95.76;
+2507-400-1-8-SG2;fit;Straights;TF:1/4 in:F~NPT:1/2:M;166.06;
+2507-400-2-4-SG2;fit;Straights;TF:1/4 in:F~NPT:1/4:M;183.24;
+2507-400-3-SG2;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;303.11;
+2507-600-1-4-SG2;fit;Straights;TF:3/8 in:F~NPT:1/4:M;132.03;
+2507-600-1-6-SG2;fit;Straights;TF:3/8 in:F~NPT:3/8:M;148.89;
+2507-600-1-8-SG2;fit;Straights;TF:3/8 in:F~NPT:1/2:M;178.27;
+2507-600-2-4-SG2;fit;Straights;TF:3/8 in:F~NPT:1/4:M;228.96;
+2507-600-2-8-SG2;fit;Straights;TF:3/8 in:F~NPT:1/2:M;352.62;
+2507-810-1-4-SG2;fit;Straights;TF:1/2 in:F~NPT:1/4:M;191.64;
+2507-810-1-6-SG2;fit;Straights;TF:1/2 in:F~NPT:3/8:M;199.14;
+2507-810-1-8-SG2;fit;Straights;TF:1/2 in:F~NPT:1/2:M;219.86;
+2507-810-2-8-SG2;fit;Straights;TF:1/2 in:F~NPT:1/2:M;403.07;
+SS-810-1-8-49485;fit;Straights;TF:1/2 in:F~NPT:1/2:M;161.96;
+SS-810-1-8-50553;fit;Straights;TF:1/2 in:F~NPT:1/2:M;102.77;
+SS-810-1-8-52166;fit;Straights;TF:1/2 in:F~NPT:1/2:M;111.43;
+SS-810-1-8-52167;fit;Straights;TF:1/2 in:F~NPT:1/2:M;175.58;
+SS-600-9-4;fit;Straights;TF:3/8 in:F~TF:1/4 in:F;38.93;
+SS-810-2-8SC11;fit;90° Elbows;TF:1/2 in:F~NPT:1/2:M;244.82;
+SS-100-2-2;fit;90° Elbows;TF:1/16 in:F~NPT:1/8:M;34.32;
+SS-12M0-2-4;fit;90° Elbows;TF:12 mm:F~NPT:1/4:M;37.5;
+SS-12M0-2-4PR;fit;90° Elbows;TF:12 mm:F~RP:1/4:M;54.57;
+SS-12M0-2-4RT;fit;90° Elbows;TF:12 mm:F~RT:1/4:M;37.5;
+SS-12M0-2-6;fit;90° Elbows;TF:12 mm:F~NPT:3/8:M;37.5;
+SS-12M0-2-6PR;fit;90° Elbows;TF:12 mm:F~RP:3/8:M;62.53;
+SS-10M0-2-2;fit;90° Elbows;TF:10 mm:F~NPT:1/8:M;27.06;
+SS-10M0-2-4;fit;90° Elbows;TF:10 mm:F~NPT:1/4:M;26.49;
+SS-10M0-2-4PR;fit;90° Elbows;TF:10 mm:F~RP:1/4:M;46.19;
+SS-10M0-2-4RT;fit;90° Elbows;TF:10 mm:F~RT:1/4:M;26.49;
+SS-10M0-2-6;fit;90° Elbows;TF:10 mm:F~NPT:3/8:M;31.86;
+SS-10M0-2-6PR;fit;90° Elbows;TF:10 mm:F~RP:3/8:M;46.19;
+SS-10M0-2-6RT;fit;90° Elbows;TF:10 mm:F~RT:3/8:M;31.86;
+SS-10M0-2-8;fit;90° Elbows;TF:10 mm:F~NPT:1/2:M;40.83;
+SS-10M0-2-8RT;fit;90° Elbows;TF:10 mm:F~RT:1/2:M;40.98;
+SS-100-2-1;fit;90° Elbows;TF:1/16 in:F~NPT:1/16:M;38.64;
+SS-400-2-8;fit;90° Elbows;TF:1/4 in:F~NPT:1/2:M;34.17;
+SS-400-2-8RT;fit;90° Elbows;TF:1/4 in:F~RT:1/2:M;36.18;
+SS-4M0-2-2;fit;90° Elbows;TF:4 mm:F~NPT:1/8:M;18.83;
+SS-4M0-2-2RT;fit;90° Elbows;TF:4 mm:F~RT:1/8:M;18.83;
+SS-4M0-2-4RT;fit;90° Elbows;TF:4 mm:F~RT:1/4:M;23.59;
+SS-500-2-2;fit;90° Elbows;TF:5/16 in:F~NPT:1/8:M;23.17;
+SS-500-2-4;fit;90° Elbows;TF:5/16 in:F~NPT:1/4:M;22.02;
+SS-600-2-2;fit;90° Elbows;TF:3/8 in:F~NPT:1/8:M;27.06;
+SS-600-2-2RT;fit;90° Elbows;TF:3/8 in:F~RT:1/8:M;27.06;
+SS-600-2-4;fit;90° Elbows;TF:3/8 in:F~NPT:1/4:M;26.49;
+SS-600-2-4RT;fit;90° Elbows;TF:3/8 in:F~RT:1/4:M;26.49;
+SS-12M0-2-8;fit;90° Elbows;TF:12 mm:F~NPT:1/2:M;46.76;
+SS-12M0-2-8PR;fit;90° Elbows;TF:12 mm:F~RP:1/2:M;64.55;
+SS-12M0-2-8RT;fit;90° Elbows;TF:12 mm:F~RT:1/2:M;46.76;
+SS-200-2-1;fit;90° Elbows;TF:1/8 in:F~NPT:1/16:M;40.39;
+SS-200-2-2;fit;90° Elbows;TF:1/8 in:F~NPT:1/8:M;18.98;
+SS-200-2-2RT;fit;90° Elbows;TF:1/8 in:F~RT:1/8:M;18.98;
+SS-200-2-4;fit;90° Elbows;TF:1/8 in:F~NPT:1/4:M;20.43;
+SS-200-2-4RT;fit;90° Elbows;TF:1/8 in:F~RT:1/4:M;20.43;
+SS-300-2-2;fit;90° Elbows;TF:3/16 in:F~NPT:1/8:M;18.83;
+SS-300-2-4;fit;90° Elbows;TF:3/16 in:F~NPT:1/4:M;23.59;
+SS-3M0-2-2RT;fit;90° Elbows;TF:3 mm:F~RT:1/8:M;18.98;
+SS-3M0-2-4;fit;90° Elbows;TF:3 mm:F~NPT:1/4:M;20.43;
+SS-3M0-2-4RT;fit;90° Elbows;TF:3 mm:F~RT:1/4:M;20.43;
+SS-400-2-1;fit;90° Elbows;TF:1/4 in:F~NPT:1/16:M;34.45;
+SS-400-2-2;fit;90° Elbows;TF:1/4 in:F~NPT:1/8:M;19.83;
+SS-400-2-2PR;fit;90° Elbows;TF:1/4 in:F~RP:1/8:M;39.81;
+SS-400-2-2RT;fit;90° Elbows;TF:1/4 in:F~RT:1/8:M;19.83;
+SS-400-2-4;fit;90° Elbows;TF:1/4 in:F~NPT:1/4:M;21.29;
+SS-400-2-4PR;fit;90° Elbows;TF:1/4 in:F~RP:1/4:M;38.07;
+SS-400-2-4RT;fit;90° Elbows;TF:1/4 in:F~RT:1/4:M;21.71;
+SS-400-2-4SC11;fit;90° Elbows;TF:1/4 in:F~NPT:1/4:M;25.33;
+SS-400-2-6;fit;90° Elbows;TF:1/4 in:F~NPT:3/8:M;31.71;
+SS-400-2-6RT;fit;90° Elbows;TF:1/4 in:F~RT:3/8:M;31.71;
+SS-12M0-2-6RT;fit;90° Elbows;TF:12 mm:F~RT:3/8:M;37.5;
+SS-600-2-4PR;fit;90° Elbows;TF:3/8 in:F~RP:1/4:M;46.19;
+SS-600-2-6;fit;90° Elbows;TF:3/8 in:F~NPT:3/8:M;31.86;
+SS-600-2-6PR;fit;90° Elbows;TF:3/8 in:F~RP:3/8:M;46.19;
+SS-600-2-6RT;fit;90° Elbows;TF:3/8 in:F~RT:3/8:M;31.86;
+SS-600-2-8;fit;90° Elbows;TF:3/8 in:F~NPT:1/2:M;40.83;
+SS-600-2-8RT;fit;90° Elbows;TF:3/8 in:F~RT:1/2:M;40.98;
+SS-6M0-2-2;fit;90° Elbows;TF:6 mm:F~NPT:1/8:M;19.83;
+SS-6M0-2-2PR;fit;90° Elbows;TF:6 mm:F~RP:1/8:M;39.81;
+SS-6M0-2-2RT;fit;90° Elbows;TF:6 mm:F~RT:1/8:M;19.83;
+SS-6M0-2-4;fit;90° Elbows;TF:6 mm:F~NPT:1/4:M;21.29;
+SS-6M0-2-4PR;fit;90° Elbows;TF:6 mm:F~RP:1/4:M;38.07;
+SS-6M0-2-4RT;fit;90° Elbows;TF:6 mm:F~RT:1/4:M;21.71;
+SS-6M0-2-6;fit;90° Elbows;TF:6 mm:F~NPT:3/8:M;31.71;
+SS-6M0-2-6RT;fit;90° Elbows;TF:6 mm:F~RT:3/8:M;31.71;
+SS-6M0-2-8;fit;90° Elbows;TF:6 mm:F~NPT:1/2:M;34.17;
+SS-6M0-2-8RT;fit;90° Elbows;TF:6 mm:F~RT:1/2:M;36.18;
+SS-810-2-2;fit;90° Elbows;TF:1/2 in:F~NPT:1/8:M;72.66;
+SS-810-2-4;fit;90° Elbows;TF:1/2 in:F~NPT:1/4:M;37.5;
+SS-810-2-4PR;fit;90° Elbows;TF:1/2 in:F~RP:1/4:M;54.57;
+SS-810-2-4RT;fit;90° Elbows;TF:1/2 in:F~RT:1/4:M;37.5;
+SS-810-2-6;fit;90° Elbows;TF:1/2 in:F~NPT:3/8:M;37.5;
+SS-810-2-6PR;fit;90° Elbows;TF:1/2 in:F~RP:3/8:M;62.53;
+SS-810-2-6RT;fit;90° Elbows;TF:1/2 in:F~RT:3/8:M;37.5;
+SS-810-2-8;fit;90° Elbows;TF:1/2 in:F~NPT:1/2:M;46.76;
+SS-810-2-8PR;fit;90° Elbows;TF:1/2 in:F~RP:1/2:M;64.55;
+SS-810-2-8RT;fit;90° Elbows;TF:1/2 in:F~RT:1/2:M;46.76;
+SS-8M0-2-2;fit;90° Elbows;TF:8 mm:F~NPT:1/8:M;23.17;
+SS-8M0-2-2PR;fit;90° Elbows;TF:8 mm:F~RP:1/8:M;49.79;
+SS-8M0-2-2RT;fit;90° Elbows;TF:8 mm:F~RT:1/8:M;23.17;
+SS-8M0-2-4;fit;90° Elbows;TF:8 mm:F~NPT:1/4:M;22.02;
+SS-8M0-2-4PR;fit;90° Elbows;TF:8 mm:F~RP:1/4:M;51.39;
+SS-8M0-2-4RT;fit;90° Elbows;TF:8 mm:F~RT:1/4:M;22.02;
+SS-8M0-2-6;fit;90° Elbows;TF:8 mm:F~NPT:3/8:M;33.31;
+SS-8M0-2-6RT;fit;90° Elbows;TF:8 mm:F~RT:3/8:M;33.31;
+SS-8M0-2-8;fit;90° Elbows;TF:8 mm:F~NPT:1/2:M;40.55;
+SS-8M0-2-8RT;fit;90° Elbows;TF:8 mm:F~RT:1/2:M;40.55;
+SS-400-3-4TRT;fit;Tees;TF:1/4 in:F~RP:1/4:M~TF:1/4 in:F;377.53;
+SS-10M0-3TMT;fit;Tees;TF:10 mm:F~NPT:1/4:M~TF:10 mm:F;46.19;
+SS-10M0-3TTM;fit;Tees;TF:10 mm:F~TF:10 mm:F~NPT:1/4:M;46.19;
+SS-12M0-3-4TMT;fit;Tees;TF:12 mm:F~NPT:1/4:M~TF:12 mm:F;73.83;
+SS-12M0-3-4TTM;fit;Tees;TF:12 mm:F~TF:12 mm:F~NPT:1/4:M;73.83;
+SS-12M0-3-8TMT;fit;Tees;TF:12 mm:F~NPT:1/2:M~TF:12 mm:F;74.7;
+SS-12M0-3-8TTM;fit;Tees;TF:12 mm:F~TF:12 mm:F~NPT:1/2:M;74.7;
+SS-200-3-4TMT;fit;Tees;TF:1/8 in:F~NPT:1/4:M~TF:1/8 in:F;64.41;
+SS-200-3-4TTM;fit;Tees;TF:1/8 in:F~TF:1/8 in:F~NPT:1/4:M;63.98;
+SS-200-3TMT;fit;Tees;TF:1/8 in:F~NPT:1/8:M~TF:1/8 in:F;38.22;
+SS-200-3TTM;fit;Tees;TF:1/8 in:F~TF:1/8 in:F~NPT:1/8:M;37.79;
+SS-400-3-4TMT;fit;Tees;TF:1/4 in:F~NPT:1/4:M~TF:1/4 in:F;43.42;
+SS-400-3-4TMTBT;fit;Tees;TF:1/4 in:F~NPT:1/4:M~TF:1/4 in:F;53.27;
+SS-400-3-4TTM;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~NPT:1/4:M;43.42;
+SS-400-3-4TTR;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~RP:1/4:M;75.42;
+SS-400-3TMT;fit;Tees;TF:1/4 in:F~NPT:1/8:M~TF:1/4 in:F;37.93;
+SS-400-3TTM;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~NPT:1/8:M;37.93;
+SS-600-3-6TMT;fit;Tees;TF:3/8 in:F~NPT:3/8:M~TF:3/8 in:F;51.1;
+SS-600-3-6TTM;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~NPT:3/8:M;51.1;
+SS-600-3TMT;fit;Tees;TF:3/8 in:F~NPT:1/4:M~TF:3/8 in:F;46.19;
+SS-600-3TTM;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~NPT:1/4:M;46.19;
+SS-6M0-3-4TMT;fit;Tees;TF:6 mm:F~NPT:1/4:M~TF:6 mm:F;43.42;
+SS-6M0-3-4TTM;fit;Tees;TF:6 mm:F~TF:6 mm:F~NPT:1/4:M;43.42;
+SS-810-3-8TMT;fit;Tees;TF:1/2 in:F~NPT:1/2:M~TF:1/2 in:F;74.7;
+SS-810-3-8TTM;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:1/2:M;74.7;
+SS-810-3TMT;fit;Tees;TF:1/2 in:F~NPT:3/8:M~TF:1/2 in:F;68.9;
+SS-810-3TTM;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:3/8:M;68.9;
+SS-8M0-3-4TMT;fit;Tees;TF:8 mm:F~NPT:1/4:M~TF:8 mm:F;46.04;
+SS-8M0-3-4TTM;fit;Tees;TF:8 mm:F~TF:8 mm:F~NPT:1/4:M;45.9;
+SS-6M0-3-4TTR;fit;Tees;TF:6 mm:F~TF:6 mm:F~RP:1/4:M;75.42;
+SS-6M0-3TMT;fit;Tees;TF:6 mm:F~NPT:1/8:M~TF:6 mm:F;37.93;
+SS-6M0-3TTM;fit;Tees;TF:6 mm:F~TF:6 mm:F~NPT:1/8:M;37.93;
+SS-810-3-4TMT;fit;Tees;TF:1/2 in:F~NPT:1/4:M~TF:1/2 in:F;73.83;
+SS-810-3-4TTM;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~NPT:1/4:M;73.83;
+SS-810-5-8;fit;45° Elbows;TF:1/2 in:F~NPT:1/2:M;79.91;
+SS-400-5-2;fit;45° Elbows;TF:1/4 in:F~NPT:1/8:M;28.67;
+SS-400-5-4;fit;45° Elbows;TF:1/4 in:F~NPT:1/4:M;29.24;
+SS-600-5-2;fit;45° Elbows;TF:3/8 in:F~NPT:1/8:M;34.74;
+SS-600-5-4;fit;45° Elbows;TF:3/8 in:F~NPT:1/4:M;31.98;
+SS-600-5-6;fit;45° Elbows;TF:3/8 in:F~NPT:3/8:M;38.52;
+SS-810-5-4;fit;45° Elbows;TF:1/2 in:F~NPT:1/4:M;91.93;
+SS-810-5-6;fit;45° Elbows;TF:1/2 in:F~NPT:3/8:M;59.06;
+SS-12M1-PC-6M;fit;Straights;TA:12 mm:M~TA:6 mm:M;19.83;
+SS-12M1-PC-8M;fit;Straights;TA:12 mm:M~TA:8 mm:M;19.7;
+SS-201-PC;fit;Straights;TA:1/8 in:M~TA:1/8 in:M;12.02;
+SS-201-PC-1;fit;Straights;TA:1/8 in:M~TA:1/16 in:M;30.12;
+SS-401-PC-2;fit;Straights;TA:1/4 in:M~TA:1/8 in:M;20.12;
+SS-101-PC;fit;Straights;TA:1/16 in:M~TA:1/16 in:M;18.68;
+SS-10M1-PC;fit;Straights;TA:10 mm:M~TA:10 mm:M;10.86;
+SS-10M1-PC-6M;fit;Straights;TA:10 mm:M~TA:6 mm:M;11.87;
+SS-10M1-PC-8M;fit;Straights;TA:10 mm:M~TA:8 mm:M;12.32;
+SS-12M1-PC;fit;Straights;TA:12 mm:M~TA:12 mm:M;19.39;
+SS-12M1-PC-10M;fit;Straights;TA:12 mm:M~TA:10 mm:M;19.55;
+SS-3M1-PC;fit;Straights;TA:3 mm:M~TA:3 mm:M;12.02;
+SS-401-PC;fit;Straights;TA:1/4 in:M~TA:1/4 in:M;8.84;
+SS-401-PC-1;fit;Straights;TA:1/4 in:M~TA:1/16 in:M;47.05;
+SS-401-PC-6M;fit;Straights;TA:1/4 in:M~TA:6 mm:M;25.47;
+SS-401-PCBLBQ;fit;Straights;TF:1/4 in:F~TA:1/4 in:M;14.47;
+SS-501-PC;fit;Straights;TA:5/16 in:M~TA:5/16 in:M;14.19;
+SS-601-PC;fit;Straights;TA:3/8 in:M~TA:3/8 in:M;10.86;
+SS-601-PC-2;fit;Straights;TA:3/8 in:M~TA:1/8 in:M;24.61;
+SS-601-PC-4;fit;Straights;TA:3/8 in:M~TA:1/4 in:M;12.02;
+SS-6M1-PC;fit;Straights;TA:6 mm:M~TA:6 mm:M;9.12;
+SS-6M1-PC-3M;fit;Straights;TA:6 mm:M~TA:6 mm:M;20.12;
+SS-811-PC;fit;Straights;TA:1/2 in:M~TA:1/2 in:M;19.39;
+SS-811-PC-4;fit;Straights;TA:1/2 in:M~TA:1/4 in:M;19.83;
+SS-811-PC-6;fit;Straights;TA:3/8 in:M~TA:1/2 in:M;19.55;
+SS-8M1-PC;fit;Straights;TA:8 mm:M~TA:8 mm:M;14.19;
+SS-8M1-PC-6M;fit;Straights;TA:6 mm:M~TA:8 mm:M;13.04;
+SS-810-6BT;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;40.67;
+SS-810-R-4;fit;Straights;TF:1/2 in:F~TA:1/4 in:M;28.67;
+SS-8M0-6-6M;fit;Straights;TF:8 mm:F~TF:6 mm:F;18.83;
+SS-8M0-6-8;fit;Straights;TF:8 mm:F~TF:1/2 in:F;28.1;
+SS-8M0-R-12M;fit;Straights;TF:8 mm:F~TA:12 mm:M;16.95;
+SS-8M0-R-6;fit;Straights;TF:8 mm:F~TA:3/8 in:M;16.22;
+SS-8M0-R-8;fit;Straights;TF:8 mm:F~TA:1/2 in:M;16.36;
+SS-100-R-2BT;fit;Straights;TF:1/16 in:F~TA:1/8 in:M;25.05;
+SS-100-R-4BT;fit;Straights;TF:1/16 in:F~TA:1/4 in:M;29.69;
+SS-10M0-6-6M;fit;Straights;TF:10 mm:F~TF:6 mm:F;24.61;
+SS-10M0-R-12M;fit;Straights;TF:10 mm:F~TA:12 mm:M;19.99;
+SS-10M0-R-6;fit;Straights;TF:10 mm:F~TA:3/8 in:M;21.14;
+SS-10M0-R-8;fit;Straights;TF:10 mm:F~TA:1/2 in:M;19.85;
+SS-12M0-6-6M;fit;Straights;TF:12 mm:F~TF:6 mm:F;38.07;
+SS-12M0-R-10M;fit;Straights;TF:12 mm:F~TA:10 mm:M;24.48;
+SS-12M0-R-6M;fit;Straights;TF:12 mm:F~TA:6 mm:M;28.83;
+SS-200-6-1BT;fit;Straights;TF:1/8 in:F~TF:1/16 in:F;26.2;
+SS-200-R-2;fit;Straights;TF:1/8 in:F~TA:1/8 in:M;20.12;
+SS-200-R-4BT;fit;Straights;TF:1/8 in:F~TA:1/4 in:M;16.81;
+SS-200-R-6BT;fit;Straights;TF:1/8 in:F~TA:3/8 in:M;17.96;
+SS-200-R-8;fit;Straights;TF:1/8 in:F~TA:1/2 in:M;19.55;
+SS-2M0-R-2;fit;Straights;TF:2 mm:F~TA:1/8 in:M;20.85;
+SS-300-R-2;fit;Straights;TF:3/16 in:F~TA:1/8 in:M;21.71;
+SS-3M0-6-4;fit;Straights;TF:3 mm:F~TF:1/4 in:F;21.46;
+SS-3M0-R-2;fit;Straights;TF:3 mm:F~TA:1/8 in:M;20.12;
+SS-3M0-R-6M;fit;Straights;TF:3 mm:F~TA:6 mm:M;14.35;
+SS-400-6-1;fit;Straights;TF:1/4 in:F~TF:1/16 in:F;19.7;
+SS-400-6-2;fit;Straights;TF:1/4 in:F~TF:1/8 in:F;18.1;
+SS-400-6-3;fit;Straights;TF:1/4 in:F~TF:3/16 in:F;19.7;
+SS-400-R-2;fit;Straights;TF:1/4 in:F~TA:1/8 in:M;19.12;
+SS-400-R-4;fit;Straights;TF:1/4 in:F~TA:1/4 in:M;15.06;
+SS-400-R-5;fit;Straights;TF:1/4 in:F~TA:5/16 in:M;15.8;
+SS-400-R-6BT;fit;Straights;TF:1/4 in:F~TA:3/8 in:M;16.81;
+SS-400-R-8;fit;Straights;TF:1/4 in:F~TA:1/2 in:M;16.81;
+SS-400-R-8M;fit;Straights;TF:1/4 in:F~TA:8 mm:M;15.8;
+SS-4M0-R-6M;fit;Straights;TF:4 mm:F~TA:6 mm:M;15.34;
+SS-500-R-6;fit;Straights;TF:5/16 in:F~TA:3/8 in:M;16.22;
+SS-600-6-2;fit;Straights;TF:3/8 in:F~TF:1/8 in:F;27.06;
+SS-600-6-4;fit;Straights;TF:3/8 in:F~TF:1/4 in:F;24.61;
+SS-600-6-5;fit;Straights;TF:3/8 in:F~TF:5/16 in:F;24.91;
+SS-600-R-10M;fit;Straights;TF:3/8 in:F~TA:10 mm:M;24.33;
+SS-600-R-6;fit;Straights;TF:3/8 in:F~TA:3/8 in:M;21.14;
+SS-600-R-8BT;fit;Straights;TF:3/8 in:F~TA:1/2 in:M;24.18;
+SS-6M0-61-2;fit;Straights;TF:6 mm:F~TF:1/8 in:F;27.06;
+SS-6M0-6-2M;fit;Straights;TF:6 mm:F~TF:2 mm:F;21.29;
+SS-6M0-6-3MBT;fit;Straights;TF:6 mm:F~TF:3 mm:F;21.86;
+SS-6M0-R-10M;fit;Straights;TF:6 mm:F~TA:10 mm:M;14.93;
+SS-6M0-R-12MBT;fit;Straights;TF:6 mm:F~TF:12 mm:F;20.42;
+SS-6M0-R-2;fit;Straights;TF:6 mm:F~TA:1/8 in:M;19.12;
+SS-6M0-R-4;fit;Straights;TF:6 mm:F~TA:1/4 in:M;15.06;
+SS-6M0-R-6M;fit;Straights;TF:6 mm:F~TA:6 mm:M;15.78;
+SS-6M0-R-8M;fit;Straights;TF:6 mm:F~TA:8 mm:M;15.8;
+SS-810-6-2BT;fit;Straights;TF:1/2 in:F~TF:1/8 in:F;48.65;
+SS-810-6-4BT;fit;Straights;TF:1/2 in:F~TF:1/4 in:F;42.12;
+2507-400-R-6-SG2;fit;Straights;TF:1/4 in:F~TA:3/8 in:M;125.4;
+SS-100-R-2;fit;Straights;TF:1/16 in:F~TA:1/8 in:M;20.85;
+SS-100-R-4;fit;Straights;TF:1/16 in:F~TA:1/4 in:M;25.49;
+SS-100-R-6M;fit;Straights;TF:1/16 in:F~TA:6 mm:M;29.38;
+SS-10M0-61-6;fit;Straights;TF:10 mm:F~TF:3/8 in:F;37.64;
+SS-10M0-6-8M;fit;Straights;TF:10 mm:F~TF:8 mm:F;24.91;
+SS-10M0-R-4;fit;Straights;TF:10 mm:F~TA:1/4 in:M;19.11;
+SS-10M0-R-6M;fit;Straights;TF:10 mm:F~TA:6 mm:M;19.11;
+SS-10M0-R-8M;fit;Straights;TF:10 mm:F~TA:8 mm:M;19.83;
+SS-12M0-6-10M;fit;Straights;TF:12 mm:F~TF:10 mm:F;38.64;
+SS-12M0-6-8M;fit;Straights;TF:12 mm:F~TF:8 mm:F;39.09;
+SS-12M0-R-6;fit;Straights;TF:12 mm:F~TA:3/8 in:M;24.32;
+SS-12M0-R-8;fit;Straights;TF:12 mm:F~TA:1/2 in:M;24.18;
+SS-12M0-R-8M;fit;Straights;TF:12 mm:F~TA:8 mm:M;25.04;
+SS-200-6-1;fit;Straights;TF:1/8 in:F~TF:1/16 in:F;23.75;
+SS-200-R-1;fit;Straights;TF:1/8 in:F~TA:1/16 in:M;33.86;
+SS-200-R-4;fit;Straights;TF:1/8 in:F~TA:1/4 in:M;14.35;
+SS-200-R-6;fit;Straights;TF:1/8 in:F~TA:3/8 in:M;15.51;
+SS-200-R-6M;fit;Straights;TF:1/8 in:F~TA:6 mm:M;14.35;
+SS-200-R-8BT;fit;Straights;TF:1/8 in:F~TA:1/2 in:M;22.16;
+SS-300-6-2;fit;Straights;TF:3/16 in:F~TF:1/8 in:F;16.81;
+SS-300-R-4;fit;Straights;TF:3/16 in:F~TA:1/4 in:M;15.34;
+SS-3M0-R-10M;fit;Straights;TF:3 mm:F~TA:10 mm:M;15.51;
+SS-3M0-R-4;fit;Straights;TF:3 mm:F~TA:1/4 in:M;14.35;
+SS-3M0-R-6MBT;fit;Straights;TF:3 mm:F~TA:6 mm:M;16.81;
+SS-400-6-1BT;fit;Straights;TF:1/4 in:F~TF:1/16 in:F;21.86;
+SS-400-6-2BT;fit;Straights;TF:1/4 in:F~TF:1/8 in:F;20.42;
+SS-400-6BT;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;19.56;
+SS-400-R-12M;fit;Straights;TF:1/4 in:F~TA:12 mm:M;18.25;
+SS-400-R-3;fit;Straights;TF:1/4 in:F~TA:3/16 in:M;19.7;
+SS-400-R-6;fit;Straights;TF:1/4 in:F~TA:3/8 in:M;14.64;
+SS-400-R-6M;fit;Straights;TF:1/4 in:F~TA:6 mm:M;15.8;
+SS-400-R-8BT;fit;Straights;TF:1/4 in:F~TA:1/2 in:M;18.98;
+SS-4M0-R-4;fit;Straights;TF:4 mm:F~TA:1/4 in:M;15.34;
+SS-500-6-4;fit;Straights;TF:5/16 in:F~TF:1/4 in:F;20.12;
+SS-600-6-1;fit;Straights;TF:3/8 in:F~TF:1/16 in:F;30.57;
+SS-600-6-2BT;fit;Straights;TF:3/8 in:F~TF:1/8 in:F;31.42;
+SS-600-6-4BT;fit;Straights;TF:3/8 in:F~TF:1/4 in:F;28.95;
+SS-600-R-4;fit;Straights;TF:3/8 in:F~TA:1/4 in:M;19.11;
+SS-600-R-8;fit;Straights;TF:3/8 in:F~TA:1/2 in:M;19.85;
+SS-6M0-6-1;fit;Straights;TF:6 mm:F~TF:1/16 in:F;19.7;
+SS-6M0-61-4;fit;Straights;TF:6 mm:F~TF:1/4 in:F;26.2;
+SS-6M0-6-3M;fit;Straights;TF:6 mm:F~TF:3 mm:F;19.7;
+SS-6M0-6-4M;fit;Straights;TF:6 mm:F~TF:4 mm:F;19.83;
+SS-6M0-R-12M;fit;Straights;TF:6 mm:F~TA:12 mm:M;18.25;
+SS-6M0-R-3M;fit;Straights;TF:6 mm:F~TA:3 mm:M;19.83;
+SS-6M0-R-6;fit;Straights;TF:6 mm:F~TA:3/8 in:M;14.64;
+SS-6M0-R-8;fit;Straights;TF:6 mm:F~TA:1/2 in:M;16.81;
+SS-810-6-2;fit;Straights;TF:1/2 in:F~TF:1/8 in:F;44.58;
+SS-810-6-4;fit;Straights;TF:1/2 in:F~TF:1/4 in:F;38.07;
+SS-810-6-4SC11;fit;Straights;TF:1/2 in:F~TF:1/4 in:F;40.1;
+SS-810-6-6;fit;Straights;TF:1/2 in:F~TF:3/8 in:F;38.07;
+SS-810-R-12M;fit;Straights;TF:1/2 in:F~TA:12 mm:M;27.93;
+SS-810-R-6;fit;Straights;TF:1/2 in:F~TA:3/8 in:M;24.32;
+SS-810-R-8;fit;Straights;TF:1/2 in:F~TA:1/2 in:M;24.18;
+SS-8M0-R-10M;fit;Straights;TF:8 mm:F~TA:10 mm:M;15.92;
+SS-8M0-R-4;fit;Straights;TF:8 mm:F~TA:1/4 in:M;15.92;
+SS-8M0-R-6M;fit;Straights;TF:8 mm:F~TA:6 mm:M;17.97;
+SS-10M0-3-10M-6M;fit;Tees;TF:10 mm:F~TF:10 mm:F~TF:6 mm:F;62.25;
+SS-12M0-3-12M-6M;fit;Tees;TF:12 mm:F~TF:12 mm:F~TF:6 mm:F;89.31;
+SS-600-3-4-6;fit;Tees;TF:3/8 in:F~TF:1/4 in:F~TF:3/8 in:F;60.52;
+SS-600-3-6-4;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~TF:1/4 in:F;60.52;
+SS-810-3-6-6;fit;Tees;TF:1/2 in:F~TF:3/8 in:F~TF:3/8 in:F;89.18;
+SS-810-3-8-4;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/4 in:F;89.31;
+SS-810-3-8-6;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:3/8 in:F;91.48;
+SS-8M0-3-8M-6M;fit;Tees;TF:8 mm:F~TF:8 mm:F~TF:6 mm:F;64.14;
+SS-810-3-8-4SC11;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/4 in:F;91.48;
+SS-2-TA-1-4RT;fit;Straights;TA:1/8 in:M~RT:1/4:M;;
+SS-12-MTA-1-4;fit;Straights;TA:12 mm:M~NPT:1/4:M;17.52;
+SS-12-MTA-1-4RS;fit;Straights;TA:12 mm:M~RP:1/4:M;27.06;
+SS-12-MTA-1-4RT;fit;Straights;TA:12 mm:M~RT:1/4:M;17.52;
+SS-12-MTA-1-6RS;fit;Straights;TA:12 mm:M~RP:3/8:M;27.35;
+SS-12-MTA-1-6RT;fit;Straights;TA:12 mm:M~RT:3/8:M;18.39;
+SS-12-MTA-1-8;fit;Straights;TA:12 mm:M~NPT:1/2:M;20.83;
+SS-12-MTA-1-8RS;fit;Straights;TA:12 mm:M~RP:1/2:M;32.14;
+SS-12-MTA-1-8RT;fit;Straights;TA:12 mm:M~RT:1/2:M;20.83;
+SS-12-MTA-7-4;fit;Straights;TA:12 mm:M~NPT:1/4:F;20.99;
+SS-12-MTA-7-8;fit;Straights;TA:12 mm:M~NPT:1/2:F;31.42;
+SS-12-MTA-7-8RP;fit;Straights;TA:12 mm:M~RP:1/2:F;50.38;
+SS-1-TA-1-2;fit;Straights;TA:1/16 in:M~NPT:1/8:M;28.38;
+SS-2-TA-1-2;fit;Straights;TA:1/8 in:M~NPT:1/8:M;9.86;
+SS-2-TA-1-2RS;fit;Straights;TA:1/8 in:M~RP:1/8:M;15.06;
+SS-2-TA-1-4;fit;Straights;TA:1/8 in:M~NPT:1/4:M;11.29;
+SS-2-TA-7-2;fit;Straights;TA:1/8 in:M~NPT:1/8:F;13.62;
+SS-2-TA-7-2RP;fit;Straights;TA:1/8 in:M~RP:1/8:F;28.83;
+SS-2-TA-7-4;fit;Straights;TA:1/8 in:M~NPT:1/4:F;16.37;
+SS-4-TA-1-2;fit;Straights;TA:1/4 in:M~NPT:1/8:M;8.7;
+SS-4-TA-1-2RS;fit;Straights;TA:1/4 in:M~RP:1/8:M;12.87;
+SS-4-TA-1-2RT;fit;Straights;TA:1/4 in:M~RT:1/8:M;8.7;
+SS-4-TA-1-4;fit;Straights;TA:1/4 in:M~NPT:1/4:M;9.14;
+SS-4-TA-1-4RS;fit;Straights;TA:1/4 in:M~RP:1/4:M;13.62;
+SS-4-TA-1-4RT;fit;Straights;TA:1/4 in:M~RT:1/4:M;9.14;
+SS-4-TA-1-4SC11;fit;Straights;TA:1/4 in:M~NPT:1/4:M;12.6;
+SS-4-TA-1-6;fit;Straights;TA:1/4 in:M~NPT:3/8:M;12.32;
+SS-4-TA-1-6RS;fit;Straights;TA:1/4 in:M~RP:3/8:M;18.83;
+SS-4-TA-1-8;fit;Straights;TA:1/4 in:M~NPT:1/2:M;17.24;
+SS-4-TA-7-2;fit;Straights;TA:1/4 in:M~NPT:1/8:F;12.6;
+SS-4-TA-7-2RP;fit;Straights;TA:1/4 in:M~RP:1/8:F;22.02;
+SS-4-TA-7-2RT;fit;Straights;TA:1/4 in:M~RT:1/8:F;12.46;
+SS-4-TA-7-4;fit;Straights;TA:1/4 in:M~NPT:1/4:F;16.21;
+SS-4-TA-7-4RP;fit;Straights;TA:1/4 in:M~RP:1/4:F;25.2;
+SS-4-TA-7-4RT;fit;Straights;TA:1/4 in:M~RT:1/4:F;16.21;
+SS-4-TA-7-6;fit;Straights;TA:1/4 in:M~NPT:3/8:F;20.27;
+SS-4-TA-7-8;fit;Straights;TA:1/4 in:M~NPT:1/2:F;22.89;
+SS-6-MTA-1-2;fit;Straights;TA:6 mm:M~NPT:1/8:M;8.7;
+SS-6-MTA-1-2RS;fit;Straights;TA:6 mm:M~RP:1/8:M;12.87;
+SS-6-MTA-1-2RT;fit;Straights;TA:6 mm:M~RT:1/8:M;8.7;
+SS-6-MTA-1-4;fit;Straights;TA:6 mm:M~NPT:1/4:M;9.14;
+SS-6-MTA-1-4RS;fit;Straights;TA:6 mm:M~RP:1/4:M;13.62;
+SS-6-MTA-1-4RT;fit;Straights;TA:6 mm:M~RT:1/4:M;9.14;
+SS-6-MTA-1-6RS;fit;Straights;TA:6 mm:M~RP:3/8:M;18.83;
+SS-6-MTA-7-2;fit;Straights;TA:6 mm:M~NPT:1/8:F;12.6;
+SS-6-MTA-7-2RP;fit;Straights;TA:6 mm:M~RP:1/8:F;22.02;
+SS-6-MTA-7-4;fit;Straights;TA:6 mm:M~NPT:1/4:F;16.21;
+SS-6-MTA-7-4RP;fit;Straights;TA:6 mm:M~RP:1/4:F;25.2;
+SS-6-MTA-7-4RT;fit;Straights;TA:6 mm:M~RT:1/4:F;16.21;
+SS-6-TA-1-2;fit;Straights;TA:3/8 in:M~NPT:1/8:M;10.57;
+SS-6-TA-1-4;fit;Straights;TA:3/8 in:M~NPT:1/4:M;12.32;
+SS-6-TA-1-4RS;fit;Straights;TA:3/8 in:M~RP:1/4:M;18.39;
+SS-6-TA-1-4RT;fit;Straights;TA:3/8 in:M~RT:1/4:M;12.32;
+SS-6-TA-1-6;fit;Straights;TA:3/8 in:M~NPT:3/8:M;14.21;
+SS-6-TA-1-6RS;fit;Straights;TA:3/8 in:M~RP:3/8:M;21.71;
+SS-6-TA-1-6RT;fit;Straights;TA:3/8 in:M~RT:3/8:M;14.21;
+SS-6-TA-1-8;fit;Straights;TA:3/8 in:M~NPT:1/2:M;17.69;
+SS-6-TA-1-8RS;fit;Straights;TA:3/8 in:M~RP:1/2:M;26.79;
+SS-6-TA-1-8RT;fit;Straights;TA:3/8 in:M~RT:1/2:M;17.69;
+SS-6-TA-7-2;fit;Straights;TA:3/8 in:M~NPT:1/8:F;15.93;
+SS-6-TA-7-4;fit;Straights;TA:3/8 in:M~NPT:1/4:F;15.79;
+SS-6-TA-7-4RP;fit;Straights;TA:3/8 in:M~RP:1/4:F;25.77;
+SS-6-TA-7-4RT;fit;Straights;TA:3/8 in:M~RT:1/4:F;15.79;
+SS-6-TA-7-6;fit;Straights;TA:3/8 in:M~NPT:3/8:F;21.58;
+SS-6-TA-7-6RT;fit;Straights;TA:3/8 in:M~RT:3/8:F;21.58;
+SS-6-TA-7-8;fit;Straights;TA:3/8 in:M~NPT:1/2:F;29.1;
+SS-8-MTA-1-4;fit;Straights;TA:8 mm:M~NPT:1/4:M;10;
+SS-8-MTA-1-4RS;fit;Straights;TA:8 mm:M~RP:1/4:M;15.63;
+SS-8-MTA-1-4RT;fit;Straights;TA:8 mm:M~RT:1/4:M;10;
+SS-8-MTA-7-4;fit;Straights;TA:8 mm:M~NPT:1/4:F;15.92;
+SS-8-MTA-7-4RT;fit;Straights;TA:8 mm:M~RT:1/4:F;15.93;
+SS-8-TA-1-4;fit;Straights;TA:1/2 in:M~NPT:1/4:M;17.52;
+SS-8-TA-1-4RS;fit;Straights;TA:1/2 in:M~RP:1/4:M;27.06;
+SS-8-TA-1-4RT;fit;Straights;TA:1/2 in:M~RT:1/4:M;17.52;
+SS-8-TA-1-6;fit;Straights;TA:1/2 in:M~NPT:3/8:M;18.39;
+SS-8-TA-1-6RS;fit;Straights;TA:1/2 in:M~RP:3/8:M;27.35;
+SS-8-TA-1-6RT;fit;Straights;TA:1/2 in:M~RT:3/8:M;18.39;
+SS-8-TA-1-8;fit;Straights;TA:1/2 in:M~NPT:1/2:M;20.83;
+SS-8-TA-1-8RS;fit;Straights;TA:1/2 in:M~RP:1/2:M;32.14;
+SS-8-TA-1-8RT;fit;Straights;TA:1/2 in:M~RT:1/2:M;20.83;
+SS-8-TA-7-4;fit;Straights;TA:1/2 in:M~NPT:1/4:F;20.99;
+SS-8-TA-7-4RT;fit;Straights;TA:1/2 in:M~RT:1/4:F;21.14;
+SS-8-TA-7-6;fit;Straights;TA:1/2 in:M~NPT:3/8:F;21.58;
+SS-8-TA-7-6RT;fit;Straights;TA:1/2 in:M~RT:3/8:F;21.58;
+SS-8-TA-7-8;fit;Straights;TA:1/2 in:M~NPT:1/2:F;31.42;
+SS-8-TA-7-8RP;fit;Straights;TA:1/2 in:M~RP:1/2:F;50.38;
+SS-8-TA-7-8RT;fit;Straights;TA:1/2 in:M~RT:1/2:F;31.42;
+SS-10-MTA-1-4;fit;Straights;TA:10 mm:M~NPT:1/4:M;12.32;
+SS-10-MTA-1-4RS;fit;Straights;TA:10 mm:M~RP:1/4:M;18.39;
+SS-10-MTA-1-4RT;fit;Straights;TA:10 mm:M~RT:1/4:M;12.32;
+SS-10-MTA-1-6;fit;Straights;TA:10 mm:M~NPT:3/8:M;14.21;
+SS-10-MTA-1-6RS;fit;Straights;TA:10 mm:M~RP:3/8:M;21.71;
+SS-10-MTA-1-6RT;fit;Straights;TA:10 mm:M~RT:3/8:M;14.21;
+SS-10-MTA-1-8;fit;Straights;TA:10 mm:M~NPT:1/2:M;17.69;
+SS-10-MTA-1-8RS;fit;Straights;TA:10 mm:M~RP:1/2:M;26.79;
+SS-10-MTA-7-4;fit;Straights;TA:10 mm:M~NPT:1/4:F;15.79;
+SS-10-MTA-7-4RT;fit;Straights;TA:10 mm:M~RT:1/4:F;15.79;
+SS-10-MTA-7-8;fit;Straights;TA:10 mm:M~NPT:1/2:F;29.1;
+2507-8-TA-1-8-SG2;fit;Straights;TA:1/2 in:M~NPT:1/2:M;179.18;
+SS-400-3-4TAT;fit;Tees;TF:1/4 in:F~TA:1/4 in:M~TF:1/4 in:F;96.69;
+SS-10M0-2R-10M;fit;90° Elbows;TF:10 mm:F~TA:10 mm:M;41.71;
+SS-12M0-2R-12M;fit;90° Elbows;TF:12 mm:F~TA:12 mm:M;65.56;
+SS-400-2R-4;fit;90° Elbows;TF:1/4 in:F~TA:1/4 in:M;52.86;
+SS-600-2R-4;fit;90° Elbows;TF:3/8 in:F~TA:1/4 in:M;52.85;
+SS-600-2R-6;fit;90° Elbows;TF:3/8 in:F~TA:3/8 in:M;41.71;
+SS-6M0-2R-6M;fit;90° Elbows;TF:6 mm:F~TA:6 mm:M;52.86;
+SS-810-2R-8;fit;90° Elbows;TF:1/2 in:F~TA:1/2 in:M;65.56;
+SS-8M0-2R-8M;fit;90° Elbows;TF:8 mm:F~TA:8 mm:M;53.56;
+SS-100-9;fit;90° Elbows;TF:1/16 in:F~TF:1/16 in:F;42.27;
+SS-10M0-9;fit;90° Elbows;TF:10 mm:F~TF:10 mm:F;30.57;
+SS-12M0-9;fit;90° Elbows;TF:12 mm:F~TF:12 mm:F;50.38;
+SS-200-9;fit;90° Elbows;TF:1/8 in:F~TF:1/8 in:F;23.47;
+SS-300-9;fit;90° Elbows;TF:3/16 in:F~TF:3/16 in:F;23.59;
+SS-3M0-9;fit;90° Elbows;TF:3 mm:F~TF:3 mm:F;23.47;
+SS-400-9;fit;90° Elbows;TF:1/4 in:F~TF:1/4 in:F;25.05;
+SS-400-9SC11;fit;90° Elbows;TF:1/4 in:F~TF:1/4 in:F;29.1;
+SS-4M0-9;fit;90° Elbows;TF:4 mm:F~TF:4 mm:F;23.59;
+SS-500-9;fit;90° Elbows;TF:5/16 in:F~TF:5/16 in:F;26.37;
+SS-600-9;fit;90° Elbows;TF:3/8 in:F~TF:3/8 in:F;30.68;
+SS-600-9SC11;fit;90° Elbows;TF:3/8 in:F~TF:3/8 in:F;41.99;
+SS-6M0-9;fit;90° Elbows;TF:6 mm:F~TF:6 mm:F;25.05;
+SS-6M0-9-4;fit;90° Elbows;TF:6 mm:F~TF:1/4 in:F;36.06;
+SS-810-9;fit;90° Elbows;TF:1/2 in:F~TF:1/2 in:F;50.38;
+SS-810-9-4;fit;90° Elbows;TF:1/2 in:F~TF:1/4 in:F;101.89;
+SS-810-9SC11;fit;90° Elbows;TF:1/2 in:F~TF:1/2 in:F;52.53;
+SS-8M0-9;fit;90° Elbows;TF:8 mm:F~TF:8 mm:F;26.37;
+SS-400-9JA;fit;90° Elbows;TF:1/4 in:F~TF:1/4 in:F;76.28;
+SS-100-6BT;fit;Straights;TF:1/16 in:F~TF:1/16 in:F;28.52;
+SS-10M0-6;fit;Straights;TF:10 mm:F~TF:10 mm:F;24.61;
+SS-10M0-6-4;fit;Straights;TF:10 mm:F~TF:1/4 in:F;24.61;
+SS-10M0-6-8;fit;Straights;TF:10 mm:F~TF:1/2 in:F;40.39;
+SS-12M0-6-8;fit;Straights;TF:12 mm:F~TF:1/2 in:F;36.79;
+SS-8M0-6-6;fit;Straights;TF:8 mm:F~TF:3/8 in:F;25.2;
+SS-12M0-6-4;fit;Straights;TF:12 mm:F~TF:1/4 in:F;38.07;
+SS-1F0-6GC;fit;Straights;TF:1/16 in:F~TF:1/16 in:F;47.65;
+SS-200-6;fit;Straights;TF:1/8 in:F~TF:1/8 in:F;17.38;
+SS-2M0-6-1;fit;Straights;TF:2 mm:F~TF:1/16 in:F;24.49;
+SS-2M0-6-4;fit;Straights;TF:2 mm:F~TF:1/4 in:F;19.99;
+SS-3M0-6-2;fit;Straights;TF:3 mm:F~TF:1/8 in:F;17.52;
+SS-400-6SC11;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;20.71;
+SS-4M0-6;fit;Straights;TF:4 mm:F~TF:4 mm:F;16.36;
+SS-500-6;fit;Straights;TF:5/16 in:F~TF:5/16 in:F;21.42;
+SS-600-6;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;24.62;
+SS-6M0-6;fit;Straights;TF:6 mm:F~TF:6 mm:F;17.25;
+SS-6M0-6-4;fit;Straights;TF:6 mm:F~TF:1/4 in:F;17.25;
+SS-6M0-6-8;fit;Straights;TF:6 mm:F~TF:1/2 in:F;43.56;
+SS-810-6-0030;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;95.68;
+SS-810-6SC11;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;38.64;
+SS-8M0-6-2;fit;Straights;TF:8 mm:F~TF:1/8 in:F;22.45;
+SS-10M0-6-6;fit;Straights;TF:10 mm:F~TF:3/8 in:F;24.77;
+SS-2M0-6;fit;Straights;TF:2 mm:F~TF:2 mm:F;24.48;
+SS-300-6;fit;Straights;TF:3/16 in:F~TF:3/16 in:F;16.36;
+SS-3M0-6;fit;Straights;TF:3 mm:F~TF:3 mm:F;17.52;
+SS-400-6-1FGC;fit;Straights;TF:1/4 in:F~TF:1/16 in:F;48.93;
+SS-4M0-6-2;fit;Straights;TF:4 mm:F~TF:1/8 in:F;16.81;
+SS-6M0-6-2;fit;Straights;TF:6 mm:F~TF:1/8 in:F;18.1;
+SS-8M0-6;fit;Straights;TF:8 mm:F~TF:8 mm:F;19.39;
+SS-100-6;fit;Straights;TF:1/16 in:F~TF:1/16 in:F;24.33;
+SS-12M0-6;fit;Straights;TF:12 mm:F~TF:12 mm:F;36.61;
+SS-400-6JA;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;65.14;
+SS-4M0-6-4;fit;Straights;TF:4 mm:F~TF:1/4 in:F;19.11;
+SS-810-6;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;36.61;
+SS-10M0-6-2;fit;Straights;TF:10 mm:F~TF:1/8 in:F;27.06;
+SS-12M0-6-6;fit;Straights;TF:12 mm:F~TF:3/8 in:F;38.07;
+SS-2M0-6-2;fit;Straights;TF:2 mm:F~TF:1/8 in:F;25.76;
+SS-400-6;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;17.25;
+SS-600-6SC11;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;28.97;
+SS-6M0-6-6;fit;Straights;TF:6 mm:F~TF:3/8 in:F;22.16;
+SS-8M0-6-4;fit;Straights;TF:8 mm:F~TF:1/4 in:F;20.12;
+2507-400-6-SG2;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;149.04;
+2507-400-9-SG2;fit;Straights;TF:1/4 in:F~TF:1/4 in:F;215.55;
+2507-600-3-SG2;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;391.72;
+2507-600-6-SG2;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;212.3;
+2507-600-9-SG2;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;264.29;
+2507-810-3-SG2;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;603.53;
+2507-810-6-SG2;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;315.81;
+2507-810-9-SG2;fit;Straights;TF:1/2 in:F~TF:1/2 in:F;434.92;
+SS-600-6BT;fit;Straights;TF:3/8 in:F~TF:3/8 in:F;31.29;
+SS-400-3BT;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;44.9;
+SS-4M0-3;fit;Tees;TF:4 mm:F~TF:4 mm:F~TF:4 mm:F;38.51;
+SS-100-3;fit;Tees;TF:1/16 in:F~TF:1/16 in:F~TF:1/16 in:F;61.68;
+SS-10M0-3;fit;Tees;TF:10 mm:F~TF:10 mm:F~TF:10 mm:F;46.2;
+SS-12M0-3;fit;Tees;TF:12 mm:F~TF:12 mm:F~TF:12 mm:F;69.92;
+SS-200-3;fit;Tees;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;38.22;
+SS-300-3;fit;Tees;TF:3/16 in:F~TF:3/16 in:F~TF:3/16 in:F;38.51;
+SS-3M0-3;fit;Tees;TF:3 mm:F~TF:3 mm:F~TF:3 mm:F;38.07;
+SS-400-3;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;35.2;
+SS-400-3JA;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;86.43;
+SS-400-3SC11;fit;Tees;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;39.25;
+SS-500-3;fit;Tees;TF:5/16 in:F~TF:5/16 in:F~TF:5/16 in:F;43.03;
+SS-600-3;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;45.47;
+SS-600-3SC11;fit;Tees;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;56.61;
+SS-6M0-3;fit;Tees;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;35.03;
+SS-6M0-3SC11;fit;Tees;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;39.23;
+SS-810-3;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;69.92;
+SS-810-3BT;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;85.25;
+SS-810-3SC11;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;72.07;
+SS-8M0-3;fit;Tees;TF:8 mm:F~TF:8 mm:F~TF:8 mm:F;40.67;
+SS-200-3JA;fit;Tees;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;85.25;
+SS-810-3WD;fit;Tees;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;81.35;
+SS-810-31-0001;fit;Tees;TF:1/2 in:F~TF:1/4 in:F~TF:1/4 in:F;395.57;
+SS-400-95;fit;45° Elbows;TF:1/4 in:F~TF:1/4 in:F;82.08;
+SS-810-95;fit;45° Elbows;TF:1/2 in:F~TF:1/2 in:F;87.57;
+SS-200-6-1ZV;fit;Straights;TF:1/8 in:F~TF:1/16 in:F;41.25;
+SS-400-6-1ZV;fit;Straights;TF:1/4 in:F~TF:1/16 in:F;31.98;
+SS-CHS8-1-SC11;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;240.06;6000
+SS-6C-TR-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;200.38;1
+SS-2C-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;;
+SS-2C2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/8:M~NPT:1/8:M;87.85;1
+SS-2C4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/8:F~NPT:1/8:F;87.85;1
+SS-2C-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;;
+SS-4C-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;77.88;1
+SS-4C-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;;
+SS-4C-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;77.88;10
+SS-4C-1-SC11;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;90.17;1
+SS-4C2-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;;
+SS-4C-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;77.88;25
+SS-4C4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;;
+SS-4C-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;77.88;5
+SS-4C-EP-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;79.02;1
+SS-4C-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;133.89;1
+SS-4C-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;;
+SS-4C-KZ-30;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;133.89;30
+SS-4CP2-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;;
+SS-4CP2-100;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;100
+SS-4CP2-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;5
+SS-4CP2-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;115.35;1
+SS-4CP2-RT-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/4:M~RT:1/4:M;;
+SS-4CP4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;50.96;1
+SS-4CP4-RT-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/4:F~RT:1/4:F;50.96;1
+SS-4CP5-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:F;;
+SS-4CP6-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:M;50.96;1
+SS-4C-TR-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;79.02;1
+SS-10C-MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:10 mm:F~TF:10 mm:F;153.01;1
+SS-10C-MM-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:10 mm:F~TF:10 mm:F;153.01;10
+SS-12C-MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;166.45;1
+SS-2C-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;91.04;1
+SS-CHS8-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;154.74;6000
+SS-CHS8-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;336.5;6000
+SS-CHS8MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:8 mm:F~TF:8 mm:F;;
+SS-6C-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;153.01;1
+SS-6C-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;;
+SS-6C-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;153.01;25
+SS-6C-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;153.01;5
+SS-6C-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;247.94;1
+SS-6C-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;;
+SS-6C-MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;;
+SS-6C-MM-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;77.88;25
+SS-8C2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;160.95;1
+SS-8C-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;166.45;25
+SS-8C4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;;
+SS-8C-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;166.45;5
+SS-8C-TR-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;167.61;1
+SS-CHF4-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;88.45;6000
+SS-CHF8-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;149.53;4900
+SS-CHF8-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;149.53;4900
+SS-CHF8RT-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/2:F~RT:1/2:F;149.53;5100
+SS-CHM4-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;88.45;6000
+SS-8C-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;;
+SS-8C-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;261.25;1
+SS-8CP2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;124.18;1
+SS-8CP2-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;124.18;10
+SS-CHM4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;;
+SS-CHM4-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;88.45;6000
+SS-CHM8-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;149.53;6000
+SS-CHS10MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:10 mm:F~TF:10 mm:F;137.5;6000
+SS-CHS12MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;154.74;6000
+SS-CHS12MM-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;154.74;6000
+SS-CHS2-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;;
+SS-CHS2-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;105.08;6000
+SS-CHS4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;;
+SS-CHS6-EP-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;139.97;6000
+SS-CHS6MM-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;91.64;6000
+SS-CHS8-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;;
+SS-CHS8-EP-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;157.21;6000
+SS-10C-MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:10 mm:F~TF:10 mm:F;;
+SS-12C-MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;;
+SS-2C-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;91.04;10
+SS-2C-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;91.04;25
+SS-2C4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/8:F~NPT:1/8:F;;
+SS-4C-1/3-SC11;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;;
+SS-4C1-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~TF:1/4 in:F;;
+SS-4C2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;78.16;1
+SS-4C2-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;78.16;10
+SS-4C4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;78.16;1
+SS-4C4-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;78.16;10
+SS-4C-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;77.88;50
+SS-4C-KZ-15;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;133.89;15
+SS-4CP2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;1
+SS-4CP2-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;10
+SS-4CP2-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;25
+SS-4CP2-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;50.96;50
+SS-4CP2-RT-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/4:M~RT:1/4:M;50.96;1
+SS-4CP2-RT-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/4:M~RT:1/4:M;50.96;10
+SS-4CP4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;;
+SS-4CP5-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:F;50.96;1
+SS-4CP5-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:F;50.96;10
+SS-4CP5-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:F;50.96;25
+SS-6C-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;153.01;10
+SS-6C4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:3/8:F~NPT:3/8:F;148.07;1
+SS-6C-MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;77.88;1
+SS-6C-MM-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;77.88;10
+SS-8C-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;166.45;10
+SS-8C2-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;160.95;25
+SS-8C4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;160.95;1
+SS-8C4-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;160.95;10
+SS-8C-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;;
+SS-8CP2-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;;
+SS-8CP2-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;124.18;25
+SS-8CP2-RT-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/2:M~RT:1/2:M;124.18;1
+SS-8CP5-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:F;124.18;1
+SS-CHF4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;88.45;6000
+SS-CHF6-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:3/8:F~NPT:3/8:F;132.87;5300
+SS-CHF8-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;;
+SS-CHF8-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;149.53;4900
+SS-CHM2-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/8:M~NPT:1/8:M;;6000
+SS-CHM4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;88.45;6000
+SS-CHM4-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:M~NPT:1/4:M;88.45;6000
+SS-CHM4RT-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;RT:1/4:M~RT:1/4:M;88.45;6000
+SS-CHM8-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;149.53;6000
+SS-CHS10MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:10 mm:F~TF:10 mm:F;;
+SS-CHS12MM-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;;
+SS-CHS12MM-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:12 mm:F~TF:12 mm:F;154.74;6000
+SS-CHS2-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;105.08;6000
+SS-CHS2-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;105.08;6000
+SS-CHS4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;91.64;6000
+SS-CHS4-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;91.64;6000
+SS-CHS4-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;91.64;6000
+SS-CHS4-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;215.49;6000
+SS-CHS6-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;;
+SS-CHS6-100;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;137.5;6000
+SS-CHS6-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;137.5;6000
+SS-CHS6-BU-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;139.97;6000
+SS-CHS6MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;91.64;6000
+SS-CHS6MM-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;91.64;6000
+SS-CHS8-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;154.74;6000
+SS-CHS8-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;154.74;6000
+SS-CHS8-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;154.74;6000
+SS-CHS8-BU-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;157.21;6000
+SS-CHS8-EP-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;;
+SS-CHS8MM-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:8 mm:F~TF:8 mm:F;137.5;6000
+SS-2C-KZ-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;159.73;10
+SS-2C-KZ-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;159.73;1
+SS-4C-KZ-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;145.44;10
+SS-CHS4-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;;
+SS-8C-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/2 in:F~TF:1/2 in:F;166.45;1
+SS-8CP2-KZ-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:M~NPT:1/2:M;236.21;10
+SS-8CP4-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/2:F~NPT:1/2:F;124.18;1
+SS-CHF4-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;NPT:1/4:F~NPT:1/4:F;;
+SS-CHS4-1-SC11;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;114.64;6000
+SS-CHS4-5;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/4 in:F~TF:1/4 in:F;91.64;6000
+SS-CHS6-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;137.5;6000
+SS-CHS6-10;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;137.5;6000
+SS-CHS6-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~TF:3/8 in:F;137.5;6000
+SS-CHS6M8-BU-1;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:3/8 in:F~NPT:1/2:M;159.36;6000
+SS-CHS6MM-25;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:6 mm:F~TF:6 mm:F;91.64;6000
+SS-CHS2-KZ-1/3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Fixed Pressure;TF:1/8 in:F~TF:1/8 in:F;;
+SS-4CPA2-150;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:M~NPT:1/4:M;66.59;350
+SS-4CPA2-350;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:M~NPT:1/4:M;66.59;600
+SS-4CPA2-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:M~NPT:1/4:M;66.59;150
+SS-4CPA2-RT-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;RT:1/4:M~RT:1/4:M;66.59;50
+SS-4CPA2-RT-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;RT:1/4:M~RT:1/4:M;66.59;150
+SS-4CPA4-150;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:F~NPT:1/4:F;66.59;350
+SS-4CPA4-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:F~NPT:1/4:F;66.59;50
+SS-4CPA4-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:F~NPT:1/4:F;66.59;150
+SS-6CA-MM-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:6 mm:F~TF:6 mm:F;105.66;50
+SS-8CA-MM-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:8 mm:F~TF:8 mm:F;125.19;50
+SS-8CPA2-150;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/2:M~NPT:1/2:M;183.68;350
+SS-8CPA2-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/2:M~NPT:1/2:M;183.68;50
+SS-8CPA2-350;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/2:M~NPT:1/2:M;183.68;600
+SS-4CA-150;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:1/4 in:F~TF:1/4 in:F;105.66;350
+SS-4CA-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:1/4 in:F~TF:1/4 in:F;105.66;50
+SS-4CA-350;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:1/4 in:F~TF:1/4 in:F;105.66;600
+SS-4CA-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:1/4 in:F~TF:1/4 in:F;105.66;150
+SS-4CA-KZ-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;TF:1/4 in:F~TF:1/4 in:F;161.25;50
+SS-4CPA2-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/4:M~NPT:1/4:M;66.59;50
+SS-8CPA2-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/2:M~NPT:1/2:M;183.68;150
+SS-8CPA2-DR-50;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;NPT:1/2:M~NPT:1/2:M;198.58;150
+SS-8CPA2-RT-3;check;Check Valves — Poppet Check Valves, C, CP, CH Series — Adjustable Pressure;RT:1/2:M~RT:1/2:M;183.68;50
+SS-42GXF2-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/8:F~NPT:1/8:F;251.21;
+SS-41GXHLS2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/8 in:F~TF:1/8 in:F;177.62;
+SS-41GXS1;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/16 in:F~TF:1/16 in:F;158.21;
+SS-41GXS2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/8 in:F~TF:1/8 in:F;147.38;
+SS-41GXS2-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/8 in:F~TF:1/8 in:F;177.62;
+SS-41GXS2-51S;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/8 in:F~TF:1/8 in:F;578.52;
+SS-41GXS3MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:3 mm:F~TF:3 mm:F;147.38;
+SS-42GXF2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/8:F~NPT:1/8:F;143.14;
+SS-42GXLS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;172.08;
+SS-42GXS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;141.87;
+SS-42GXS4-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;172.08;
+SS-42GXS4-51S;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;573;
+SS-42GXS4-51SDM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;896.31;
+SS-42GXS4-SG;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;213.92;
+SS-42GXS6MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:6 mm:F~TF:6 mm:F;141.87;
+SS-43GXF4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/4:F~NPT:1/4:F;173.68;
+SS-43GXF4RT;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;RT:1/4:F~RT:1/4:F;173.68;
+SS-43GXLF4-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/4:F~NPT:1/4:F;266.32;
+SS-43GXLS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;214.21;
+SS-43GXS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;183.96;
+SS-43GXS4-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;214.21;
+SS-43GXS4-51S;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;615.12;
+SS-43GXS4-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;246.18;
+SS-43GXS4-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/4 in:F~TF:1/4 in:F;206.67;
+SS-43GXS6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:3/8 in:F~TF:3/8 in:F;255.3;
+SS-43GXS6MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:6 mm:F~TF:6 mm:F;183.96;
+SS-43GXS8MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:8 mm:F~TF:8 mm:F;231.72;
+SS-44XF4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/4:F~NPT:1/4:F;284.55;
+SS-44XF6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:3/8:F~NPT:3/8:F;277.18;
+SS-44XS10MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:10 mm:F~TF:10 mm:F;293.52;
+SS-44XS6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:3/8 in:F~TF:3/8 in:F;293.52;
+SS-44XTS6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:3/8 in:F~TF:3/8 in:F;354.02;
+SS-45XF8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/2:F~NPT:1/2:F;391.8;
+SS-45XS12MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:12 mm:F~TF:12 mm:F;417;
+SS-45XS8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/2 in:F~TF:1/2 in:F;417;
+SS-45XTS8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;TF:1/2 in:F~TF:1/2 in:F;477.5;
+SS-43GXF4-51S;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 3-Way Switching;NPT:1/4:F~NPT:1/4:F;604.99;
+SS-43ZF2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 5-Way Switching;NPT:1/8:F~NPT:1/8:F;248.07;
+SS-43ZF2-049;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 5-Way Switching;NPT:1/8:F~NPT:1/8:F;335.92;
+SS-45ZF8-ND;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 5-Way Switching;NPT:1/2:F~NPT:1/2:F;588.79;
+SS-43Z6FS2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 7-Way Switching;TF:1/8 in:F~TF:1/8 in:F;860.43;
+SS-41GS2-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:1/8 in:F~TF:1/8 in:F;154.15;
+SS-42GS4-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:1/4 in:F~TF:1/4 in:F;150.38;
+SS-42GS6MM-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:6 mm:F~TF:6 mm:F;150.38;
+SS-43GF4-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;NPT:1/4:F~NPT:1/4:F;166.88;
+SS-43GM4-S4-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;NPT:1/4:M~TF:1/4 in:F;170.35;
+SS-43GS4-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:1/4 in:F~TF:1/4 in:F;173.68;
+SS-43GS6-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:3/8 in:F~TF:3/8 in:F;179.78;
+SS-43GS6MM-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:6 mm:F~TF:6 mm:F;173.68;
+SS-44S6-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:3/8 in:F~TF:3/8 in:F;289.76;
+SS-45S8-A;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Angle Pattern;TF:1/2 in:F~TF:1/2 in:F;436.37;
+SS-41GS1;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/16 in:F~TF:1/16 in:F;131;
+SS-41GS2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/8 in:F~TF:1/8 in:F;123.75;
+SS-41GS3MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3 mm:F~TF:3 mm:F;123.75;
+SS-42GES4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;142.85;
+SS-42GS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;120.13;
+SS-42GS4-31C;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;551.43;
+SS-42GS4-LH;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;150.38;
+SS-42GS6MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;120.13;
+SS-42GS6MM-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;142.85;
+SS-43GF2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/8:F~NPT:1/8:F;139.51;
+SS-43GF4RT;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;RT:1/4:F~RT:1/4:F;139.97;
+SS-43GM4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/4:M~NPT:1/4:M;139.97;
+SS-43GM4-S4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/4:M~TF:1/4 in:F;143.44;
+SS-43GS10MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:10 mm:F~TF:10 mm:F;153;
+SS-43GS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;146.91;
+SS-43GS4-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;177.16;
+SS-43GS4-A15C3;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;555.33;
+SS-43GS4-K;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;164.99;
+SS-43GS4-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;179.47;
+SS-43GS4-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;169.48;
+SS-43GS6-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;183.24;
+SS-43GS6-K;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;171.09;
+SS-43GS6MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;146.91;
+SS-43GS6MM-31C;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;578.06;
+SS-43GS8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;201.47;
+SS-43GS8MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:8 mm:F~TF:8 mm:F;151.96;
+SS-44F6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:3/8:F~NPT:3/8:F;216.53;
+SS-44S10MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:10 mm:F~TF:10 mm:F;227.52;
+SS-44S6-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;272.82;
+SS-44S6-LLC;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;333.31;
+SS-45F8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/2:F~NPT:1/2:F;328.11;
+SS-45TS12MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:12 mm:F~TF:12 mm:F;405.42;
+SS-45F8-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/2:F~NPT:1/2:F;434.07;
+SS-45S12MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:12 mm:F~TF:12 mm:F;344.95;
+SS-45S8-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;405.42;
+SS-45S8-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;450.85;
+SS-45TF8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/2:F~NPT:1/2:F;388.63;
+SS-42GS4-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;150.38;
+SS-42GS4-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;142.85;
+SS-42GS6MM-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;150.38;
+SS-43GF4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/4:F~NPT:1/4:F;139.97;
+SS-43GM4-F4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/4:M~NPT:1/4:F;139.97;
+SS-43GS12MM;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:12 mm:F~TF:12 mm:F;201.47;
+SS-43GS4-12457;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;320.86;
+SS-43GS4-31C;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;578.06;
+SS-41GS2-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/8 in:F~TF:1/8 in:F;154.15;
+SS-42GF2;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/8:F~NPT:1/8:F;121;
+SS-43GS6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;153;
+SS-43GS6-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;185.57;
+SS-43GS6MM-1466;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;177.16;
+SS-43GS6-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;175.71;
+SS-43GS8-LL;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;234.19;
+SS-43GVS4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;171.09;
+SS-44F4;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;NPT:1/4:F~NPT:1/4:F;221.58;
+SS-44F6RT;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;RT:3/8:F~RT:3/8:F;216.53;
+SS-44S6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;227.52;
+SS-44TS6;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:3/8 in:F~TF:3/8 in:F;288.02;
+SS-45F8RT;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;RT:1/2:F~RT:1/2:F;328.11;
+SS-45S8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;344.95;
+SS-45S8-33C;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;889.69;
+SS-45S8-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;375.15;
+SS-45TS8;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;405.42;
+SS-45S8-SG;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;487.9;
+SS-42GS4-12457;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/4 in:F~TF:1/4 in:F;294.09;
+SS-43GS6MM-SC11;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;169.48;
+SS-43GS6MM-SHD;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:6 mm:F~TF:6 mm:F;199.87;
+SS-45TS8-K;ball;Ball and Quarter-Turn Plug Valves — One-Piece Instrumentation Ball Valves, 40G and 40 Series — 2-Way Straight Pattern;TF:1/2 in:F~TF:1/2 in:F;443.33;
+SS-RL3M4F4-RT;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;RT:1/4:M~RT:1/4:F;280.2;RL3
+SS-RL3S4-SC11;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;331.6;RL3
+SS-RL3S6MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:6 mm:F~TF:6 mm:F;290.19;RL3
+SS-RL4M8F8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;NPT:1/2:M~NPT:1/2:F;460.98;RL4
+SS-RL4S12MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:12 mm:F~TF:12 mm:F;485.01;RL4
+SS-RL3S4;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;290.19;RL3
+SS-RL3M4-F4;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;280.35;RL3
+SS-RL3M4-S4;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;NPT:1/4:M~TF:1/4 in:F;291.64;RL3
+SS-RL3S4-EP;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;290.33;RL3
+SS-RL3S4-MO;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;345.35;RL3
+SS-RL3S8MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:8 mm:F~TF:8 mm:F;301.62;RL3
+SS-RL4M8S8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;NPT:1/2:M~TF:1/2 in:F;472.98;RL4
+SS-RL4S8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/2 in:F~TF:1/2 in:F;485.01;RL4
+SS-RL3S4-KZ-11602;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Low Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;836.64;RL3
+KVV11DE1;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Adjustable Relief Valve;NPT:1/4:M~NPT:1/4:F;166.74;KVV
+KVV11DI1;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Adjustable Relief Valve;NPT:1/4:M~NPT:1/4:F;161.83;KVV
+KVV11DG1;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — Adjustable Relief Valve;NPT:1/4:M~NPT:1/4:F;161.83;KVV
+SS-4R3A5-KZ;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;438.68;R3A
+SS-4R3A;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;245.63;R3A
+SS-4R3A1;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~TF:1/4 in:F;239.55;R3A
+SS-4R3A5;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;233.31;R3A
+SS-4R3A5-BU;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;233.31;R3A
+SS-4R3A5-EP;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;233.31;R3A
+SS-4R3A5-NE;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/4:M~NPT:1/4:F;233.31;R3A
+SS-4R3A5-RT;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;RT:1/4:M~RT:1/4:F;233.31;R3A
+SS-4R3A-BU;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;245.63;R3A
+SS-4R3A-EP;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;245.63;R3A
+SS-4R3A-KZ;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:1/4 in:F~TF:1/4 in:F;450.84;R3A
+SS-6R3A-MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:6 mm:F~TF:6 mm:F;245.63;R3A
+SS-8R3A-MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:8 mm:F~TF:8 mm:F;256.18;R3A
+SS-R4M8F8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/2:M~NPT:1/2:F;432.17;R4
+SS-R4M8S8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;NPT:1/2:M~TF:1/2 in:F;443.46;R4
+SS-R4S12MM;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:12 mm:F~TF:12 mm:F;454.76;R4
+SS-R4S8;relief;Relief Valves — Proportional Relief Valves, R3, R4, RL3, RL4 and KVV Series — High Pressure Relief Valve;TF:1/2 in:F~TF:1/2 in:F;454.76;R4
+KCY1DRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Dual Stage;NPT:1/4:F~NPT:1/4:F;869.4;0 to 25 psig (1.7 bar)
+KCY1ERF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Dual Stage;NPT:1/4:F~NPT:1/4:F;869.4;0 to 50 psig (3.4 bar)
+KCY1FRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Dual Stage;NPT:1/4:F~NPT:1/4:F;869.4;0 to 100 psig (6.8 bar)
+KCY1GRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Dual Stage;NPT:1/4:F~NPT:1/4:F;869.4;0 to 250 psig (17.2 bar)
+KPR1DFC412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 25 psig (1.7 bar)
+KPR1DRB412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 25 psig (1.7 bar)
+KPR1DRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 25 psig (1.7 bar)
+KPR1ERB412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 50 psig (3.4 bar)
+KPR1ERF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 50 psig (3.4 bar)
+KPR1FJA415A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 100 psig (6.8 bar)
+KPR1FJC412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 100 psig (6.8 bar)
+KPR1FJF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 100 psig (6.8 bar)
+KPR1FRA412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 100 psig (6.8 bar)
+KPR1FRB417A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;504.4;0 to 100 psig (6.8 bar)
+KPR1FRB417A30000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;504.4;0 to 100 psig (6.8 bar)
+KPR1FRC412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 100 psig (6.8 bar)
+KPR1FRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 100 psig (6.8 bar)
+KPR1GJF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 250 psig (17.2 bar)
+KPR1GRA412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 250 psig (17.2 bar)
+KPR1GRB412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 250 psig (17.2 bar)
+KPR1GRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 250 psig (17.2 bar)
+KPR1JRA412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;458.8;0 to 500 psig (34.4 bar)
+KPR1JRF412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;481.66;0 to 500 psig (34.4 bar)
+KPR1JRE412A20000;reg;Pressure-Reducing Regulators, Spring-Loaded — Single Stage;NPT:1/4:F~NPT:1/4:F;445.44;0 to 500 psig (34.4 bar)
+SS-4F-T7-2;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TA:1/4 in:M;104.8;2
+SS-4F-T7-7;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TA:1/4 in:M;104.8;7
+SS-6F-05;filter;Particulate Filters — Inline Filters;TF:3/8 in:F~TF:3/8 in:F;166.03;0.5
+SS-6F-15;filter;Particulate Filters — Inline Filters;TF:3/8 in:F~TF:3/8 in:F;166.03;15
+SS-6F-60;filter;Particulate Filters — Inline Filters;TF:3/8 in:F~TF:3/8 in:F;166.03;60
+SS-6F-7;filter;Particulate Filters — Inline Filters;TF:3/8 in:F~TF:3/8 in:F;166.03;7
+SS-6F-MM-05;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;0.5
+SS-6F-MM-15;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;15
+SS-6F-MM-2;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;2
+SS-6F-MM-60;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;60
+SS-6F-MM-7;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;7
+SS-6F-MM-90;filter;Particulate Filters — Inline Filters;TF:6 mm:F~TF:6 mm:F;103.65;90
+SS-8F-05;filter;Particulate Filters — Inline Filters;TF:1/2 in:F~TF:1/2 in:F;188.44;0.5
+SS-8F-140;filter;Particulate Filters — Inline Filters;TF:1/2 in:F~TF:1/2 in:F;232.44;140
+SS-8F-40;filter;Particulate Filters — Inline Filters;TF:1/2 in:F~TF:1/2 in:F;232.44;40
+SS-8F-60;filter;Particulate Filters — Inline Filters;TF:1/2 in:F~TF:1/2 in:F;188.44;60
+SS-8F-7;filter;Particulate Filters — Inline Filters;TF:1/2 in:F~TF:1/2 in:F;188.44;7
+SS-2F-05;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TF:1/8 in:F;97.7;0.5
+SS-2F-15;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TF:1/8 in:F;97.7;15
+SS-2F-2;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TF:1/8 in:F;97.7;2
+SS-2F-60;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TF:1/8 in:F;97.7;60
+SS-2F-7;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TF:1/8 in:F;97.7;7
+SS-2F-T7-7;filter;Particulate Filters — Inline Filters;TF:1/8 in:F~TA:1/8 in:M;105.66;7
+SS-3F-MM-2;filter;Particulate Filters — Inline Filters;TF:3 mm:F~TF:3 mm:F;97.7;2
+SS-4F-05;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;0.5
+SS-4F-140;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;127.09;140
+SS-4F-15;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;15
+SS-4F-2;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;2
+SS-4F2-60;filter;Particulate Filters — Inline Filters;NPT:1/4:M~NPT:1/4:M;103.65;60
+SS-4F-40;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;127.09;40
+SS-4F4-7;filter;Particulate Filters — Inline Filters;NPT:1/4:F~NPT:1/4:F;103.65;7
+SS-4F4-90;filter;Particulate Filters — Inline Filters;NPT:1/4:F~NPT:1/4:F;103.65;90
+SS-4F-60;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;60
+SS-4F-7;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;7
+SS-4F-90;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TF:1/4 in:F;103.65;90
+SS-4F-T7-15;filter;Particulate Filters — Inline Filters;TF:1/4 in:F~TA:1/4 in:M;104.8;15
+SS-6FW-MM-15;filter;Particulate Filters — Inline Welded Filters;TF:6 mm:F~TF:6 mm:F;101.18;15
+SS-6FW-MM-2;filter;Particulate Filters — Inline Welded Filters;TF:6 mm:F~TF:6 mm:F;155.59;2
+SS-6FW-MM-7;filter;Particulate Filters — Inline Welded Filters;TF:6 mm:F~TF:6 mm:F;122.73;7
+SS-6FWS-MM-05;filter;Particulate Filters — Inline Welded Filters;TF:6 mm:F~TF:6 mm:F;119.55;0.5
+SS-4FW-15;filter;Particulate Filters — Inline Welded Filters;TF:1/4 in:F~TF:1/4 in:F;101.18;15
+SS-4FW-2;filter;Particulate Filters — Inline Welded Filters;TF:1/4 in:F~TF:1/4 in:F;155.6;2
+SS-4FW2-7;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:M~NPT:1/4:M;122.75;7
+SS-4FW4-15;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:F~NPT:1/4:F;101.18;15
+SS-4FW4-2;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:F~NPT:1/4:F;155.6;2
+SS-4FW4-7;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:F~NPT:1/4:F;122.75;7
+SS-4FW5-15;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:M~NPT:1/4:F;101.18;15
+SS-4FW5-2;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:M~NPT:1/4:F;155.6;2
+SS-4FW5-7;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:M~NPT:1/4:F;122.75;7
+SS-4FW-7;filter;Particulate Filters — Inline Welded Filters;TF:1/4 in:F~TF:1/4 in:F;122.75;7
+SS-4FWS-05;filter;Particulate Filters — Inline Welded Filters;TF:1/4 in:F~TF:1/4 in:F;119.7;0.5
+SS-4FW2-2;filter;Particulate Filters — Inline Welded Filters;NPT:1/4:M~NPT:1/4:M;155.6;2
+SS-4TF-05-SC11;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;184.67;0.5
+SS-4TF-140;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;176.42;140
+SS-4TF-15;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;15
+SS-4TF-2;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;2
+SS-4TF-230;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;176.42;230
+SS-4TF2-60;filter;Particulate Filters — Tee-Type Filters;NPT:1/4:M~NPT:1/4:M~NPT:1/4:M;167.74;60
+SS-4TF2-7;filter;Particulate Filters — Tee-Type Filters;NPT:1/4:M~NPT:1/4:M~NPT:1/4:M;167.74;7
+SS-4TF-40;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;176.42;40
+SS-4TF4-140;filter;Particulate Filters — Tee-Type Filters;NPT:1/4:F~NPT:1/4:F~NPT:1/4:F;184.67;140
+SS-4TF4-15;filter;Particulate Filters — Tee-Type Filters;NPT:1/4:F~NPT:1/4:F~NPT:1/4:F;166.3;15
+SS-4TF-440;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;176.42;440
+SS-4TF4-7;filter;Particulate Filters — Tee-Type Filters;NPT:1/4:F~NPT:1/4:F~NPT:1/4:F;166.3;7
+SS-4TF-60;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;60
+SS-4TF-7;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;7
+SS-4TF-90;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;90
+SS-6TF-140;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;247.79;140
+SS-6TF-15;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;216.38;15
+SS-6TF-2;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;216.38;2
+SS-6TF-230;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;247.79;230
+SS-6TF-40;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;247.79;40
+SS-6TF-440;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;247.79;440
+SS-6TF-60;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;216.38;60
+SS-6TF-7;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;216.38;7
+SS-6TF-90;filter;Particulate Filters — Tee-Type Filters;TF:3/8 in:F~TF:3/8 in:F~TF:3/8 in:F;216.38;90
+SS-12TF-MM-40;filter;Particulate Filters — Tee-Type Filters;TF:12 mm:F~TF:12 mm:F~TF:12 mm:F;254.9;40
+SS-12TF-MM-440;filter;Particulate Filters — Tee-Type Filters;TF:12 mm:F~TF:12 mm:F~TF:12 mm:F;254.9;440
+SS-12TF-MM-60;filter;Particulate Filters — Tee-Type Filters;TF:12 mm:F~TF:12 mm:F~TF:12 mm:F;223.48;60
+SS-12TF-MM-7;filter;Particulate Filters — Tee-Type Filters;TF:12 mm:F~TF:12 mm:F~TF:12 mm:F;223.48;7
+SS-2TF-05;filter;Particulate Filters — Tee-Type Filters;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;165.27;0.5
+SS-2TF-15;filter;Particulate Filters — Tee-Type Filters;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;165.27;15
+SS-2TF-2;filter;Particulate Filters — Tee-Type Filters;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;165.27;2
+SS-2TF-7;filter;Particulate Filters — Tee-Type Filters;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;165.27;7
+SS-4TF-05;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;158.06;0.5
+SS-8TF-60;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;60
+SS-8TF-7;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;7
+SS-8TF-90;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;90
+SS-6TF-MM-05;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;158.06;0.5
+SS-6TF-MM-15;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;158.06;15
+SS-6TF-MM-2;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;226.61;2
+SS-6TF-MM-40;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;176.42;40
+SS-6TF-MM-60;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;158.06;60
+SS-6TF-MM-7;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;158.06;7
+SS-6TF-MM-90;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;158.06;90
+SS-8TF-05;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;0.5
+SS-8TF-140;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;254.9;140
+SS-8TF-15;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;15
+SS-8TF-2;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;223.48;2
+SS-8TF-230;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;254.9;230
+SS-8TF2-40;filter;Particulate Filters — Tee-Type Filters;NPT:1/2:M~NPT:1/2:M~NPT:1/2:M;256.17;40
+SS-8TF2-60;filter;Particulate Filters — Tee-Type Filters;NPT:1/2:M~NPT:1/2:M~NPT:1/2:M;224.76;60
+SS-8TF-40;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;254.9;40
+SS-8TF-440;filter;Particulate Filters — Tee-Type Filters;TF:1/2 in:F~TF:1/2 in:F~TF:1/2 in:F;254.9;440
+SS-4TF-F3-7;filter;Particulate Filters — Tee-Type Filters;TF:1/4 in:F~TF:1/4 in:F~TF:1/4 in:F;203.94;7
+SS-2TF-40;filter;Particulate Filters — Tee-Type Filters;TF:1/8 in:F~TF:1/8 in:F~TF:1/8 in:F;183.79;40
+SS-6TF-MM-140;filter;Particulate Filters — Tee-Type Filters;TF:6 mm:F~TF:6 mm:F~TF:6 mm:F;176.42;140
+SS-8TF-MM-15;filter;Particulate Filters — Tee-Type Filters;TF:8 mm:F~TF:8 mm:F~TF:8 mm:F;208.7;15
+SS-200-1-0157;fit;Straights;TF:1/8 in:F~UNF:10-32:M;21.86;
+SS-400-1-0256;fit;Straights;TF:1/4 in:F~UNF:10-32:M;28.52;
