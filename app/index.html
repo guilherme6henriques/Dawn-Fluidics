@@ -968,11 +968,11 @@ $('#saved').addEventListener('click',ev=>{ const b=ev.target.closest('button[dat
 });
 
 // export / import: portable files, also how lines move between computers or from a local copy to the hosted one
-function download(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+async function download(name,text){ const dl=await window.claude?.use?.('downloads').catch(()=>null); if(dl){ await dl.save({filename:name,data:text}); return; } const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
 $('#exportBtn').onclick=()=>{ const cur={id:CUR.id||'unsaved',name:CUR.name,saved:Date.now(),n:line.length,v:SCHEMA,app:APP_VERSION,line:JSON.stringify(line),cond:JSON.stringify(COND)};
   const all=[...SAVED]; if(!CUR.id||dirty())all.unshift(cur);
   const f={format:'gas-line-fitter',v:SCHEMA,app:APP_VERSION,exported:new Date().toISOString(),lines:all};
-  try{ download('gas-lines-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(f,null,1)); $('#xState').textContent=all.length+' line'+(all.length===1?'':'s')+' exported.'; }catch(e){ $('#xState').textContent='The download was blocked here.'; } };
+  download('gas-lines-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(f,null,1)).then(()=>{ $('#xState').textContent=all.length+' line'+(all.length===1?'':'s')+' exported.'; },()=>{ $('#xState').textContent='The file was not saved.'; }); };
 $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=async ev=>{ const f=ev.target.files[0]; ev.target.value=''; if(!f)return;
   try{ const j=JSON.parse(await f.text()); const L=Array.isArray(j)?j:Array.isArray(j.lines)?j.lines:[j]; let n=0;
