@@ -36,5 +36,4 @@ Prices were read on 3 Dec 2026 from products.swagelok.com while signed in to Swa
 Pressure ratings and oxygen cleaning are not checked; R3A/R4 spring kits are added per chosen window and should be dropped if the valve ships with that spring.
 
 ## Changes
-- **V1.1** – Gaskets for male ISO parallel (RS) ends are added to the parts list automatically (FKM, Buna or all-metal, under Solver settings; saved with the line). "R tapered male into G parallel female" is now off by default, so a G port gets an RS fitting and its gasket. Saved lines from V1.0 load unchanged.
-- **V1.0** – Introduction tab and guided tour, Dawn logo, pressure along the line, versioned saves with Export/Import.
+See [CHANGELOG.md](CHANGELOG.md) for every version, the save-format history and how to release a new version.
