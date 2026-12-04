@@ -73,8 +73,21 @@ def num(s):
         return None
 
 
+# Gaskets for male ISO parallel (RS) ends: Swagelok product pages, Swagelok Nederland web prices, 4 Dec 2026
+GASKETS = [
+    ('SS-2-RS-2V', '1/8', 'V', 9.41), ('SS-4-RS-2V', '1/4', 'V', 13.32), ('SS-6-RS-2V', '3/8', 'V', 14.04), ('SS-8-RS-2V', '1/2', 'V', 15.92),
+    ('SS-2-RS-2B', '1/8', 'B', 21.80), ('SS-4-RS-2B', '1/4', 'B', 13.04), ('SS-6-RS-2B', '3/8', 'B', 22.62), ('SS-8-RS-2B', '1/2', 'B', 14.35),
+    ('304L-2-RSNB-2', '1/8', 'M', 12.32), ('304L-4-RSNB-2', '1/4', 'M', 14.19),
+]
+RING = {'V': 'fluorocarbon FKM inner ring', 'B': 'Buna inner ring', 'M': 'all-metal, 304L'}
+
+
 def main():
     cat = json.load(open(CAT))
+    cat['parts'] = [p for p in cat['parts'] if p['k'] != 'gasket']
+    for pn, sz, ring, pr in GASKETS:
+        cat['parts'].append({'p': pn, 'k': 'gasket', 'g': 'Gaskets', 'e': [], 'pr': pr,
+                             't': 'Gasket for %s male ISO parallel (RS) thread, %s' % (sz, RING[ring]), 'x': {'size': sz, 'ring': ring}})
     specs = {}
     for ln in open(SPECS):
         f = ln.rstrip('\n').split(';')

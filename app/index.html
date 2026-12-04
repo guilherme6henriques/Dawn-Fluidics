@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gas Line Fitter V1.0</title>
+<title>Gas Line Fitter V1.1</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -163,7 +163,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <aside class="side" aria-label="Lines">
   <div class="brand">
     <div id="logo" class="logo"><img src="dawn-logo-dark.png" alt="Dawn Aerospace" width="150" height="181"></div>
-    <div class="appname">Gas Line Fitter<span class="ver">V1.0</span></div>
+    <div class="appname">Gas Line Fitter<span class="ver">V1.1</span></div>
     <div class="appsub">Swagelok fluid lines, fewest fittings</div>
   </div>
   <div class="sec" id="sideLine">
@@ -222,7 +222,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <section class="band">
   <div class="head">
     <div>
-      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.0</span></h1>
+      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.1</span></h1>
       <p class="sub">Place the components in flow order with their real port threads. The fewest Swagelok fittings and tube runs that join them are worked out from the catalogue, cheapest first when the count ties.</p>
     </div>
     <div class="kpi" id="kpi"><div class="k y"><b>…</b><span>loading catalogue</span></div></div>
@@ -244,7 +244,8 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
         <div class="row"><label>Tube sizes</label><div class="chk" id="tubes"></div></div>
         <div class="row"><label for="tubeCost">Tube run</label><input id="tubeCost" type="number" min="0" step="1" value="15" style="width:90px"> <span class="note">€ allowance per run (316 seamless)</span></div>
         <div class="row"><label>Options</label><div class="chk">
-          <label><input type="checkbox" id="optR" checked> R (tapered) male into Rp/G parallel female</label>
+          <label><input type="checkbox" id="optR"> R (tapered) male into Rp/G parallel female (off: a G port takes an RS fitting with a gasket)</label>
+          <label>Gasket for RS (parallel thread) ends <select id="cGasket"><option value="V">stainless, FKM inner ring (SS-…-RS-2V)</option><option value="B">stainless, Buna inner ring (SS-…-RS-2B)</option><option value="M">all-metal 304L (304L-…-RSNB-2), 1/8 and 1/4 only</option></select></label>
           <label><input type="checkbox" id="optEl"> allow elbows and bulkheads</label>
           <label><input type="checkbox" id="optNoPrice" checked> allow parts with no web price</label>
           <label><input type="checkbox" id="optThr" checked> prefer tube-fitting joints over pipe threads (a thread joint counts as 0.4 part)</label>
@@ -514,6 +515,10 @@ function renderList(){
   </div>`).join('');
 }
 let LAST={}, LASTTEE={};
+const GSZ={'1/8':'2','1/4':'4','3/8':'6','1/2':'8'};
+// a male ISO parallel (RS) end seals on a gasket, not on the thread: add one per such part
+function gasketFor(p){ const e=p&&p.e&&p.e.find(e=>e.f==='RP'&&e.g==='M'); if(!e||!GSZ[e.s])return null; const n=GSZ[e.s], g=COND.gasket||'V';
+  return byPn(g==='M'?'304L-'+n+'-RSNB-2':'SS-'+n+'-RS-2'+g)||byPn('SS-'+n+'-RS-2V')||null; }
 function renderAll(){
   save();
   const r=solve();
@@ -532,21 +537,25 @@ function renderAll(){
     if(n.op.branch)joints+=n.op.branch.length+1;
   });
   gaps.forEach(g=>{ g.items.forEach(it=>{ if(it.tube)tubes++; else addP(it.p,'between '+g.from+' and '+g.to); }); joints+=g.items.length+1; });
+  const gks=[]; r.chain.forEach((n,i)=>{ const used=[...(n.gap?n.gap.items:[]),...n.op.items,...(n.op.branch||[])].filter(it=>it.p);
+    used.forEach(it=>{ const k=gasketFor(it.p); if(k){addP(k,'gasket for '+it.p.p); gks.push({p:it.p,k});} }); });
   const springs=[];
   line.forEach(c=>{ const p=c.t==='pick'&&byPn(c.part||LAST[c.id]); if(!p||p.k!=='relief'||!['R3A','R4'].includes(p.x.series))return;
     const w=c.flt&&c.flt.win; const kit=w&&PARTS.find(k=>k.k==='spring'&&k.x.series===p.x.series&&k.x.win===w);
     if(kit){addP(kit,'spring for '+c.n);springs.push({c,kit});} else springs.push({c,kit:null,p}); });
+  const gkRow=p=>{const k=gasketFor(p); return k?`<tr><td>${link(k)}</td><td>${esc('+ '+k.t)}</td><td class="num">${eur(k.pr)}</td></tr>`:'';};
   for(const a of agg.values()){ if(!a.why.has(a.p.k&&a.p.k!=='fit'?'':'_'))parts+=a.p.k==='fit'?a.q:0; eurSum+=(a.p.pr??0)*a.q; if(a.p.pr==null)nop++; }
   const fit=[...agg.values()].filter(a=>a.p.k==='fit').reduce((s,a)=>s+a.q,0);
   $('#kpi').innerHTML=`<div class="k y"><b>${fit+tubes}</b><span>fittings + tube runs</span></div><div class="k"><b>${joints}</b><span>joints</span></div><div class="k"><b>${eur(eurSum)}</b><span>Swagelok parts, net${nop?' (+'+nop+' unpriced)':''}</span></div>`;
   const link=p=>`<a href="https://products.swagelok.com/en/c/x/p/${encodeURIComponent(p.p)}" target="_blank" rel="noopener">${esc(p.p)}</a>`;
   let h='';
-  h+=gaps.map(g=>`<div class="gap">${esc(g.from)} → ${esc(g.to)}</div>`+(g.items.length?`<table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${g.items.map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD 316 seamless, cut to length</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc(it.p.t||it.p.g)}</td><td class="num">${eur(it.p.pr)}</td></tr>`).join('')}</tbody></table>`:`<p class="note">Direct: the ports mate, nothing needed.</p>`)).join('');
+  h+=gaps.map(g=>`<div class="gap">${esc(g.from)} → ${esc(g.to)}</div>`+(g.items.length?`<table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${g.items.map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD 316 seamless, cut to length</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc(it.p.t||it.p.g)}</td><td class="num">${eur(it.p.pr)}</td></tr>`+gkRow(it.p)).join('')}</tbody></table>`:`<p class="note">Direct: the ports mate, nothing needed.</p>`)).join('');
   const brs=r.chain.map((n,i)=>n.op.branch?{c:line[i],n}:null).filter(Boolean);
-  h+=brs.map(b=>`<div class="gap">Branch: ${esc(b.c.n)} on a tee</div><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${[...b.n.op.items,...b.n.op.branch].map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc((it.tee?'Tee · ':it.comp?'Component · ':'')+(it.p.t||it.p.g))}</td><td class="num">${eur(it.p.pr)}</td></tr>`).join('')}</tbody></table>`).join('');
+  h+=brs.map(b=>`<div class="gap">Branch: ${esc(b.c.n)} on a tee</div><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${[...b.n.op.items,...b.n.op.branch].map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc((it.tee?'Tee · ':it.comp?'Component · ':'')+(it.p.t||it.p.g))}</td><td class="num">${eur(it.p.pr)}</td></tr>`+gkRow(it.p)).join('')}</tbody></table>`).join('');
+  if(gks.length)h+=`<p class="note">${gks.length} gasket${gks.length>1?'s':''} added for male ISO parallel (RS) ends: they seal on the gasket against a flat spot face, not on the thread. Gasket type is set under Solver settings.</p>`;
   if(springs.length)h+=`<div class="gap">Relief springs</div>`+springs.map(x=>x.kit?`<p class="note">${esc(x.c.n)}: spring kit <b>${esc(x.kit.p)}</b> (${esc(x.kit.t)}, ${eur(x.kit.pr)}) added to the order list for the chosen window; drop it if the valve is delivered with that spring.</p>`:`<p class="warn">${esc(x.c.n)}: ${esc(x.p.p)} needs a spring kit; pick a set-pressure window to add it.</p>`).join('');
   const picks=r.chain.map((n,i)=>line[i].t==='pick'&&!line[i].branch?{c:line[i],p:n.op.items[0].p}:null).filter(Boolean);
-  if(picks.length)h+=`<div class="gap">Chosen components</div><table class="stack"><thead><tr><th>For</th><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${picks.map(x=>`<tr><td>${esc(x.c.n)}</td><td>${link(x.p)}</td><td>${esc(x.p.t||x.p.g)}</td><td class="num">${eur(x.p.pr)}</td></tr>`).join('')}</tbody></table>`;
+  if(picks.length)h+=`<div class="gap">Chosen components</div><table class="stack"><thead><tr><th>For</th><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${picks.map(x=>`<tr><td>${esc(x.c.n)}</td><td>${link(x.p)}</td><td>${esc(x.p.t||x.p.g)}</td><td class="num">${eur(x.p.pr)}</td></tr>`+gkRow(x.p)).join('')}</tbody></table>`;
   h+=`<details><summary>Order list (all Swagelok parts, summed)</summary><table class="stack"><thead><tr><th>Part</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr></thead><tbody>${[...agg.values()].map(a=>`<tr><td>${link(a.p)}</td><td class="num">${a.q}</td><td class="num">${eur(a.p.pr)}</td><td class="num">${a.p.pr==null?'—':eur(a.p.pr*a.q)}</td></tr>`).join('')}</tbody></table><div class="row"><button id="copyBtn">Copy order list</button><span class="note" id="copyMsg"></span></div></details>`;
   $('#bom').innerHTML=h;
   const cb=$('#copyBtn'); if(cb)cb.onclick=()=>{const t=[...agg.values()].map(a=>a.p.p+'\t'+a.q).join('\n'); navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='Copied part numbers and quantities.',()=>$('#copyMsg').textContent='Copy was blocked; select the table instead.');};
@@ -569,7 +578,7 @@ const GASES={
   air:{l:'Air',M:28.96,Tc:132.5,Pc:37.86,w:0.035,mu:18.1,k:1.40}
 };
 const RU=8.314462, BAR=1e5, ATM=1.01325;
-const DEFCOND={v:1,gas:'N2O',T:20,inMode:'sat',pIn:50,flow:1,unit:'mg/s',pEnd:0.001,tubeL:0.5};
+const DEFCOND={v:1,gas:'N2O',T:20,inMode:'sat',pIn:50,flow:1,unit:'mg/s',pEnd:0.001,tubeL:0.5,gasket:'V'};
 let COND={...DEFCOND};
 function loadCond(){ try{ const c=JSON.parse(localStorage.getItem('glf-cond')||'null'); if(c&&typeof c==='object')COND={...DEFCOND,...c}; }catch(e){} }
 function saveCond(){ try{ localStorage.setItem('glf-cond',JSON.stringify(COND)); }catch(e){} }
@@ -871,7 +880,7 @@ function drawAdd(){
 function openBrowse(kind,onPick,comp){ D={m:'browse',kind:kind||'',q:'',size:'',sort:'price',onPick,comp:comp||null,match:!!comp}; drawBrowse(); }
 function drawBrowse(){
   const ks=D.onPick?[D.kind]:Object.keys(KL);
-  let L=PARTS.filter(p=>p.k!=='spring'&&(D.kind==='tee'?(p.k==='fit'&&p.e.length===3):(!D.kind||p.k===D.kind)));
+  let L=PARTS.filter(p=>p.k!=='spring'&&p.k!=='gasket'&&(D.kind==='tee'?(p.k==='fit'&&p.e.length===3):(!D.kind||p.k===D.kind)));
   if(D.comp&&D.match){ if(D.kind==='tee')L=L.filter(t=>teeOK(t,D.comp.teeStyle)); else { const ok=new Set(candidates(D.comp,opts()).map(p=>p.p)); L=L.filter(p=>ok.has(p.p)); } }
   const cur=D.comp&&(D.kind==='tee'?(D.comp.tee||LASTTEE[D.comp.id]):(D.comp.part||LAST[D.comp.id]));
   const sizes=[...new Set(L.flatMap(p=>p.e.map(e=>e.s)))].sort();
@@ -918,7 +927,7 @@ document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&D)closeDlg(); })
 let DB=null, UIDV=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
 // Saved-line format. Raise SCHEMA when the stored shape changes and teach migrate() the step;
 // older saves are upgraded when they are loaded, never rewritten behind the user's back.
-const APP_VERSION='1.0', SCHEMA=2;
+const APP_VERSION='1.1', SCHEMA=2;
 function migrateLine(arr,notes){
   const L=Array.isArray(arr)?arr:[]; let id=0;
   L.forEach(c=>{ if(!c||typeof c!=='object')return; if(!c.id)c.id=++id+1000; fixEnd(c.in); fixEnd(c.out);
@@ -992,7 +1001,8 @@ async function initStore(){
 
 
 // ---------- flow conditions form
-function condToForm(){ $('#cGas').value=COND.gas; $('#cT').value=COND.T; $('#cMode').value=COND.inMode; $('#pIn').value=COND.pIn; $('#cFlow').value=COND.flow; $('#cUnit').value=COND.unit; $('#cEnd').value=COND.pEnd; $('#cTubeL').value=COND.tubeL; }
+function condToForm(){ $('#cGasket').value=COND.gasket||'V'; $('#cGas').value=COND.gas; $('#cT').value=COND.T; $('#cMode').value=COND.inMode; $('#pIn').value=COND.pIn; $('#cFlow').value=COND.flow; $('#cUnit').value=COND.unit; $('#cEnd').value=COND.pEnd; $('#cTubeL').value=COND.tubeL; }
+$('#cGasket').addEventListener('change',()=>{ COND={...COND,gasket:$('#cGasket').value}; saveCond(); renderAll(); });
 $('#pinForm').addEventListener('change',()=>{ const n=(id,d)=>{const v=parseFloat($(id).value); return isFinite(v)?v:d;};
   COND={...COND,gas:$('#cGas').value,T:n('#cT',20),inMode:$('#cMode').value,pIn:n('#pIn',COND.pIn),flow:n('#cFlow',0),unit:$('#cUnit').value,pEnd:n('#cEnd',0.001),tubeL:n('#cTubeL',0.5)};
   saveCond(); renderAll(); });
@@ -1004,7 +1014,7 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
   const tubeSizes=[...new Set(PARTS.flatMap(p=>p.e.filter(e=>e.f==='TF').map(e=>e.s)))];
   const order=TUBE.filter(s=>tubeSizes.includes(s));
   $('#tubes').innerHTML=order.map(s=>`<label><input type="checkbox" value="${esc(s)}" ${['1/8 in','1/4 in','6 mm'].includes(s)?'checked':''}> ${esc(s)}</label>`).join('');
-  $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs.`;
+  $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring'&&p.k!=='gasket').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring'&&p.k!=='gasket').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs.`;
   load(); loadCur(); loadCond(); condToForm(); if(CUR.saved&&!CUR.saved.includes('|'))CUR.saved=lineJSON(); renderAll(); initStore();
   let tab='builder'; try{tab=localStorage.getItem('glf-tab')||(localStorage.getItem('glf-toured')?'builder':'intro');}catch(e){} showTab(tab);
 }).catch(e=>{$('#bom').innerHTML='<p class="warn">The catalogue file did not load.</p>';});
