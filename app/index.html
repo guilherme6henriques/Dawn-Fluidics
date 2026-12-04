@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gas Line Fitter V1.2</title>
+<title>Gas Line Fitter V1.3</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ h2{font-size:20px;margin:0 0 10px}
 .grip:focus-visible{outline:2px solid var(--acc)}
 .comp{transition:transform .15s ease}
 .comp.dragging{transition:none;position:relative;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:grabbing}
-.ch{flex-wrap:wrap}.ch .tag{font-size:13px;color:var(--mut);order:5;flex-basis:100%;padding-left:30px;margin-top:-6px}
+.ch{flex-wrap:wrap}button.mini{min-height:0;padding:1px 8px;font-size:12px;margin-left:6px}tr.gkoff td{color:var(--mut)}.ch .tag{font-size:13px;color:var(--mut);order:5;flex-basis:100%;padding-left:30px;margin-top:-6px}
 .ends{font-size:14px;color:var(--mut);margin-top:4px}
 button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:6px 10px}
 button{cursor:pointer;font-weight:600}
@@ -163,7 +163,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <aside class="side" aria-label="Lines">
   <div class="brand">
     <div id="logo" class="logo"><img src="dawn-logo-dark.png" alt="Dawn Aerospace" width="150" height="181"></div>
-    <div class="appname">Gas Line Fitter<span class="ver">V1.2</span></div>
+    <div class="appname">Gas Line Fitter<span class="ver">V1.3</span></div>
     <div class="appsub">Swagelok fluid lines, fewest fittings</div>
   </div>
   <div class="sec" id="sideLine">
@@ -222,7 +222,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <section class="band">
   <div class="head">
     <div>
-      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.2</span></h1>
+      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.3</span></h1>
       <p class="sub">Place the components in flow order with their real port threads. The fewest Swagelok fittings and tube runs that join them are worked out from the catalogue, cheapest first when the count ties.</p>
     </div>
     <div class="kpi" id="kpi"><div class="k y"><b>…</b><span>loading catalogue</span></div></div>
@@ -244,8 +244,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
         <div class="row"><label>Tube sizes</label><div class="chk" id="tubes"></div></div>
         <div class="row"><label for="tubeCost">Tube run</label><input id="tubeCost" type="number" min="0" step="1" value="15" style="width:90px"> <span class="note">€ allowance per run (316 seamless)</span></div>
         <div class="row"><label>Options</label><div class="chk">
-          <label><input type="checkbox" id="optR"> R (tapered) male into Rp/G parallel female (off: a G port takes an RS fitting with a gasket)</label>
-          <label>Gasket for RS (parallel thread) ends <select id="cGasket"><option value="V">stainless, FKM inner ring (SS-…-RS-2V)</option><option value="B">stainless, Buna inner ring (SS-…-RS-2B)</option><option value="M">all-metal 304L (304L-…-RSNB-2), 1/8 and 1/4 only</option></select></label>
+          <label>Gasket for fittings that seal on a gasket (ISO parallel thread, RS) <select id="cGasket"><option value="V">stainless, FKM inner ring (SS-…-RS-2V)</option><option value="B">stainless, Buna inner ring (SS-…-RS-2B)</option><option value="M">all-metal 304L (304L-…-RSNB-2), 1/8 and 1/4 only</option></select></label>
           <label><input type="checkbox" id="optEl"> allow elbows and bulkheads</label>
           <label><input type="checkbox" id="optNoPrice" checked> allow parts with no web price</label>
           <label><input type="checkbox" id="optThr" checked> prefer tube-fitting joints over pipe threads (a thread joint counts as 0.4 part)</label>
@@ -329,7 +328,7 @@ function reach(start,o){
     const go=(ne,nt,cost,item)=>{const nk=key(ne)+'#'+nt,nd=d+cost; if(!dist.has(nk)||nd<dist.get(nk)){dist.set(nk,nd);prev.set(nk,[k,item]);endOf.set(nk,[ne,nt]);depth.set(nk,depth.get(k)+1);q.push([nd,nk]);}};
     const tp=(e.f==='TF'||e.f==='TA')?0:o.thrPen;
     for(const p of partners(e,o)){
-      for(const [part,i] of (BYKEY.get(key(p))||[])){ if(!usable(part,o))continue; const other=part.e[1-i]; go(other,tf,W+price(part)+pen(part,o)+tp,{p:part}); }
+      for(const [part,i] of (BYKEY.get(key(p))||[])){ if(!usable(part,o))continue; const other=part.e[1-i]; go(other,tf,W+price(part)+pen(part,o)+tp,{p:part,up:i}); }
     }
     if(e.f==='TF'&&o.tubes.has(e.s)) go({f:'TA',s:e.s,g:'M'},1,W+o.tubeCost,{tube:e.s});
   }
@@ -401,7 +400,7 @@ function candidates(c,o){
 function options(c,o){
   if(c.t==='fixed')return[{in:c.in,out:c.out,c:0,items:[],label:c.n}];
   const L=c.part?[byPn(c.part)].filter(Boolean):candidates(c,o); const out=[];
-  for(const p of L){ out.push({in:p.e[0],out:p.e[1],c:price(p),items:[{p,comp:true}],label:p.p}); if(SYMK.has(p.k)&&key(p.e[0])!==key(p.e[1]))out.push({in:p.e[1],out:p.e[0],c:price(p),items:[{p,comp:true}],label:p.p}); }
+  for(const p of L){ out.push({in:p.e[0],out:p.e[1],c:price(p),items:[{p,comp:true,up:0}],label:p.p}); if(SYMK.has(p.k)&&key(p.e[0])!==key(p.e[1]))out.push({in:p.e[1],out:p.e[0],c:price(p),items:[{p,comp:true,up:1}],label:p.p}); }
   return out;
 }
 // branch: tee in the line, component on its branch
@@ -420,7 +419,7 @@ function teeOptions(c,o){
     let best=null;
     for(const b of br){ const pa=path(t.e[2],b.in,o); if(!pa)continue; const cc=pa.c+b.c; if(!best||cc<best.c)best={c:cc,items:[...pa.items,...b.items],lab:b.label}; }
     if(!best)continue;
-    for(const [i,j] of [[0,1],[1,0]]) out.push({in:t.e[i],out:t.e[j],c:W+price(t)+best.c,items:[{p:t,tee:true}],branch:best.items,label:best.lab});
+    for(const [i,j] of [[0,1],[1,0]]) out.push({in:t.e[i],out:t.e[j],c:W+price(t)+best.c,items:[{p:t,tee:true,up:i}],branch:best.items,label:best.lab});
   }
   return out;
 }
@@ -457,7 +456,7 @@ function solve(){
 }
 function opts(){
   const tubes=new Set([...document.querySelectorAll('#tubes input:checked')].map(i=>i.value));
-  return{tubes,tubeCost:+$('#tubeCost').value||0,optR:$('#optR').checked,optEl:$('#optEl').checked,optNoPrice:$('#optNoPrice').checked,thrPen:$('#optThr').checked?400:0};
+  return{tubes,tubeCost:+$('#tubeCost').value||0,optR:false,optEl:$('#optEl').checked,optNoPrice:$('#optNoPrice').checked,thrPen:$('#optThr').checked?400:0};
 }
 
 // ---------- render
@@ -519,6 +518,12 @@ const GSZ={'1/8':'2','1/4':'4','3/8':'6','1/2':'8'};
 // a male ISO parallel (RS) end seals on a gasket, not on the thread: add one per such part
 function gasketFor(p){ const e=p&&p.e&&p.e.find(e=>e.f==='RP'&&e.g==='M'); if(!e||!GSZ[e.s])return null; const n=GSZ[e.s], g=COND.gasket||'V';
   return byPn(g==='M'?'304L-'+n+'-RSNB-2':'SS-'+n+'-RS-2'+g)||byPn('SS-'+n+'-RS-2V')||null; }
+// where a gasket goes: on the side of the gasket-sealed end; ctx names the place so it can be left out there
+const gkKey=(ctx,it)=>ctx+':'+it.p.p;
+function gkOf(it,ctx){ if(!it||!it.p)return null; const k=gasketFor(it.p); if(!k)return null;
+  const e=it.p.e.find(e=>e.f==='RP'&&e.g==='M'); const side=(it.up!=null&&it.p.e[it.up]===e)?'up':'down';
+  const key=gkKey(ctx,it); return {k,side,key,off:(COND.noGk||[]).includes(key)}; }
+const gapCtx=i=>'g'+line[i-1].id+'-'+line[i].id, compCtx=i=>'c'+line[i].id;
 function renderAll(){
   save();
   const r=solve();
@@ -531,33 +536,37 @@ function renderAll(){
   const gaps=[];
   r.chain.forEach((n,i)=>{
     const c=line[i];
-    if(n.gap){ const dn=x=>x.branch?'tee for '+x.n:x.n; const g={from:dn(line[i-1]),to:dn(c),items:n.gap.items}; gaps.push(g); }
+    if(n.gap){ const dn=x=>x.branch?'tee for '+x.n:x.n; const g={from:dn(line[i-1]),to:dn(c),items:n.gap.items,ctx:gapCtx(i)}; gaps.push(g); }
     n.op.items.forEach(it=>{ if(it.p){addP(it.p, it.tee?'tee for '+c.n:c.n);} });
     (n.op.branch||[]).forEach(it=>{ if(it.p)addP(it.p,it.comp?c.n:'branch to '+c.n); else tubes++; });
     if(n.op.branch)joints+=n.op.branch.length+1;
   });
   gaps.forEach(g=>{ g.items.forEach(it=>{ if(it.tube)tubes++; else addP(it.p,'between '+g.from+' and '+g.to); }); joints+=g.items.length+1; });
-  const gks=[]; r.chain.forEach((n,i)=>{ const used=[...(n.gap?n.gap.items:[]),...n.op.items,...(n.op.branch||[])].filter(it=>it.p);
-    used.forEach(it=>{ const k=gasketFor(it.p); if(k){addP(k,'gasket for '+it.p.p); gks.push({p:it.p,k});} }); });
+  const gks=[]; r.chain.forEach((n,i)=>{ [[n.gap?n.gap.items:[],n.gap?gapCtx(i):''],[[...n.op.items,...(n.op.branch||[])],compCtx(i)]].forEach(([L,ctx])=>L.forEach(it=>{
+      const g=gkOf(it,ctx); if(!g)return; gks.push(g); if(!g.off)addP(g.k,'gasket for '+it.p.p); })); });
   const springs=[];
   line.forEach(c=>{ const p=c.t==='pick'&&byPn(c.part||LAST[c.id]); if(!p||p.k!=='relief'||!['R3A','R4'].includes(p.x.series))return;
     const w=c.flt&&c.flt.win; const kit=w&&PARTS.find(k=>k.k==='spring'&&k.x.series===p.x.series&&k.x.win===w);
     if(kit){addP(kit,'spring for '+c.n);springs.push({c,kit});} else springs.push({c,kit:null,p}); });
-  const gkRow=p=>{const k=gasketFor(p); return k?`<tr><td>${link(k)}</td><td>${esc('+ '+k.t)}</td><td class="num">${eur(k.pr)}</td></tr>`:'';};
+  const gkRow=(it,ctx,html)=>{ const g=gkOf(it,ctx); if(!g)return html;
+    const row=g.off?`<tr class="gkoff"><td>${esc(g.k.p)}</td><td>Gasket left out <button class="mini" data-gk="${esc(g.key)}">Put back</button></td><td class="num">—</td></tr>`
+      :`<tr><td>${link(g.k)}</td><td>${esc('Gasket for '+it.p.p+' ('+(g.side==='down'?'downstream':'upstream')+' side) · '+g.k.t)} <button class="mini" data-gk="${esc(g.key)}">Remove</button></td><td class="num">${eur(g.k.pr)}</td></tr>`;
+    return g.side==='up'?row+html:html+row; };
   for(const a of agg.values()){ if(!a.why.has(a.p.k&&a.p.k!=='fit'?'':'_'))parts+=a.p.k==='fit'?a.q:0; eurSum+=(a.p.pr??0)*a.q; if(a.p.pr==null)nop++; }
   const fit=[...agg.values()].filter(a=>a.p.k==='fit').reduce((s,a)=>s+a.q,0);
   $('#kpi').innerHTML=`<div class="k y"><b>${fit+tubes}</b><span>fittings + tube runs</span></div><div class="k"><b>${joints}</b><span>joints</span></div><div class="k"><b>${eur(eurSum)}</b><span>Swagelok parts, net${nop?' (+'+nop+' unpriced)':''}</span></div>`;
   const link=p=>`<a href="https://products.swagelok.com/en/c/x/p/${encodeURIComponent(p.p)}" target="_blank" rel="noopener">${esc(p.p)}</a>`;
   let h='';
-  h+=gaps.map(g=>`<div class="gap">${esc(g.from)} → ${esc(g.to)}</div>`+(g.items.length?`<table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${g.items.map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD 316 seamless, cut to length</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc(it.p.t||it.p.g)}</td><td class="num">${eur(it.p.pr)}</td></tr>`+gkRow(it.p)).join('')}</tbody></table>`:`<p class="note">Direct: the ports mate, nothing needed.</p>`)).join('');
+  h+=gaps.map(g=>`<div class="gap">${esc(g.from)} → ${esc(g.to)}</div>`+(g.items.length?`<table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${g.items.map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD 316 seamless, cut to length</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:gkRow(it,g.ctx,`<tr><td>${link(it.p)}</td><td>${esc(it.p.t||it.p.g)}</td><td class="num">${eur(it.p.pr)}</td></tr>`)).join('')}</tbody></table>`:`<p class="note">Direct: the ports mate, nothing needed.</p>`)).join('');
   const brs=r.chain.map((n,i)=>n.op.branch?{c:line[i],n}:null).filter(Boolean);
-  h+=brs.map(b=>`<div class="gap">Branch: ${esc(b.c.n)} on a tee</div><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${[...b.n.op.items,...b.n.op.branch].map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:`<tr><td>${link(it.p)}</td><td>${esc((it.tee?'Tee · ':it.comp?'Component · ':'')+(it.p.t||it.p.g))}</td><td class="num">${eur(it.p.pr)}</td></tr>`+gkRow(it.p)).join('')}</tbody></table>`).join('');
-  if(gks.length)h+=`<p class="note">${gks.length} gasket${gks.length>1?'s':''} added for male ISO parallel (RS) ends: they seal on the gasket against a flat spot face, not on the thread. Gasket type is set under Solver settings.</p>`;
+  h+=brs.map(b=>{const bi=line.indexOf(b.c); return `<div class="gap">Branch: ${esc(b.c.n)} on a tee</div><table class="stack"><thead><tr><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${[...b.n.op.items,...b.n.op.branch].map(it=>it.tube?`<tr><td>tube</td><td>${esc(it.tube)} OD</td><td class="num">${eur(r.o.tubeCost)}</td></tr>`:gkRow(it,compCtx(bi),`<tr><td>${link(it.p)}</td><td>${esc((it.tee?'Tee · ':it.comp?'Component · ':'')+(it.p.t||it.p.g))}</td><td class="num">${eur(it.p.pr)}</td></tr>`)).join('')}</tbody></table>`;}).join('');
+  if(gks.length)h+=`<p class="note">Fittings with a male ISO parallel thread (RS) seal on a gasket against the port's flat face, not on the thread, so a gasket is added next to each one. Remove it where the port already has its own seal; the gasket type is under Solver settings.</p>`;
   if(springs.length)h+=`<div class="gap">Relief springs</div>`+springs.map(x=>x.kit?`<p class="note">${esc(x.c.n)}: spring kit <b>${esc(x.kit.p)}</b> (${esc(x.kit.t)}, ${eur(x.kit.pr)}) added to the order list for the chosen window; drop it if the valve is delivered with that spring.</p>`:`<p class="warn">${esc(x.c.n)}: ${esc(x.p.p)} needs a spring kit; pick a set-pressure window to add it.</p>`).join('');
-  const picks=r.chain.map((n,i)=>line[i].t==='pick'&&!line[i].branch?{c:line[i],p:n.op.items[0].p}:null).filter(Boolean);
-  if(picks.length)h+=`<div class="gap">Chosen components</div><table class="stack"><thead><tr><th>For</th><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${picks.map(x=>`<tr><td>${esc(x.c.n)}</td><td>${link(x.p)}</td><td>${esc(x.p.t||x.p.g)}</td><td class="num">${eur(x.p.pr)}</td></tr>`+gkRow(x.p)).join('')}</tbody></table>`;
+  const picks=r.chain.map((n,i)=>line[i].t==='pick'&&!line[i].branch?{c:line[i],p:n.op.items[0].p,it:n.op.items[0],i}:null).filter(Boolean);
+  if(picks.length)h+=`<div class="gap">Chosen components</div><table class="stack"><thead><tr><th>For</th><th>Part</th><th>What</th><th class="num">Price</th></tr></thead><tbody>${picks.map(x=>`<tr><td>${esc(x.c.n)}</td><td>${link(x.p)}</td><td>${esc(x.p.t||x.p.g)}</td><td class="num">${eur(x.p.pr)}</td></tr>`.replace(/^/,'')).map((h0,j)=>gkRow(picks[j].it,compCtx(picks[j].i),h0)).join('')}</tbody></table>`;
   h+=`<details><summary>Order list (all Swagelok parts, summed)</summary><table class="stack"><thead><tr><th>Part</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr></thead><tbody>${[...agg.values()].map(a=>`<tr><td>${link(a.p)}</td><td class="num">${a.q}</td><td class="num">${eur(a.p.pr)}</td><td class="num">${a.p.pr==null?'—':eur(a.p.pr*a.q)}</td></tr>`).join('')}</tbody></table><div class="row"><button id="copyBtn">Copy order list</button><span class="note" id="copyMsg"></span></div></details>`;
   $('#bom').innerHTML=h;
+  $('#bom').querySelectorAll('[data-gk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.gk, L=new Set(COND.noGk||[]); L.has(k)?L.delete(k):L.add(k); COND={...COND,noGk:[...L]}; saveCond(); renderAll(); });
   const cb=$('#copyBtn'); if(cb)cb.onclick=()=>{const t=[...agg.values()].map(a=>a.p.p+'\t'+a.q).join('\n'); navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='Copied part numbers and quantities.',()=>$('#copyMsg').textContent='Copy was blocked; select the table instead.');};
   drawLine(r,gaps);
   renderPressure(r);
@@ -757,15 +766,14 @@ const tw=(t,px)=>String(t).length*px;
 function drawLine(r,gaps,bad){
   const svg=$('#svg'), fig=$('#fig'), CW=6.9, NAME=18;
   const chipOf=it=>{const lab=it.tube?'tube '+it.tube:it.p.p; return {lab,w:Math.max(56,tw(lab,6.4)+16),tube:!!it.tube};};
-  const gkChip=p=>{const k=p&&gasketFor(p); if(!k)return null; const lab=k.p+' gasket'; return {lab,w:Math.max(56,tw(lab,6.4)+16),gk:true};};
-  // gasket chip on the side where the RS end meets its port: before the fitting if it is first in the gap, else after it
-  const withGk=items=>items.flatMap((it,j)=>{ const c=chipOf(it), g=!it.tube&&gkChip(it.p); if(!g)return [c]; return (j===0&&items.length>1)?[g,c]:[c,g]; });
+  // gasket chip on the side of the gasket-sealed end, unless it was removed there
+  const withGk=(items,ctx)=>items.flatMap(it=>{ const c=chipOf(it), g=!it.tube&&gkOf(it,ctx); if(!g||g.off)return [c]; const lab=g.k.p+' gasket', gc={lab,w:Math.max(56,tw(lab,6.4)+16),gk:true}; return g.side==='up'?[gc,c]:[c,gc]; });
   // per component: label lines and slot width
-  const info=line.map((c,i)=>{ const L=wrap(c.n,NAME); const sub=r&&r.chain[i]?(c.branch?'tee '+r.chain[i].op.items[0].p.p:(c.t==='pick'?r.chain[i].op.label+(gasketFor(r.chain[i].op.items[0]&&r.chain[i].op.items[0].p)?' + gasket':''):'')):'';
-    const br=(r&&c.branch&&r.chain[i])?withGk(r.chain[i].op.branch.filter(it=>!it.comp)):[];
+  const info=line.map((c,i)=>{ const L=wrap(c.n,NAME); const sub=r&&r.chain[i]?(c.branch?'tee '+r.chain[i].op.items[0].p.p:(c.t==='pick'?r.chain[i].op.label+((g=>g&&!g.off?' + gasket':'')(gkOf(r.chain[i].op.items[0],compCtx(i)))):'')):'';
+    const br=(r&&c.branch&&r.chain[i])?withGk(r.chain[i].op.branch.filter(it=>!it.comp),compCtx(i)):[];
     const wLab=Math.max(...L.map(l=>tw(l,CW+0.4)),tw(sub,6.2),...br.map(x=>x.w),64);
     return {L,sub,br,w:wLab+16}; });
-  const gw=(gaps||[]).map(g=>{ const cs=withGk(g.items); return {cs,w:Math.max(56,cs.reduce((s,c)=>s+c.w,0)+(cs.length+1)*14)}; });
+  const gw=(gaps||[]).map(g=>{ const cs=withGk(g.items,g.ctx); return {cs,w:Math.max(56,cs.reduce((s,c)=>s+c.w,0)+(cs.length+1)*14)}; });
   // vertical space: branch stacks need room above the line
   const above=Math.max(40,...line.map((c,i)=>c.branch?70+info[i].br.length*32+info[i].L.length*15+24:30));
   const below=Math.max(...line.map((c,i)=>c.branch?36:46+info[i].L.length*15+(info[i].sub?16:0)))+16;
@@ -861,7 +869,7 @@ $('#list').addEventListener('change',ev=>{
 });
 $('#addBtn').onclick=()=>openAdd();
 $('#browseBtn').onclick=()=>openBrowse('',null);
-['tubeCost','optR','optEl','optNoPrice','optThr'].forEach(id=>$('#'+id).addEventListener('change',renderAll));
+['tubeCost','optEl','optNoPrice','optThr'].forEach(id=>$('#'+id).addEventListener('change',renderAll));
 $('#tubes').addEventListener('change',renderAll);
 new ResizeObserver(()=>{ if(CAT)renderAll(); }).observe($('#fig'));
 
@@ -930,7 +938,7 @@ document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&D)closeDlg(); })
 let DB=null, UIDV=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
 // Saved-line format. Raise SCHEMA when the stored shape changes and teach migrate() the step;
 // older saves are upgraded when they are loaded, never rewritten behind the user's back.
-const APP_VERSION='1.2', SCHEMA=2;
+const APP_VERSION='1.3', SCHEMA=2;
 function migrateLine(arr,notes){
   const L=Array.isArray(arr)?arr:[]; let id=0;
   L.forEach(c=>{ if(!c||typeof c!=='object')return; if(!c.id)c.id=++id+1000; fixEnd(c.in); fixEnd(c.out);

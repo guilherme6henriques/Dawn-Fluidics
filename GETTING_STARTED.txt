@@ -112,7 +112,7 @@ STEP 5 - OPEN THE APP
 Open your browser and go to:
   http://localhost:8000
 
-Gas Line Fitter V1.2 opens. The first time, it shows the Introduction tab:
+Gas Line Fitter V1.3 opens. The first time, it shows the Introduction tab:
 click "Start the guided tour" for a two-minute walk through every part of
 the app, or "Go to the builder" to start straight away.
 

@@ -10,6 +10,18 @@ Each entry lists the app version (`APP_VERSION` in `app/index.html`), the save-f
 
 ---
 
+## V1.3 – 2026-12-04 · save format 2
+
+### Changed
+- Gaskets follow the fitting that needs one: any fitting the solver picks with a male ISO parallel (RS) end gets its gasket placed on the side of that end (downstream when the fitting goes into the next part, upstream when it goes into the previous one), in the schematic and in the parts list.
+- Each gasket has a **Remove** button in the parts list (and **Put back** once removed), per place in the line. The choice is saved with the line.
+
+### Removed
+- The solver setting "R (tapered) male into Rp/G parallel female". The solver now always matches a thread with its own kind (tapered with tapered, parallel with parallel), so no setting is needed.
+
+### Compatibility
+- No change to saved lines.
+
 ## V1.2 – 2026-12-04 · save format 2
 
 ### Changed
