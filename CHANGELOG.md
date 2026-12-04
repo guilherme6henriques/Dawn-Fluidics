@@ -10,6 +10,14 @@ Each entry lists the app version (`APP_VERSION` in `app/index.html`), the save-f
 
 ---
 
+## V1.2 – 2026-12-04 · save format 2
+
+### Changed
+- Gaskets now also show in the schematic: a rounded, dashed chip (e.g. "SS-2-RS-2V gasket") on the side where the RS fitting meets its port, and "+ gasket" under a picked component that has an RS end. Before, they were only in the parts list.
+
+### Compatibility
+- No change to saved lines.
+
 ## V1.1 – 2026-12-04 · save format 2 · commit `d7e0bc6`
 
 ### Added

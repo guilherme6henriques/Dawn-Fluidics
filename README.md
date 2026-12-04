@@ -1,4 +1,4 @@
-# Gas Line Fitter V1.1
+# Gas Line Fitter V1.2
 
 **New here? Read [GETTING_STARTED.txt](GETTING_STARTED.txt): step-by-step from downloading the ZIP to running the app.**
 

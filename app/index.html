@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gas Line Fitter V1.1</title>
+<title>Gas Line Fitter V1.2</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -163,7 +163,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <aside class="side" aria-label="Lines">
   <div class="brand">
     <div id="logo" class="logo"><img src="dawn-logo-dark.png" alt="Dawn Aerospace" width="150" height="181"></div>
-    <div class="appname">Gas Line Fitter<span class="ver">V1.1</span></div>
+    <div class="appname">Gas Line Fitter<span class="ver">V1.2</span></div>
     <div class="appsub">Swagelok fluid lines, fewest fittings</div>
   </div>
   <div class="sec" id="sideLine">
@@ -222,7 +222,7 @@ tr.gp td{color:var(--mut)} tr.bad td{color:var(--warn)}
 <section class="band">
   <div class="head">
     <div>
-      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.1</span></h1>
+      <h1>Gas Line Fitter <span style="font-size:.5em;vertical-align:middle;color:var(--mut)">V1.2</span></h1>
       <p class="sub">Place the components in flow order with their real port threads. The fewest Swagelok fittings and tube runs that join them are worked out from the catalogue, cheapest first when the count ties.</p>
     </div>
     <div class="kpi" id="kpi"><div class="k y"><b>…</b><span>loading catalogue</span></div></div>
@@ -757,12 +757,15 @@ const tw=(t,px)=>String(t).length*px;
 function drawLine(r,gaps,bad){
   const svg=$('#svg'), fig=$('#fig'), CW=6.9, NAME=18;
   const chipOf=it=>{const lab=it.tube?'tube '+it.tube:it.p.p; return {lab,w:Math.max(56,tw(lab,6.4)+16),tube:!!it.tube};};
+  const gkChip=p=>{const k=p&&gasketFor(p); if(!k)return null; const lab=k.p+' gasket'; return {lab,w:Math.max(56,tw(lab,6.4)+16),gk:true};};
+  // gasket chip on the side where the RS end meets its port: before the fitting if it is first in the gap, else after it
+  const withGk=items=>items.flatMap((it,j)=>{ const c=chipOf(it), g=!it.tube&&gkChip(it.p); if(!g)return [c]; return (j===0&&items.length>1)?[g,c]:[c,g]; });
   // per component: label lines and slot width
-  const info=line.map((c,i)=>{ const L=wrap(c.n,NAME); const sub=r&&r.chain[i]?(c.branch?'tee '+r.chain[i].op.items[0].p.p:(c.t==='pick'?r.chain[i].op.label:'')):'';
-    const br=(r&&c.branch&&r.chain[i])?r.chain[i].op.branch.filter(it=>!it.comp).map(chipOf):[];
+  const info=line.map((c,i)=>{ const L=wrap(c.n,NAME); const sub=r&&r.chain[i]?(c.branch?'tee '+r.chain[i].op.items[0].p.p:(c.t==='pick'?r.chain[i].op.label+(gasketFor(r.chain[i].op.items[0]&&r.chain[i].op.items[0].p)?' + gasket':''):'')):'';
+    const br=(r&&c.branch&&r.chain[i])?withGk(r.chain[i].op.branch.filter(it=>!it.comp)):[];
     const wLab=Math.max(...L.map(l=>tw(l,CW+0.4)),tw(sub,6.2),...br.map(x=>x.w),64);
     return {L,sub,br,w:wLab+16}; });
-  const gw=(gaps||[]).map(g=>{ const cs=g.items.map(chipOf); return {cs,w:Math.max(56,cs.reduce((s,c)=>s+c.w,0)+(cs.length+1)*14)}; });
+  const gw=(gaps||[]).map(g=>{ const cs=withGk(g.items); return {cs,w:Math.max(56,cs.reduce((s,c)=>s+c.w,0)+(cs.length+1)*14)}; });
   // vertical space: branch stacks need room above the line
   const above=Math.max(40,...line.map((c,i)=>c.branch?70+info[i].br.length*32+info[i].L.length*15+24:30));
   const below=Math.max(...line.map((c,i)=>c.branch?36:46+info[i].L.length*15+(info[i].sub?16:0)))+16;
@@ -772,7 +775,7 @@ function drawLine(r,gaps,bad){
   const Wd=Math.max(fig.clientWidth-2,x+info[line.length-1].w/2+16);
   svg.setAttribute('width',Wd); svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`); fig.style.minHeight=H+'px';
   const T=(xx,yy,t,o='')=>`<text x="${xx}" y="${yy}" text-anchor="middle" ${o||'font-size="13" font-weight="700"'} fill="${o.includes('mut')?'var(--mut)':'currentColor'}">${esc(t)}</text>`;
-  const chip=(cx,cy,c)=>`<g class="chip${PREV.size&&!PREV.has(c.lab)?' new':''}"><rect x="${cx-c.w/2}" y="${cy-12}" width="${c.w}" height="24" rx="4" fill="${c.tube?'var(--soft)':'#ffd84a'}" stroke="currentColor" stroke-width="1"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="600" fill="${c.tube?'currentColor':'#101418'}">${esc(c.lab)}</text></g>`;
+  const chip=(cx,cy,c)=>`<g class="chip${PREV.size&&!PREV.has(c.lab)?' new':''}"><rect x="${cx-c.w/2}" y="${cy-12}" width="${c.w}" height="24" rx="${c.gk?12:4}" fill="${c.tube?'var(--soft)':c.gk?'#fff4c2':'#ffd84a'}" stroke="currentColor" stroke-width="1" ${c.gk?'stroke-dasharray="3 2"':''}/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="600" fill="${c.tube?'currentColor':'#101418'}">${esc(c.lab)}</text></g>`;
   let h=`<g style="color:var(--ink)"><line x1="${pos[0]}" y1="${y}" x2="${pos[pos.length-1]}" y2="${y}" stroke="currentColor" stroke-width="2"/>`;
   line.forEach((c,i)=>{ const X=pos[i], I=info[i];
     if(c.branch){
@@ -927,7 +930,7 @@ document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&D)closeDlg(); })
 let DB=null, UIDV=null, SAVED=[], CUR={id:null,name:'Untitled line',saved:null};
 // Saved-line format. Raise SCHEMA when the stored shape changes and teach migrate() the step;
 // older saves are upgraded when they are loaded, never rewritten behind the user's back.
-const APP_VERSION='1.1', SCHEMA=2;
+const APP_VERSION='1.2', SCHEMA=2;
 function migrateLine(arr,notes){
   const L=Array.isArray(arr)?arr:[]; let id=0;
   L.forEach(c=>{ if(!c||typeof c!=='object')return; if(!c.id)c.id=++id+1000; fixEnd(c.in); fixEnd(c.out);
@@ -1014,7 +1017,7 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
   const tubeSizes=[...new Set(PARTS.flatMap(p=>p.e.filter(e=>e.f==='TF').map(e=>e.s)))];
   const order=TUBE.filter(s=>tubeSizes.includes(s));
   $('#tubes').innerHTML=order.map(s=>`<label><input type="checkbox" value="${esc(s)}" ${['1/8 in','1/4 in','6 mm'].includes(s)?'checked':''}> ${esc(s)}</label>`).join('');
-  $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring'&&p.k!=='gasket').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring'&&p.k!=='gasket').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs.`;
+  $('#meta').textContent=`Catalogue: ${PARTS.filter(p=>p.k!=='spring'&&p.k!=='gasket').length} Swagelok 316 parts (${PARTS.filter(p=>p.pr!=null&&p.k!=='spring'&&p.k!=='gasket').length} with a web price), read ${d.meta.date} from ${d.meta.source}. Yellow chips are fittings, grey chips tube runs, rounded dashed chips gaskets.`;
   load(); loadCur(); loadCond(); condToForm(); if(CUR.saved&&!CUR.saved.includes('|'))CUR.saved=lineJSON(); renderAll(); initStore();
   let tab='builder'; try{tab=localStorage.getItem('glf-tab')||(localStorage.getItem('glf-toured')?'builder':'intro');}catch(e){} showTab(tab);
 }).catch(e=>{$('#bom').innerHTML='<p class="warn">The catalogue file did not load.</p>';});
