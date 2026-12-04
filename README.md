@@ -15,7 +15,7 @@ Browser tool that finds the fewest Swagelok fittings and tube runs needed to joi
 - `tools/smoke_test.js` – headless check with jsdom (`npm i jsdom`, then `node tools/smoke_test.js` from `app/`).
 
 ## Run locally
-`cd app && python3 -m http.server 8000`, then open http://localhost:8000. Saved lines fall back to the browser's localStorage outside claude.ai.
+`cd app && python3 serve.py`, then open http://localhost:8000. Saved lines fall back to the browser's localStorage outside claude.ai.
 
 ## Pressure along the line
 Steady gas flow at constant temperature; density from the Peng–Robinson equation of state (N₂O at 50 bar is far from ideal). Inlet: a typed pressure or N₂O saturation pressure at the gas temperature (ESDU 91022 correlation). Mass flow in mg/s, g/s, sccm or slm (standard: 0 °C, 1 atm).

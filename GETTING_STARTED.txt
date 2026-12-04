@@ -86,12 +86,16 @@ and press Enter. You should see index.html and catalog.json in the list.
 STEP 4 - START THE LOCAL WEB SERVER
 -----------------------------------
 Still in the app folder, run:
-  Windows:        python -m http.server 8000
-                  (or:  py -m http.server 8000)
-  macOS / Linux:  python3 -m http.server 8000
+  Windows:        python serve.py
+                  (or:  py serve.py)
+  macOS / Linux:  python3 serve.py
 
-You will see a line like:
-  Serving HTTP on :: port 8000 (http://[::]:8000/) ...
+You will see:
+  Gas Line Fitter: open http://localhost:8000   (Ctrl+C to stop)
+
+(serve.py is the same as "python -m http.server 8000" but tells the browser
+not to keep old copies of the app, so a new version shows straight away.
+Versions before V1.1 do not have serve.py: use  python -m http.server 8000 .)
 
 That means it is running. LEAVE THIS WINDOW OPEN while you use the app.
 Windows may ask whether Python may use the network: "Allow" on private
@@ -176,6 +180,9 @@ To update to a newer version:
   If you cloned with Git: stop the server (Ctrl+C), then in the app folder run
       git pull
   and start the server again (Step 4).
+  IMPORTANT for a ZIP: stop the old server first (Ctrl+C in its terminal).
+  A server that is still running keeps showing the OLD folder, even after
+  you unzip the new one somewhere else.
   If you downloaded a ZIP: download the new ZIP (Step 1), unzip it, and run
   the server from the new app folder ON THE SAME PORT (8000). Your saved
   lines are still there because they live in the browser. Export them first
@@ -184,6 +191,14 @@ To update to a newer version:
 
 TROUBLESHOOTING
 ---------------
+After an update the app still shows the old version (e.g. V1.0)
+    1. The old server is still running from the old folder. Close every
+       terminal that runs it (Ctrl+C), then start serve.py from the NEW
+       app folder (Step 3 and 4). Check: the sidebar shows the version.
+    2. The browser kept the old page. Press Ctrl+Shift+R (Windows/Linux)
+       or Cmd+Shift+R (macOS) on the page. serve.py prevents this from
+       V1.1 on.
+
 "python is not recognized" / "command not found"
     Python is not installed or not on the PATH: see Step 2. On Windows try
     "py" instead of "python".
@@ -220,6 +235,7 @@ FOR DEVELOPERS
 - data/              raw scraped data the catalogue is built from
 - tools/build_catalog.py   rebuild catalog.json from data/
 - tools/add_flow_data.py   add Cv, pressure ratings and filter flow data
+- app/serve.py             local server without browser caching
 - tools/smoke_test.js      headless check: npm i jsdom, then from app/:
                            node ../tools/smoke_test.js
 See README.md for how the solver and the pressure model work.

@@ -16,6 +16,8 @@ Each entry lists the app version (`APP_VERSION` in `app/index.html`), the save-f
 - Gaskets for male ISO parallel (RS) thread ends are added to the parts list automatically, one per RS end, with a "+ gasket" row next to the fitting and a line in the order list (e.g. SS-200-1-2RS → SS-2-RS-2V).
 - Gasket type under Solver settings: stainless with FKM inner ring (`-RS-2V`, default), Buna inner ring (`-RS-2B`) or all-metal 304L (`-RSNB-2`, 1/8 and 1/4 only). Saved with the line.
 - Gasket prices (Swagelok Nederland web prices, 4 Dec 2026) in `catalog.json`, written by `tools/add_flow_data.py`.
+- `app/serve.py`: local server that stops the browser from keeping old copies, so a new version shows straight after an update (`python serve.py` in the app folder).
+- `CHANGELOG.md` (this file).
 
 ### Changed
 - "R (tapered) male into Rp/G parallel female" is now **off** by default, so a G (ISO 228) port gets an RS fitting with a gasket instead of a tapered R fitting.
